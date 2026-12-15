@@ -15,11 +15,13 @@ mkdir -p "$base"
 [ ! -L "$base" ] && [ "$(stat -f '%u' "$base")" = "$(id -u)" ] || exit 1
 chmod 700 "$base"
 package="$base/$expected"
-if [ ! -d "$package" ]; then
+[ ! -L "$package" ] || exit 1
+if [ "${1:-}" = --prepare ]; then
+  [ ! -d "$package/ready" ] || exit 0
   tmp=$(mktemp -d "$base/.download.XXXXXXXX")
   trap 'rm -rf "$tmp"' EXIT
   trap 'exit 1' HUP INT TERM
-  if ! curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 --connect-timeout 15 --max-filesize 104857600 --output "$tmp/plugin.zip" "$url"; then
+  if ! curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 300 --connect-timeout 15 --max-filesize 104857600 --output "$tmp/plugin.zip" "$url"; then
     echo '无法下载本机插件，请从 PairCanvas 官网获取完整离线包。' >&2
     exit 1
   fi
@@ -30,19 +32,15 @@ if [ ! -d "$package" ]; then
   fi
   ditto -x -k "$tmp/plugin.zip" "$tmp/checked"
   [ -x "$tmp/checked/plugins/paircanvas-studio/runtime/node/bin/node" ] || exit 1
-  # Same filesystem. Concurrent starts may already have installed this exact version.
-  if mkdir "$package" 2>/dev/null; then
-    mv "$tmp/checked" "$package/ready" || { rmdir "$package" 2>/dev/null || true; exit 1; }
-  else
-    [ ! -L "$package" ] || exit 1
-  fi
-  rm -rf "$tmp"
-  trap - EXIT
+  mkdir -p "$package"
+  [ ! -e "$package/ready" ] && [ ! -L "$package/ready" ] || exit 1
+  mv "$tmp/checked" "$package/ready"
+  exit 0
 fi
-for wait in 1 2 3 4 5; do
-  [ ! -L "$package" ] && [ -d "$package/ready" ] && break
-  sleep 1
-done
+# Multiple chats can open together. Serialize only the first download.
+if [ ! -d "$package/ready" ]; then
+  /usr/bin/lockf -k -t 320 "$package.lock" /bin/sh "$0" --prepare
+fi
 runtime="$package/ready/plugins/paircanvas-studio/runtime"
-[ ! -L "$package" ] && [ -f "$runtime/server/main.mjs" ] || exit 1
+[ ! -L "$package" ] && [ ! -L "$package/ready" ] && [ -f "$runtime/server/main.mjs" ] || exit 1
 exec "$runtime/node/bin/node" "$runtime/server/main.mjs" "$host"
