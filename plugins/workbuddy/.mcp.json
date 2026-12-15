@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "paircanvas_studio": {
+      "type": "stdio",
+      "command": "/usr/bin/env",
+      "args": [
+        "/bin/sh",
+        "${CODEBUDDY_PLUGIN_ROOT}/start.sh"
+      ],
+      "cwd": "${CODEBUDDY_PLUGIN_ROOT}"
+    }
+  }
+}

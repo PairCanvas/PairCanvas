@@ -1,0 +1,17 @@
+{
+  "version": "0.9.4-preview.2",
+  "platform": "darwin",
+  "arch": "arm64",
+  "assets": [
+    {
+      "host": "codex",
+      "url": "https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.2/PairCanvas-codex-0.9.4-preview.2-mac-arm64.zip",
+      "sha256": "683189b87889daa820724c8739b4a1f2febffe72fa8f8dbb0fec103c692f6392"
+    },
+    {
+      "host": "workbuddy",
+      "url": "https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.2/PairCanvas-workbuddy-0.9.4-preview.2-mac-arm64.zip",
+      "sha256": "f363ed18bac710e4195b316dcd7e6c687ef73ac8d7c5ed1c2bddb8ab3da35a5e"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "paircanvas-studio",
+  "version": "0.9.4-preview.2",
+  "description": "PairCanvas 本机试用版 · 按项目保存图片、在图库选图和画布改稿。仅支持 Apple 芯片 Mac。",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

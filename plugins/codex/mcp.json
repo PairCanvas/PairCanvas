@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "paircanvas_studio": {
+      "type": "stdio",
+      "command": "env",
+      "args": [
+        "/bin/sh",
+        "${PLUGIN_ROOT}/start.sh"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "paircanvas-preview",
+  "owner": {
+    "name": "PairCanvas"
+  },
+  "plugins": [
+    {
+      "name": "paircanvas-studio",
+      "source": "./plugins/workbuddy"
+    }
+  ]
+}

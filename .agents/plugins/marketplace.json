@@ -1,0 +1,17 @@
+{
+  "name": "paircanvas-preview",
+  "plugins": [
+    {
+      "name": "paircanvas-studio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}
