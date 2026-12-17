@@ -1,6 +1,6 @@
 # PairCanvas
 
-[English](README.md) · **简体中文**　 | 　[上手教程](docs/tutorial.zh-CN.md) · [下载插件](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.2) · [试用许可](LICENSE.md)
+[English](README.md) · **简体中文**　 | 　[上手教程](docs/tutorial.zh-CN.md) · [下载插件](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.3) · [试用许可](LICENSE.md)
 
 **AI 的随身画布**
 
@@ -18,9 +18,9 @@
 
 助手确认安装并启用后，新开聊天说 **「打开 PairCanvas」**。第一次打开时，在 Mac 系统窗口选一个专用文件夹。试用版暂不支持更换项目库根目录。授权后，当前助手可读写**整个试用库**。建议先用下面的练习图体验。
 
-**[跟着两张海报做一次比稿 →](docs/tutorial.zh-CN.md)**　附原图、实际界面和验收步骤。
+**[跟着两张海报做一次比稿 →](docs/tutorial.zh-CN.md)**　在工具栏选择 **中文** 或 **EN**，可以随时切换。附原图与操作实拍。
 
-![在 PairCanvas 画布上并排比较蓝色与橙色两版 Orbit 海报](docs/images/compare.jpg)
+![在 PairCanvas 画布上并排比较蓝色与橙色两版 Orbit 海报](docs/images/canvas.zh-CN.jpg)
 
 ## 可以做什么
 
@@ -47,7 +47,7 @@
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' '83765ae1853e2c16c354aad6d74dc3f5cb99b1266b8a9710f378111baeb39201' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' '3ff279be156d3971d4d6d8794c74edb36729c99e02a4120df09ec5110559ad99' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. 核对成功后在同一 shell **只运行对应的一行**。若每次执行均为独立会话，请改用上一步打印的脚本绝对路径。
@@ -69,11 +69,13 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
 
 </details>
 
+**从旧版升级**　先保存作品，断开两个助手的旧连接。通过原安装来源更新到 `0.9.4-preview.3`，重启助手并在插件面板核对版本。若使用解压包，请在插件管理器中切换到新版来源。保留原项目文件夹和索引。
+
 ## 手动安装
 
 按所用助手下载**一份完整 ZIP**，约 72 MiB。GitHub 自动生成的 Source code 压缩包不含运行环境。
 
-[Codex 完整包](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.2/PairCanvas-codex-0.9.4-preview.2-mac-arm64.zip) · [WorkBuddy 完整包](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.2/PairCanvas-workbuddy-0.9.4-preview.2-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
+[Codex 完整包](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.3/PairCanvas-codex-0.9.4-preview.3-mac-arm64.zip) · [WorkBuddy 完整包](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.3/PairCanvas-workbuddy-0.9.4-preview.3-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
 
 - **已有完整包**　按上文核验脚本，将带引号的 ZIP 绝对路径作为第二个参数，例如 `/bin/sh "$pc_dir/install.sh" codex "/完整路径/codex.zip"`。脚本仍会校验包。
 - **用插件管理器安装**　用 `shasum -a 256 "/完整路径/文件.zip"` 对照对应的校验值。解压到保留位置。助手支持本地市场时，添加解压后的文件夹并安装 `paircanvas-studio`。请保留该目录。
@@ -83,9 +85,9 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
 
 | 看到的提示 | 怎么处理 |
 | --- | --- |
-| `已确认安装并启用` | 新开聊天说「打开 PairCanvas」。插件版本是 `0.9.4-preview.2`，内含画布引擎显示 `independent-design-canvas 0.9.3`。 |
-| `正在从 GitHub 续传` | 等待下载完成。中断后可重试同一命令，或传入已下载的完整包。 |
-| `SHA-256 不符` | 先停下，重新下载对应的 ZIP 并核对校验值。 |
+| `installed and enabled`（已确认安装并启用） | 新开聊天说「打开 PairCanvas」。插件版本是 `0.9.4-preview.3`，内含画布引擎显示 `independent-design-canvas 0.9.4-preview.3`。 |
+| `Resuming from GitHub`（正在从 GitHub 续传） | 等待下载完成。中断后可重试同一命令，或传入已下载的完整包。 |
+| `SHA-256 mismatch`（SHA-256 不符） | 先停下，重新下载对应的 ZIP 并核对校验值。 |
 | 同名市场、插件停用或系统拦截 | 保留原设置，核对插件面板和具体提示。不要关闭系统安全保护。 |
 
 ## 图片与试用范围

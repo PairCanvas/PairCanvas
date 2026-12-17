@@ -1,5 +1,8 @@
 {
   "name": "paircanvas-preview",
+  "interface": {
+    "displayName": "PairCanvas for Mac"
+  },
   "plugins": [
     {
       "name": "paircanvas-studio",

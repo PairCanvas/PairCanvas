@@ -1,6 +1,6 @@
 # PairCanvas
 
-**English** · [简体中文](README.zh-CN.md)　 | 　[First project](docs/tutorial.md) · [Downloads](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.2) · [Trial license](LICENSE.md)
+**English** · [简体中文](README.zh-CN.md)　 | 　[First project](docs/tutorial.md) · [Downloads](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.3) · [Trial license](LICENSE.md)
 
 A canvas for your AI assistant. Compare drafts side by side, circle what you want to change, and keep the originals and final picks in project folders on your Mac.
 
@@ -16,9 +16,9 @@ Please install PairCanvas in this assistant. https://github.com/Shengxiang-cn/Pa
 
 Once the assistant confirms installation, start a new chat and say **Open PairCanvas**. Choose a dedicated folder in the Mac dialog. This preview can't switch the library folder later. Grant access only if you're comfortable giving this assistant read and write access to the **entire library**. Start with the sample images below.
 
-**[Try it with two posters →](docs/tutorial.md)**　The preview uses Chinese controls. The English walkthrough pairs each button with its on-screen label.
+**[Try it with two posters →](docs/tutorial.md)**　Choose **EN** or **中文** in the toolbar. Switch at any time without leaving your work.
 
-![Two editions of an Orbit concert poster side by side on the PairCanvas canvas](docs/images/compare.jpg)
+![Two editions of an Orbit concert poster side by side on the PairCanvas canvas](docs/images/canvas.jpg)
 
 ## What you can do
 
@@ -45,7 +45,7 @@ If you only received a link, ask whether to install and which desktop app to use
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' '83765ae1853e2c16c354aad6d74dc3f5cb99b1266b8a9710f378111baeb39201' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' '3ff279be156d3971d4d6d8794c74edb36729c99e02a4120df09ec5110559ad99' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. Only after a successful check, run **one** command in the same shell. If commands run in separate shells, substitute the absolute script path printed above.
@@ -67,11 +67,13 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
 
 </details>
 
+**Updating an older copy?** Save your work and disconnect both assistants. Update through your original source to `0.9.4-preview.3`. For an extracted ZIP, switch to the new source in the plugin manager. Restart the assistant and check its plugin panel. Keep your existing library folder and index.
+
 ## Manual installation
 
 Download **one full ZIP** (about 72 MiB) for your desktop app. GitHub's automatic source archives do not include the runtime.
 
-[Codex for Mac](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.2/PairCanvas-codex-0.9.4-preview.2-mac-arm64.zip) · [WorkBuddy for Mac](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.2/PairCanvas-workbuddy-0.9.4-preview.2-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
+[Codex for Mac](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.3/PairCanvas-codex-0.9.4-preview.3-mac-arm64.zip) · [WorkBuddy for Mac](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.3/PairCanvas-workbuddy-0.9.4-preview.3-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
 
 - **Already have the ZIP?** Follow the verification steps above and append its quoted absolute path as the second argument, for example `/bin/sh "$pc_dir/install.sh" codex "/absolute/path/to/codex.zip"`. The installer still checks the ZIP.
 - **Using the plugin manager?** Compare `shasum -a 256 "/path/to/file.zip"` with the matching checksum. Extract the ZIP to a permanent folder. Where local sources are supported, add the extracted folder as a local marketplace and install `paircanvas-studio`. Keep that folder in place.
@@ -81,9 +83,9 @@ Download **one full ZIP** (about 72 MiB) for your desktop app. GitHub's automati
 
 | What you see | What to do |
 | --- | --- |
-| `已确认安装并启用` (installed and enabled) | Start a fresh chat and ask to open PairCanvas. The plugin is `0.9.4-preview.2`. Its bundled engine reports `independent-design-canvas 0.9.3`. |
-| `正在从 GitHub 续传` (resuming) | Let the download finish. If it stops, retry the same command or supply the full ZIP. |
-| `SHA-256 不符` (checksum mismatch) | Stop. Download the matching ZIP again and verify it before continuing. |
+| `installed and enabled` | Start a fresh chat and ask to open PairCanvas. The plugin is `0.9.4-preview.3`. Its bundled engine reports `independent-design-canvas 0.9.4-preview.3`. |
+| `Resuming from GitHub` | Let the download finish. If it stops, retry the same command or supply the full ZIP. |
+| `SHA-256 mismatch` | Stop. Download the matching ZIP again and verify it before continuing. |
 | A conflicting marketplace, disabled plugin or Mac security warning | Keep the existing settings. Check the host's plugin panel and the exact error. Do not bypass system protections. |
 
 ## Your files and the trial

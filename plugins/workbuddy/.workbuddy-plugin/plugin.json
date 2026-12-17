@@ -1,7 +1,7 @@
 {
   "name": "paircanvas-studio",
-  "version": "0.9.4-preview.2",
-  "description": "Organize images by project, compare drafts on a canvas and save final picks locally. Preview for Macs with Apple silicon.",
+  "version": "0.9.4-preview.3",
+  "description": "Compare drafts, annotate images and save final picks in project folders. English and Simplified Chinese for Macs with Apple silicon.",
   "license": "SEE LICENSE IN LICENSE.md",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"

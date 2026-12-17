@@ -1,87 +1,54 @@
-# Pick a poster with PairCanvas
+# Compare two concert posters in PairCanvas
 
-**English** · [简体中文](tutorial.zh-CN.md)　 | 　[Installation](../README.md) · [Full ZIPs](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.2)
+[English](tutorial.md) · [简体中文](tutorial.zh-CN.md) · [Install](../README.md) · [Mac preview 0.9.4-preview.3](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.3)
 
-You have two posters for the same event. Which date is easier to read on a phone? Put both designs on one canvas, ask for feedback on the date, then save the blue edition as your final pick. You'll still have both originals in Finder.
+Choose a poster for a concert, give your assistant one precise edit and keep a final copy in Finder. These screenshots come from the Mac plugin. Select **EN** in the toolbar to follow along. Switching languages preserves names, prompts and artwork.
 
-**Practice files**　[Blue poster](../examples/orbit-blue.jpg) · [Orange poster](../examples/orbit-sunset.jpg)
+## 1. Open your local library
 
-Open each file on GitHub and click **Download raw file**. Save both JPEGs in Downloads. Keep their original names. If you prefer your own images, use two non-sensitive PNG, JPEG, GIF or WebP files.
+In a fresh Codex or WorkBuddy desktop chat, say **Open PairCanvas**. First time here? Choose a dedicated folder on your Mac. This preview remembers that folder. Only approve a connection if the assistant may read and edit **every work** in that library.
 
-## 1. Open a local library
+Save both sample images to Downloads. Open each link and use **Download raw file** on GitHub. Keep the filenames.
 
-On an Apple silicon Mac, paste the following into **Codex or WorkBuddy desktop**. Skip installation if PairCanvas is already enabled.
+[Blue poster](../examples/orbit-blue.jpg) · [Sunset poster](../examples/orbit-sunset.jpg)
 
-```text
-Please install PairCanvas in this assistant. https://github.com/Shengxiang-cn/PairCanvas-Plugins
-```
+## 2. Create a work
 
-After [installation](../README.md), start a new chat and say **Open PairCanvas**. On first use, choose a dedicated empty folder in the Mac dialog. You can't switch the library folder later in this preview. Check the assistant and folder before approving. The connection can read and write the **whole library**. The assistant's model provider may process what it reads.
+In **Works**, click **＋ New work**. Enter `Poster` for **Work name** and `Orbit` for **Project (optional)**. Click **Create and import**. One project can hold separate works for a poster, ticket and invitation.
 
-Look for **已连接本机项目库** (local library connected). This preview uses Chinese controls, so the steps below give the exact labels.
+![New work dialog with Poster and Orbit entered](images/create.jpg)
 
-## 2. Create a place for the posters
+## 3. Collect the originals
 
-1. Click **＋ 新建作品** (New work).
-2. Enter `Poster` in **作品名称** (work name) and `Orbit` in **所属项目（可选）** (project).
-3. Choose **创建并收图** (Create and collect). The empty gallery opens.
+Click **Import** → **Choose images**. Select `orbit-blue.jpg` and `orbit-sunset.jpg` together, then click **Done**. In **Gallery**, check both thumbnails. Look for **2 selected** at the bottom.
 
-![New work dialog with Poster in the first field and Orbit in the second](images/create.jpg)
+![Two selected poster files and the Compare action](images/gallery.jpg)
 
-A project can hold several works. If you design a ticket later, give it its own work under `Orbit`.
+## 4. Compare at the same scale
 
-## 3. Compare both designs
+Click **Compare**. Look at how the date reads against each background. Click **Place side by side** to put both versions on one page. Use **Fit** if either poster is out of view.
 
-1. Click **选择本机图片** (Choose local images) and select both JPEGs. You can also drag them into the gallery.
-2. When both thumbnails appear, click **完成** (Done). Check the box on each card, or use **全选本页** (Select this page). Clicking the picture itself opens the original.
-3. Look for **已选 2 张** (2 selected) in the bottom bar. Click **放到画布 ↗** (Place on canvas) once.
+![Compare versions with two posters](images/compare.jpg)
 
-![Both gallery cards checked with the place-on-canvas button at bottom right](images/gallery.jpg)
+Wait for **Saved**. The gallery holds your originals. On the canvas you can move or resize either image independently.
 
-Wait for **已保存** (Saved) at the top. If you can only see part of the layout, click **总览** (Fit all). Compare `18 OCT` on each poster at the same zoom level.
+![Two posters on one canvas, with two layers and a saved page](images/canvas.jpg)
 
-## 4. Point out the detail
+## 5. Show your assistant what to change
 
-1. Select the pencil **批注画笔** (Annotation pen) on the bottom toolbar. Circle `18 OCT` on the blue poster.
-2. Choose the hatched square **框选批注区域** (Select area). Drag over the blue poster. Check the dashed outline, then click **复制给 AI** (Copy for AI).
-3. Paste with **⌘V** into a chat that accepts images. Check the preview before sending. Try this request with the image.
+Use **Annotation pen** to circle **18 OCT** on the blue poster. With **Select area**, drag a box around the poster and click **Copy for AI**. Paste the image into a chat that accepts images, then add a request like this one.
 
-```text
-Is the circled date readable on a phone? Suggest one change to the date only. Leave the files untouched.
-```
+> Make the circled date larger. Keep the typeface, colors and layout. Send back a new version.
 
-![Blue poster selected with a dashed outline, red circle around the date and Copy for AI in the toolbar](images/mark.jpg)
+![A circle around the date and a selection around the blue poster](images/mark.jpg)
 
-Copying puts the marked image on your clipboard. You decide whether to send it. The originals stay intact.
+Copying only puts the marked image on your clipboard. For a full-resolution edit, also provide the original. Add the result to this work as a new image.
 
-## 5. Save one final copy
+## 6. Keep the chosen version
 
-1. Click **图库** (Gallery) at the top. If several cards are checked, click **清空选择** (Clear selection).
-2. Check **only** `orbit-blue.jpg`. Choose **确认定稿** (Confirm final). Its card should show **定稿** (Final). The orange version stays **待选** (Pending).
-3. Open your library folder in Finder. Look for these files. The preview creates the Chinese folder names shown here. **在制** holds working originals. **定稿** holds final copies.
+Return to **Gallery**. Clear any selection, check just `orbit-blue.jpg` and click **Mark final**. Check Finder under your library folder.
 
-```text
-Orbit/
-└── Poster/
-    ├── 在制/
-    │   ├── orbit-blue.jpg
-    │   └── orbit-sunset.jpg
-    └── 定稿/
-        └── orbit-blue.jpg
-```
+- `Orbit/Poster/在制/` contains both original files.
+- `Orbit/Poster/定稿/` contains a separate copy of the blue poster.
 
-**Check your result**　The blue JPEG in `定稿` is a clean copy of the original. The red circle belongs to the feedback image. Use **导出** (Export) separately if you need the full canvas.
-
-## 6. Continue in a new chat
-
-After the page is saved, start a fresh chat on the same Mac. If you switch to another supported assistant with PairCanvas installed, approve that connection separately.
-
-```text
-Open PairCanvas. In the Orbit project, find the existing Poster work. Tell me which file is final and open the existing canvas without making changes.
-```
-
-You should find `orbit-blue.jpg` marked final and both posters on the same page. If the work is missing, check the library and project name before creating anything new.
-
-**Already have a collection?** On the library page, use **接入已有文件夹** (Connect existing folder) for a work folder inside your library. Register the images at that level. Keep file names and paths stable. This preview does not follow external renames.
-
-[Back to PairCanvas](../README.md) · [Installation help](../README.md#troubleshooting)
+These folder names are stable across languages. Reopen PairCanvas and select **Orbit → Poster** to continue. The blue version should still show **Final**.
