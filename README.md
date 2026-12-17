@@ -17,10 +17,10 @@
 3. 在独立临时目录获取脚本，核对摘要、审阅内容。以下命令适用于 macOS 自带的 shell。已取得本仓库副本时也可直接核验仓库根目录下的脚本。
 
 ```sh
-pc_dir="$(mktemp -d)" && echo "$pc_dir/install.sh" &&
+pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' 'e714ab49ceff2e118f0cb00a754c5f4e79980720197216fce58c3495cda8f307' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' '83765ae1853e2c16c354aad6d74dc3f5cb99b1266b8a9710f378111baeb39201' | shasum -a 256 -c - && cat install.sh)
 ```
 
 核对成功后在同一 shell 运行对应的一行。若每次执行均为独立会话，请保留上一步的脚本绝对路径。
@@ -37,8 +37,10 @@ pc_dir="$(mktemp -d)" && echo "$pc_dir/install.sh" &&
 /bin/sh "$pc_dir/install.sh" workbuddy
 ```
 
-4. 以脚本退出码、宿主启用状态和插件启动检查为准。安装器只列出工具，确认有 `open_paircanvas`，不打开图库。已有其他来源、旧版或停用记录时保留原配置。下载或验证未完成时可重试同一命令。需要系统或宿主授权时交给用户。试用包尚未完成 Apple 公证，遇到系统拦截请停下，不要关闭安全保护。
+4. 以脚本退出码、宿主启用状态和插件启动检查为准。安装器只列出工具，确认有 `open_paircanvas`，不打开图库。已有其他来源、旧版或停用记录时保留原配置。网络过慢或连接中断时脚本会尝试续传。下载仍未完成时可重试同一命令。需要系统或宿主授权时交给用户。试用包尚未完成 Apple 公证，遇到系统拦截请停下，不要关闭安全保护。
 5. 确认已启用后，请用户新开聊天说「打开 PairCanvas」。工具加载后才可调用 `open_paircanvas`。请本人选目录、确认权限。安装过程不选择图库、不导入图片、不操作已有作品。
+
+插件版本为 `0.9.4-preview.2`，内含的本机画布引擎在 MCP 中报告 `independent-design-canvas 0.9.3`。
 
 ## 手动安装与网络问题
 

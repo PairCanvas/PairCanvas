@@ -36,7 +36,15 @@ for part in "$base" "$base/Installers" "$dir"; do
   [ "$(stat -f '%u' "$part")" = "$(id -u)" ] || fail '请核对安装目录的所有者。'
 done
 tmp=$(mktemp -d "$dir/.stage.XXXXXXXX")
-trap 'rm -rf "$tmp"' EXIT
+partial="$dir/release.partial"
+downloading=no
+cleanup() {
+  if [ "$downloading" = yes ] && [ -s "$tmp/download.zip" ] && [ ! -e "$partial" ] && [ ! -L "$partial" ]; then
+    mv -n "$tmp/download.zip" "$partial" || true
+  fi
+  rm -rf "$tmp"
+}
+trap cleanup EXIT
 trap 'exit 1' INT HUP TERM
 zip="$dir/release.zip"
 [ ! -L "$zip" ] || fail '缓存路径异常。'
@@ -45,9 +53,39 @@ if [ "$#" = 2 ]; then
   cp "$2" "$tmp/download.zip"
 elif [ ! -f "$zip" ]; then
   echo "正在从 GitHub 下载 $host 完整包（约 72 MB）…"
-  curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --retry-delay 2 \
-    --max-time 300 --connect-timeout 15 --max-filesize 104857600 \
-    -o "$tmp/download.zip" "$url" || fail "下载失败。可以重试，或手动下载后把 ZIP 路径作为第二个参数。$url"
+  [ ! -L "$partial" ] || fail '续传路径异常。'
+  if [ -f "$partial" ]; then
+    [ "$(stat -f '%l' "$partial")" = 1 ] || fail '续传文件存在多个硬链接，已停止。'
+    mv "$partial" "$tmp/download.zip"
+  fi
+  downloading=yes
+  attempt=1
+  while :; do
+    if [ -s "$tmp/download.zip" ]; then
+      echo "已下载 $(stat -f '%z' "$tmp/download.zip") 字节，正在从 GitHub 续传…"
+    fi
+    status=0
+    http=$(curl -q -fsSL --proto '=https' --proto-redir '=https' --continue-at - \
+      --speed-limit 49152 --speed-time 20 --max-time 300 --connect-timeout 15 \
+      --max-filesize 104857600 --write-out '%{http_code}' -o "$tmp/download.zip" "$url") || status=$?
+    if [ "$http" = 416 ]; then
+      # A prior transfer may have finished just before the connection dropped.
+      if [ -f "$tmp/download.zip" ] && [ "$(shasum -a 256 < "$tmp/download.zip" | cut -d' ' -f1)" = "$expected" ]; then break; fi
+      echo '断点无效，正在从头下载…'
+      status=33
+    fi
+    case "$status" in
+      0) break ;;
+      33|36) : > "$tmp/download.zip" ;; # Server does not support ranges
+      5|6|7|16|18|22|28|35|52|55|56|92) ;;
+      *) downloading=no; fail '下载失败，请检查网络和可用磁盘空间。' ;;
+    esac
+    [ "$attempt" -lt 4 ] || fail "下载中断。可重试同一命令续传，或手动下载后把 ZIP 路径作为第二个参数。$url"
+    echo '连接中断或速度过低，正在重试…'
+    sleep "$attempt"
+    attempt=$((attempt + 1))
+  done
+  downloading=no
 fi
 if [ -f "$tmp/download.zip" ]; then
   input="$tmp/download.zip"
