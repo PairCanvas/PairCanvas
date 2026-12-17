@@ -12,7 +12,7 @@ Copy the entire line, including the GitHub link, into a desktop AI assistant tha
 Please install PairCanvas in this assistant and verify that it works. https://github.com/Shengxiang-cn/PairCanvas-Plugins
 ```
 
-Use the same request in Codex, WorkBuddy, Antigravity 2 or another local stdio MCP client. [Assistant setup](#installation-instructions-for-assistants)
+One request for Codex, Claude Code, Cursor, WorkBuddy, Antigravity 2 and more. [Assistant directory](#assistant-directory) · [Setup instructions](#installation-instructions-for-assistants)
 
 Once installed, start a new chat and say **Open PairCanvas**. [Choose a project folder](docs/tutorial.md) when your Mac asks.
 
@@ -48,6 +48,56 @@ Once installed, start a new chat and say **Open PairCanvas**. [Choose a project 
 **On your Mac** · Codex and WorkBuddy have native plugins. Other desktop assistants can use [local MCP](#local-mcp) if they can launch a stdio server. Use a dedicated folder. Each approved connection can read and edit the **entire plugin library**. This preview remembers your first folder and cannot switch roots.
 
 **In a browser** · [Sign in to PairCanvas](https://paircanvas.com/app) to work without installing a plugin or to share assets in a company space. This also works for people without an Apple silicon Mac. A browser-only chat cannot install local software. Marking a local image final does not publish it to your team.
+
+## Assistant directory
+
+<details>
+<summary>See how each assistant connects</summary>
+
+Send the single request above to your current assistant. The target names are for setup. Connect one client at a time. Local setup requires an Apple silicon Mac and permission to run local commands.
+
+| Assistant | Target | Setup |
+|---|---|---|
+| Codex | `codex` | Native plugin |
+| WorkBuddy | `workbuddy` | Native plugin |
+| Claude Code | `claude-code` | Official CLI |
+| Antigravity 2 | `antigravity` | User config |
+| Claude Desktop | `claude-desktop` | User config |
+| Cursor | `cursor` | User config |
+| Gemini CLI | `gemini-cli` | User config |
+| Kiro IDE / CLI | `kiro` | User config |
+| GitHub Copilot CLI | `copilot-cli` | User config |
+| VS Code · Copilot Global | `vscode` | User config |
+| Qwen Code | `qwen-code` | User config |
+| Kimi Code CLI | `kimi-cli` | User config |
+| Qoder CLI | `qoder-cli` | User config |
+| CodeBuddy CLI | `codebuddy-cli` | User config |
+| OpenCode | `opencode` | User config |
+| Zed | `zed` | User config |
+| LM Studio | `lm-studio` | User config |
+| Cline CLI | `cline-cli` | User config |
+| Factory Droid | `droid` | User config |
+| TRAE / TRAE CN | `trae` | Import JSON |
+| Windsurf Cascade | `windsurf` | Import JSON |
+| Devin Local | `devin` | Enter command and args |
+| Cline extension | `cline` | Import JSON |
+| Qoder IDE | `qoder` | Import JSON |
+| CodeBuddy IDE | `codebuddy` | Import JSON |
+| Cherry Studio | `cherry-studio` | Enter command and args |
+| Chatbox Desktop | `chatbox` | Enter command and args |
+| JetBrains AI Assistant | `jetbrains` | Import JSON |
+| VS Code · Local | `vscode-local` | Import JSON |
+| OpenClaw | `openclaw` | Import JSON |
+| ChatGPT Web | `chatgpt` | Remote only |
+
+- **User config** · Use only the default user profile and plain JSON. Preserve custom paths, comments and existing services. Antigravity 2 shares one profile across its apps. VS Code Copilot Global shares a user file with Copilot CLI. Check existing entries first. For the older VS Code Local harness use `vscode-local`.
+- **Official CLI** · Claude Code uses `claude mcp add` when available. Otherwise the installer prints settings for manual setup. Claude Desktop uses a separate profile.
+- **Import or enter fields** · Finish in the current client’s MCP settings. Merge only the `paircanvas` entry or enter `command` and `args` separately, preserving spaces and order. The installer leaves client settings untouched.
+- **Remote only** · ChatGPT on the web cannot launch a local stdio command. You can use the [PairCanvas web app](https://paircanvas.com/app) separately. A registered entry still needs to load in the client. Check its tool list before use.
+
+For an unlisted desktop assistant, see [local MCP](#local-mcp).
+
+</details>
 
 ## Local MCP
 
@@ -106,7 +156,7 @@ Free for personal and internal company trials. All rights reserved. Resale and r
 <details>
 <summary>Verify the installer and set up only the current assistant</summary>
 
-For an explicit install request, check `installer` in [release.json](release.json). The `assets` list names downloads, not supported clients. Use `antigravity` for Antigravity 2, a native plugin for Codex or WorkBuddy, or local MCP for other compatible clients. Never infer the target from other installed apps. Ask only if the intent or target is unclear. Without local command access, explain how to use the prompt in a desktop assistant. Never report success without verification.
+For an explicit install request, match the current client and edition in `installer.clients` in [release.json](release.json). The `assets` list names downloads, not supported clients. Use `antigravity` for Antigravity 2, a native plugin for Codex or WorkBuddy, or local MCP for other compatible clients. Never infer the target from other installed apps. Ask only if the intent or target is unclear. Without local command access, explain how to use the prompt in a desktop assistant. Never report success without verification.
 
 1. Confirm an Apple silicon Mac, a compatible assistant and the [trial terms](LICENSE.md). The [installer](install.sh) runs as the current user and checks the pinned ZIP digest. No separate Node, Git, admin rights or startup service are needed.
 2. Download into a temporary folder, check the digest and inspect the script. Verify a local checkout against the same digest.
@@ -115,10 +165,12 @@ For an explicit install request, check `installer` in [release.json](release.jso
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' '4d9c11a7f246b1baf26a5be8fe48d544806483b9630e9e04ba9346d3e9cdc404' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' 'e9082c84f29dcbeb8b8703f0647e9e39ebcd9ff32303c6f66f335190966eb9a0' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. Only after verification, run **one** matching command in the same shell. For separate shells use the absolute script path printed above.
+
+Use `/bin/sh "$pc_dir/install.sh" --list` to view targets offline. Run `/bin/sh "$pc_dir/install.sh" TARGET` with the current assistant’s exact target, such as `cursor`, `claude-code`, `gemini-cli` or `trae`. For `import`, finish by adding the returned settings. A `remote` target stops before downloading. For custom profiles use the general setup below.
 
 **Codex**
 

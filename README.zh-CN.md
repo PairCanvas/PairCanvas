@@ -12,7 +12,7 @@
 请在当前助手中安装 PairCanvas，并验证是否可用。 https://github.com/Shengxiang-cn/PairCanvas-Plugins
 ```
 
-Codex、WorkBuddy、Antigravity 2 和其他支持本机 stdio MCP 的助手都用这一句。[助手安装步骤](#助手安装步骤)
+Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[查看助手清单](#助手清单) · [助手安装步骤](#助手安装步骤)
 
 装好后，新开聊天说 **「打开 PairCanvas」**。首次打开时，按 Mac 提示[选择项目文件夹](docs/tutorial.zh-CN.md)。
 
@@ -48,6 +48,56 @@ Codex、WorkBuddy、Antigravity 2 和其他支持本机 stdio MCP 的助手都�
 **在 Mac 上创作** · Codex 和 WorkBuddy 有原生插件。能启动本机 stdio 服务的其他桌面助手可通过[本机 MCP](#本机-mcp)接入。请选专用文件夹，试用版暂时不能更换根目录。每次连接都需你确认，授权后当前助手可读写**整个插件项目库**。
 
 **在浏览器里用** · [登录 PairCanvas 网页版](https://paircanvas.com/app)，免安装，也可以进入公司空间共享素材。没有 Apple 芯片 Mac 也可以使用。仅能访问网页的聊天无法在电脑上安装插件。本机确认定稿不会自动发布到公司空间。
+
+## 助手清单
+
+<details>
+<summary>查看每款助手的安装方式</summary>
+
+只需把上面那一句发给当前助手。安装参数供助手查阅。每次只处理一个目标，换助手时需单独接入。本机安装需要 Apple 芯片 Mac 和执行本机命令的权限。
+
+| 助手 | 安装参数 | 接入方式 |
+|---|---|---|
+| Codex | `codex` | 原生插件 |
+| WorkBuddy | `workbuddy` | 原生插件 |
+| Claude Code | `claude-code` | 官方命令行 |
+| Antigravity 2 | `antigravity` | 登记用户配置 |
+| Claude Desktop | `claude-desktop` | 登记用户配置 |
+| Cursor | `cursor` | 登记用户配置 |
+| Gemini CLI | `gemini-cli` | 登记用户配置 |
+| Kiro IDE / CLI | `kiro` | 登记用户配置 |
+| GitHub Copilot CLI | `copilot-cli` | 登记用户配置 |
+| VS Code · Copilot Global | `vscode` | 登记用户配置 |
+| Qwen Code | `qwen-code` | 登记用户配置 |
+| Kimi Code CLI | `kimi-cli` | 登记用户配置 |
+| Qoder CLI | `qoder-cli` | 登记用户配置 |
+| CodeBuddy CLI | `codebuddy-cli` | 登记用户配置 |
+| OpenCode | `opencode` | 登记用户配置 |
+| Zed | `zed` | 登记用户配置 |
+| LM Studio | `lm-studio` | 登记用户配置 |
+| Cline CLI | `cline-cli` | 登记用户配置 |
+| Factory Droid | `droid` | 登记用户配置 |
+| TRAE / TRAE CN | `trae` | 导入 JSON |
+| Windsurf Cascade | `windsurf` | 导入 JSON |
+| Devin Local | `devin` | 填写命令和参数 |
+| Cline extension | `cline` | 导入 JSON |
+| Qoder IDE | `qoder` | 导入 JSON |
+| CodeBuddy IDE | `codebuddy` | 导入 JSON |
+| Cherry Studio | `cherry-studio` | 填写命令和参数 |
+| Chatbox Desktop | `chatbox` | 填写命令和参数 |
+| JetBrains AI Assistant | `jetbrains` | 导入 JSON |
+| VS Code · Local | `vscode-local` | 导入 JSON |
+| OpenClaw | `openclaw` | 导入 JSON |
+| ChatGPT Web | `chatgpt` | 仅远程连接 |
+
+- **登记用户配置** · 使用默认用户配置和标准 JSON。不要覆盖自定义路径、带注释的文件或同名服务。Antigravity 2 各端共享配置。VS Code 的 Copilot Global 与 Copilot CLI 共用用户文件，已登记时先核对。VS Code 旧版 Local 模式用 `vscode-local`。
+- **官方命令行** · Claude Code 通过本机 `claude mcp add` 登记。找不到命令时只输出接入参数。Claude Desktop 使用独立配置。
+- **导入或填写** · 需要在当前助手的 MCP 设置中完成最后一步。仅合并 `paircanvas` 一项。使用表单时，分别填入 `command` 和 `args`，保留路径空格及参数顺序。此时安装器不会修改助手配置。
+- **仅远程连接** · ChatGPT 网页端无法直接启动本机 stdio。可先用 [PairCanvas 网页版](https://paircanvas.com/app)。在不同客户端识别配置与实际加载工具是两步，核对工具列表后再使用。
+
+名单外的本机助手也可按[通用 MCP 步骤](#本机-mcp)接入。
+
+</details>
 
 ## 本机 MCP
 
@@ -106,7 +156,7 @@ Codex、WorkBuddy、Antigravity 2 和其他支持本机 stdio MCP 的助手都�
 <details>
 <summary>核验安装器，只为当前助手接入</summary>
 
-用户明确要求安装时，只处理当前助手。请先读 [release.json](release.json) 中的 `installer`。`assets` 只列出运行包，不能据此判断支持哪些助手。Antigravity 2 可直接用 `antigravity`。优先使用当前助手的原生插件，其他兼容客户端可用本机 MCP。不要根据电脑上安装的其他应用猜测目标。仅在意图或目标不明时询问。无法执行本机命令时，请说明如何在桌面助手中发送上方指令。未经验证不能报告安装成功。
+用户明确要求安装时，只处理当前助手。先按 [release.json](release.json) 的 `installer.clients` 匹配当前助手和版本。`assets` 只列出运行包，不能据此判断支持哪些助手。Antigravity 2 可直接用 `antigravity`。优先使用当前助手的原生插件，其他兼容客户端可用本机 MCP。不要根据电脑上安装的其他应用猜测目标。仅在意图或目标不明时询问。无法执行本机命令时，请说明如何在桌面助手中发送上方指令。未经验证不能报告安装成功。
 
 1. 确认使用 Apple 芯片 Mac 和兼容的桌面助手，了解[试用许可](LICENSE.md)。[安装器](install.sh)以当前用户权限运行，按固定摘要核对完整包，无需另装 Node、Git，无需管理员权限或后台自启。
 2. 在临时目录下载脚本，核对摘要并审阅内容。已有仓库副本时也用相同摘要核验。
@@ -115,10 +165,12 @@ Codex、WorkBuddy、Antigravity 2 和其他支持本机 stdio MCP 的助手都�
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' '4d9c11a7f246b1baf26a5be8fe48d544806483b9630e9e04ba9346d3e9cdc404' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' 'e9082c84f29dcbeb8b8703f0647e9e39ebcd9ff32303c6f66f335190966eb9a0' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. 核验通过后，在同一 shell 中**只运行对应的一行**。若分次执行，请改用上一步打印的脚本绝对路径。
+
+用 `/bin/sh "$pc_dir/install.sh" --list` 可离线查表。对清单中可本机安装的助手，使用 `/bin/sh "$pc_dir/install.sh" TARGET`，把 `TARGET` 换成当前助手的安装参数，例如 `cursor`、`claude-code`、`gemini-cli`、`trae`。`import` 需要导入返回的配置，`remote` 不会下载。自定义配置请使用下方通用接入方式。
 
 **Codex**
 

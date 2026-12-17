@@ -1,11 +1,221 @@
 {
   "installer": {
     "file": "install.sh",
-    "sha256": "4d9c11a7f246b1baf26a5be8fe48d544806483b9630e9e04ba9346d3e9cdc404",
+    "sha256": "e9082c84f29dcbeb8b8703f0647e9e39ebcd9ff32303c6f66f335190966eb9a0",
     "native": [
       "codex",
       "workbuddy"
     ],
+    "clients": {
+      "codex": {
+        "name": "Codex",
+        "mode": "native"
+      },
+      "workbuddy": {
+        "name": "WorkBuddy",
+        "mode": "native"
+      },
+      "claude-code": {
+        "name": "Claude Code",
+        "mode": "cli",
+        "schema": "stdio"
+      },
+      "antigravity": {
+        "name": "Antigravity 2",
+        "mode": "register",
+        "path": ".gemini/config/mcp_config.json",
+        "aliases": [
+          "agy"
+        ]
+      },
+      "claude-desktop": {
+        "name": "Claude Desktop",
+        "mode": "register",
+        "path": "Library/Application Support/Claude/claude_desktop_config.json"
+      },
+      "cursor": {
+        "name": "Cursor",
+        "mode": "register",
+        "path": ".cursor/mcp.json"
+      },
+      "gemini-cli": {
+        "name": "Gemini CLI",
+        "mode": "register",
+        "path": ".gemini/settings.json",
+        "aliases": [
+          "gemini"
+        ]
+      },
+      "kiro": {
+        "name": "Kiro IDE / CLI",
+        "mode": "register",
+        "path": ".kiro/settings/mcp.json",
+        "aliases": [
+          "kiro-cli"
+        ]
+      },
+      "copilot-cli": {
+        "name": "GitHub Copilot CLI",
+        "mode": "register",
+        "path": ".copilot/mcp-config.json",
+        "schema": "copilot",
+        "aliases": [
+          "copilot",
+          "github-copilot"
+        ]
+      },
+      "vscode": {
+        "name": "VS Code · Copilot Global",
+        "mode": "register",
+        "path": ".copilot/mcp-config.json",
+        "schema": "copilot-stdio",
+        "aliases": [
+          "vs-code"
+        ]
+      },
+      "qwen-code": {
+        "name": "Qwen Code",
+        "mode": "register",
+        "path": ".qwen/settings.json",
+        "aliases": [
+          "qwen"
+        ]
+      },
+      "kimi-cli": {
+        "name": "Kimi Code CLI",
+        "mode": "register",
+        "path": ".kimi/mcp.json",
+        "aliases": [
+          "kimi",
+          "kimi-code"
+        ]
+      },
+      "qoder-cli": {
+        "name": "Qoder CLI",
+        "mode": "register",
+        "path": ".qoder/settings.json"
+      },
+      "codebuddy-cli": {
+        "name": "CodeBuddy CLI",
+        "mode": "register",
+        "path": ".codebuddy/.mcp.json"
+      },
+      "opencode": {
+        "name": "OpenCode",
+        "mode": "register",
+        "path": ".config/opencode/opencode.json",
+        "schema": "opencode"
+      },
+      "zed": {
+        "name": "Zed",
+        "mode": "register",
+        "path": ".config/zed/settings.json",
+        "schema": "zed"
+      },
+      "lm-studio": {
+        "name": "LM Studio",
+        "mode": "register",
+        "path": ".lmstudio/mcp.json",
+        "aliases": [
+          "lmstudio"
+        ]
+      },
+      "cline-cli": {
+        "name": "Cline CLI",
+        "mode": "register",
+        "path": ".cline/data/settings/cline_mcp_settings.json"
+      },
+      "droid": {
+        "name": "Factory Droid",
+        "mode": "register",
+        "path": ".factory/mcp.json",
+        "schema": "stdio",
+        "aliases": [
+          "factory"
+        ]
+      },
+      "trae": {
+        "name": "TRAE / TRAE CN",
+        "mode": "import",
+        "aliases": [
+          "trae-cn",
+          "trae-solo"
+        ],
+        "location": "MCP Servers > Add manually"
+      },
+      "windsurf": {
+        "name": "Windsurf Cascade",
+        "mode": "import",
+        "location": "MCP settings > raw JSON"
+      },
+      "devin": {
+        "name": "Devin Local",
+        "mode": "import",
+        "schema": "fields",
+        "location": "Customize > MCPs > This computer"
+      },
+      "cline": {
+        "name": "Cline extension",
+        "mode": "import",
+        "location": "MCP Servers > Configure"
+      },
+      "qoder": {
+        "name": "Qoder IDE",
+        "mode": "import",
+        "aliases": [
+          "qoder-ide"
+        ],
+        "location": "MCP settings"
+      },
+      "codebuddy": {
+        "name": "CodeBuddy IDE",
+        "mode": "import",
+        "aliases": [
+          "codebuddy-ide"
+        ],
+        "location": "MCP settings"
+      },
+      "cherry-studio": {
+        "name": "Cherry Studio",
+        "mode": "import",
+        "schema": "fields",
+        "aliases": [
+          "cherry",
+          "cherrystudio"
+        ],
+        "location": "MCP > STDIO"
+      },
+      "chatbox": {
+        "name": "Chatbox Desktop",
+        "mode": "import",
+        "schema": "fields",
+        "location": "MCP > Local (stdio)"
+      },
+      "jetbrains": {
+        "name": "JetBrains AI Assistant",
+        "mode": "import",
+        "location": "AI Assistant > MCP"
+      },
+      "vscode-local": {
+        "name": "VS Code · Local",
+        "mode": "import",
+        "schema": "vscode",
+        "location": "MCP: Open User Configuration"
+      },
+      "openclaw": {
+        "name": "OpenClaw",
+        "mode": "import",
+        "schema": "openclaw",
+        "location": "mcp.servers"
+      },
+      "chatgpt": {
+        "name": "ChatGPT Web",
+        "mode": "remote",
+        "aliases": [
+          "chatgpt-web"
+        ]
+      }
+    },
     "stdio": {
       "antigravity": {
         "argument": "antigravity",
