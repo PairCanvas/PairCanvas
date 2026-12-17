@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "paircanvas-studio",
   "version": "0.9.4-preview.2",
-  "description": "PairCanvas 本机试用版 · 按项目保存图片、在图库选图和画布改稿。仅支持 Apple 芯片 Mac。",
+  "description": "Organize images by project, compare drafts on a canvas and save final picks locally. Preview for Macs with Apple silicon.",
   "license": "SEE LICENSE IN LICENSE.md",
   "extensions": {
     "com.openai": {
