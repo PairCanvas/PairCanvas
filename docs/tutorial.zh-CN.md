@@ -1,12 +1,12 @@
 # 用 PairCanvas 给演出海报比稿
 
-[English](tutorial.md) · [简体中文](tutorial.zh-CN.md) · [安装说明](../README.zh-CN.md) · [Mac 试用版 0.9.4-preview.3](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.3)
+[English](tutorial.md) · [简体中文](tutorial.zh-CN.md) · [安装说明](../README.zh-CN.md) · [Mac 试用版 0.9.4-preview.4](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
 
 用两张海报练习选稿、圈出要改的日期，再到访达里找到原图和定稿。下面的截图来自 Mac 插件。点工具栏的 **中文** 即可跟着操作。切换语言会保留作品名、分页名、提示词和图片。
 
 ## 1. 打开本机项目库
 
-在 Codex 或 WorkBuddy 桌面端新开聊天，说 **「打开 PairCanvas」**。第一次打开时，在 Mac 上选一个专用文件夹。试用版会记住这个目录。授权前请确认当前助手可以读写**库内的全部作品**。
+在已接入 PairCanvas 的桌面助手中新开聊天，说 **「打开 PairCanvas」**。第一次打开时，在 Mac 上选一个专用文件夹。试用版会记住这个目录。授权前请确认当前助手可以读写**库内的全部作品**。
 
 打开下面两张练习图，分别在 GitHub 上点 **Download raw file**，保存到下载文件夹，保留原文件名。
 

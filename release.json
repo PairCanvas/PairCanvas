@@ -1,18 +1,23 @@
 {
-  "version": "0.9.4-preview.3",
-  "ui": "0.9.4-preview.3+b1e1321ab9e5c7cac35e",
+  "version": "0.9.4-preview.4",
+  "ui": "0.9.4-preview.4+ea65ae28e462fcdb9617",
   "platform": "darwin",
   "arch": "arm64",
+  "localMcp": {
+    "transport": "stdio",
+    "installerArgument": "mcp",
+    "runtimeAsset": "codex"
+  },
   "assets": [
     {
       "host": "codex",
-      "url": "https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.3/PairCanvas-codex-0.9.4-preview.3-mac-arm64.zip",
-      "sha256": "3cd8f90f3199aad3b0bbaed86fbb003c5d751c2ab726399e0346f21a8161da2a"
+      "url": "https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-codex-0.9.4-preview.4-mac-arm64.zip",
+      "sha256": "1bdd5be014853d90905d9f497c14b0fcb144fea598782894952a9538117494fb"
     },
     {
       "host": "workbuddy",
-      "url": "https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.3/PairCanvas-workbuddy-0.9.4-preview.3-mac-arm64.zip",
-      "sha256": "fd71949b39df110b8ea70cf3471532c097663c8bae5712a7ddf401f341a007db"
+      "url": "https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-workbuddy-0.9.4-preview.4-mac-arm64.zip",
+      "sha256": "75b6ce15458fcaa03d414dca10e4887c8af43cce8b9e8f92e12d2ed296e40908"
     }
   ]
 }

@@ -1,12 +1,12 @@
 # Compare two concert posters in PairCanvas
 
-[English](tutorial.md) · [简体中文](tutorial.zh-CN.md) · [Install](../README.md) · [Mac preview 0.9.4-preview.3](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.3)
+[English](tutorial.md) · [简体中文](tutorial.zh-CN.md) · [Install](../README.md) · [Mac preview 0.9.4-preview.4](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
 
 Choose a poster for a concert, give your assistant one precise edit and keep a final copy in Finder. These screenshots come from the Mac plugin. Select **EN** in the toolbar to follow along. Switching languages preserves names, prompts and artwork.
 
 ## 1. Open your local library
 
-In a fresh Codex or WorkBuddy desktop chat, say **Open PairCanvas**. First time here? Choose a dedicated folder on your Mac. This preview remembers that folder. Only approve a connection if the assistant may read and edit **every work** in that library.
+In a fresh chat with your connected desktop assistant, say **Open PairCanvas**. First time here? Choose a dedicated folder on your Mac. This preview remembers that folder. Only approve a connection if the assistant may read and edit **every work** in that library.
 
 Save both sample images to Downloads. Open each link and use **Download raw file** on GitHub. Keep the filenames.
 

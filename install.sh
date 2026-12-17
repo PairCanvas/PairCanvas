@@ -4,30 +4,38 @@ set -eu
 umask 077
 fail() { printf '%s\n' "$1" >&2; exit 1; }
 unset CDPATH NODE_OPTIONS NODE_PATH
-codex_path=$(command -v codex || true)
+codex_path=""
+if [ "${1:-}" = codex ]; then codex_path=$(command -v codex || true); fi
 export PATH=/usr/bin:/bin
 [ "$(uname -s)/$(uname -m)" = Darwin/arm64 ] || fail 'An Apple silicon Mac and a native arm64 session are required.'
 [ "$(id -u)" != 0 ] || fail 'Run as your regular Mac user. Administrator privileges are unnecessary.'
 case "$HOME" in /*) ;; *) fail 'Missing home directory.';; esac
-[ "$#" = 1 ] || [ "$#" = 2 ] || fail 'Usage: /bin/sh install.sh codex OR /bin/sh install.sh workbuddy [absolute ZIP path]'
+[ "$#" = 1 ] || [ "$#" = 2 ] || fail 'Usage: /bin/sh install.sh {codex|workbuddy|mcp} [absolute ZIP path]'
 host=$1
+archive_host=$host
 case "$host" in
+  mcp)
+    # The two release ZIPs share a runtime. No plugin manager is used here.
+    archive_host=codex
+    expected='1bdd5be014853d90905d9f497c14b0fcb144fea598782894952a9538117494fb'
+    cli=''
+    ;;
   codex)
-    expected='3cd8f90f3199aad3b0bbaed86fbb003c5d751c2ab726399e0346f21a8161da2a'
+    expected='1bdd5be014853d90905d9f497c14b0fcb144fea598782894952a9538117494fb'
     cli=/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex
     if [ ! -x "$cli" ]; then cli=/Applications/Codex.app/Contents/Resources/codex; fi
     if [ ! -x "$cli" ]; then cli="$codex_path"; fi
     case "$cli" in /*) [ -x "$cli" ] || fail 'Install Codex desktop first.';; *) fail 'Install Codex desktop or its official CLI first.';; esac
     ;;
   workbuddy)
-    expected='fd71949b39df110b8ea70cf3471532c097663c8bae5712a7ddf401f341a007db'
+    expected='75b6ce15458fcaa03d414dca10e4887c8af43cce8b9e8f92e12d2ed296e40908'
     cli=/Applications/WorkBuddy.app/Contents/Resources/app.asar.unpacked/cli/dist/codebuddy-lite-wb.mjs
     [ -f "$cli" ] || fail 'WorkBuddy desktop was not found. Try installing from the Plugins panel.'
     ;;
-  *) fail 'Choose one host, codex or workbuddy.';;
+  *) fail 'Expected codex, workbuddy or mcp.';;
 esac
-version='0.9.4-preview.3'
-url='https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.3/'"PairCanvas-$host-$version-mac-arm64.zip"
+version='0.9.4-preview.4'
+url='https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/'"PairCanvas-$archive_host-$version-mac-arm64.zip"
 base="$HOME/Library/Application Support/PairCanvas"
 dir="$base/Installers/$host-$version"
 for part in "$base" "$base/Installers" "$dir"; do
@@ -52,7 +60,7 @@ if [ "$#" = 2 ]; then
   [ -f "$2" ] || fail 'ZIP file not found.'
   cp "$2" "$tmp/download.zip"
 elif [ ! -f "$zip" ]; then
-  echo "Downloading the $host package from GitHub (about 72 MiB)…"
+  echo "Downloading the $host package from GitHub (about 72 MiB)…" >&2
   [ ! -L "$partial" ] || fail 'Unexpected partial download path.'
   if [ -f "$partial" ]; then
     [ "$(stat -f '%l' "$partial")" = 1 ] || fail 'Stopped. The partial download has multiple hard links.'
@@ -62,7 +70,7 @@ elif [ ! -f "$zip" ]; then
   attempt=1
   while :; do
     if [ -s "$tmp/download.zip" ]; then
-      echo "Received $(stat -f '%z' "$tmp/download.zip") bytes. Resuming from GitHub…"
+      echo "Received $(stat -f '%z' "$tmp/download.zip") bytes. Resuming from GitHub…" >&2
     fi
     status=0
     http=$(curl -q -fsSL --proto '=https' --proto-redir '=https' --continue-at - \
@@ -71,7 +79,7 @@ elif [ ! -f "$zip" ]; then
     if [ "$http" = 416 ]; then
       # A prior transfer may have finished just before the connection dropped.
       if [ -f "$tmp/download.zip" ] && [ "$(shasum -a 256 < "$tmp/download.zip" | cut -d' ' -f1)" = "$expected" ]; then break; fi
-      echo 'Invalid partial download. Starting over…'
+      echo 'Invalid partial download. Starting over…' >&2
       status=33
     fi
     case "$status" in
@@ -81,7 +89,7 @@ elif [ ! -f "$zip" ]; then
       *) downloading=no; fail 'Download failed. Check the network and free disk space.' ;;
     esac
     [ "$attempt" -lt 4 ] || fail "Interrupted. Retry to resume or pass the downloaded ZIP as the second argument. $url"
-    echo 'Slow or interrupted connection. Retrying…'
+    echo 'Slow or interrupted connection. Retrying…' >&2
     sleep "$attempt"
     attempt=$((attempt + 1))
   done
@@ -93,7 +101,7 @@ else
   input="$zip"
 fi
 [ "$(shasum -a 256 < "$input" | cut -d' ' -f1)" = "$expected" ] || fail "SHA-256 mismatch. Stopped. Download the matching ZIP again. $url"
-echo 'Package verified. Checking plugin status…'
+echo 'Package verified. Checking plugin status…' >&2
 ditto -x -k "$input" "$tmp/verified"
 node="$tmp/verified/plugins/paircanvas-studio/runtime/node/bin/node"
 [ -x "$node" ] || fail 'Bundled Node runtime missing.'
@@ -202,6 +210,13 @@ function checkTools(row) {
   if (!target?.startsWith("/"))
     stop("Plugin cache missing. Check the installation in your assistant.");
   verifyFiles(join(root, "plugins/paircanvas-studio"), target);
+  probeRuntime(target);
+}
+function probeRuntime(target) {
+  const spec = {
+    command: join(target, "runtime/node/bin/node"),
+    args: [join(target, "runtime/server/main.mjs"), host],
+  };
   const messages = [
     {
       id: 1,
@@ -215,20 +230,16 @@ function checkTools(row) {
     { method: "notifications/initialized" },
     { id: 2, method: "tools/list", params: {} },
   ];
-  const probe = spawnSync(
-    join(target, "runtime/node/bin/node"),
-    [join(target, "runtime/server/main.mjs"), host],
-    {
-      cwd: target,
-      timeout: 20000,
-      encoding: "utf8",
-      env: { HOME: homedir(), PATH: "/usr/bin:/bin" },
-      input:
-        messages
-          .map((message) => JSON.stringify({ jsonrpc: "2.0", ...message }))
-          .join("\n") + "\n",
-    },
-  );
+  const probe = spawnSync(spec.command, spec.args, {
+    cwd: target,
+    timeout: 20000,
+    encoding: "utf8",
+    env: { HOME: homedir(), PATH: "/usr/bin:/bin" },
+    input:
+      messages
+        .map((message) => JSON.stringify({ jsonrpc: "2.0", ...message }))
+        .join("\n") + "\n",
+  });
   if (probe.status === 0) {
     try {
       const results = probe.stdout
@@ -241,17 +252,17 @@ function checkTools(row) {
           version &&
         tools?.some((tool) => tool.name === "open_paircanvas")
       ) {
-        console.log(
+        console.error(
           "Startup verified. Found " +
             tools.length +
             " tools including open_paircanvas.",
         );
-        return;
+        return spec;
       }
     } catch {}
   }
   stop(
-    "Registered but the startup check failed. Check host and system warnings. Do not bypass security controls.",
+    "The startup check failed. Check host and system warnings. Do not bypass security controls.",
   );
 }
 function confirm(row) {
@@ -275,16 +286,7 @@ function confirm(row) {
       ". Start a new chat and say “Open PairCanvas”. Choose and approve your dedicated folder yourself.",
   );
 }
-const previous = installed();
-if (previous) {
-  if (!verifyMarket())
-    stop(
-      "Found a plugin with this name. Existing settings were preserved. Check the marketplace source.",
-    );
-  verifyFiles("verified", root);
-  confirm(previous);
-} else {
-  const known = verifyMarket();
+function stage() {
   if (existsSync("download.zip"))
     renameSync("download.zip", join(dir, "release.zip"));
   if (lstatSync(root, { throwIfNoEntry: false })) {
@@ -293,23 +295,44 @@ if (previous) {
     renameSync("verified", root);
     node = join(root, "plugins/paircanvas-studio/runtime/node/bin/node");
   }
-  if (!known) {
-    plugin("marketplace", "add", root);
-    if (!verifyMarket()) stop("Could not verify the registered marketplace.");
+}
+if (host === "mcp") {
+  stage();
+  const spec = probeRuntime(join(root, "plugins/paircanvas-studio"));
+  console.error(
+    "Local server ready. Add this stdio server to the current assistant and verify open_paircanvas there. No client settings were changed.",
+  );
+  console.log(JSON.stringify({ mcpServers: { paircanvas: spec } }, null, 2));
+} else {
+  const previous = installed();
+  if (previous) {
+    if (!verifyMarket())
+      stop(
+        "Found a plugin with this name. Existing settings were preserved. Check the marketplace source.",
+      );
+    verifyFiles("verified", root);
+    confirm(previous);
+  } else {
+    const known = verifyMarket();
+    stage();
+    if (!known) {
+      plugin("marketplace", "add", root);
+      if (!verifyMarket()) stop("Could not verify the registered marketplace.");
+    }
+    console.log("Installing " + id + "…");
+    if (codex) plugin("add", id);
+    else plugin("install", id, "--scope", "user");
+    let result = installed();
+    if (
+      !codex &&
+      result?.scope === "user" &&
+      result.version === version &&
+      result.enabled === false
+    ) {
+      plugin("enable", id);
+      result = installed();
+    }
+    confirm(result);
   }
-  console.log("Installing " + id + "…");
-  if (codex) plugin("add", id);
-  else plugin("install", id, "--scope", "user");
-  let result = installed();
-  if (
-    !codex &&
-    result?.scope === "user" &&
-    result.version === version &&
-    result.enabled === false
-  ) {
-    plugin("enable", id);
-    result = installed();
-  }
-  confirm(result);
 }
 PAIR_CANVAS_JS
