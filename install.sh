@@ -4,13 +4,35 @@ set -eu
 umask 077
 fail() { printf '%s\n' "$1" >&2; exit 1; }
 unset CDPATH NODE_OPTIONS NODE_PATH
+if [ "$#" = 1 ] && [ "$1" = --help ]; then
+  echo 'Usage: /bin/sh install.sh {codex|workbuddy|antigravity|mcp} [absolute ZIP path]'
+  echo 'Antigravity 2 uses its shared user MCP config. The mcp target prints stdio JSON without writing client settings.'
+  echo 'For another compatible mcpServers client: /bin/sh install.sh mcp --config "/absolute/path/to/mcp.json" [absolute ZIP path]'
+  exit 0
+fi
 codex_path=""
 if [ "${1:-}" = codex ]; then codex_path=$(command -v codex || true); fi
 export PATH=/usr/bin:/bin
 [ "$(uname -s)/$(uname -m)" = Darwin/arm64 ] || fail 'An Apple silicon Mac and a native arm64 session are required.'
 [ "$(id -u)" != 0 ] || fail 'Run as your regular Mac user. Administrator privileges are unnecessary.'
 case "$HOME" in /*) ;; *) fail 'Missing home directory.';; esac
-[ "$#" = 1 ] || [ "$#" = 2 ] || fail 'Usage: /bin/sh install.sh {codex|workbuddy|mcp} [absolute ZIP path]'
+target=''
+case "${1:-}" in
+  antigravity)
+    target=antigravity
+    shift
+    set -- mcp "$@"
+    ;;
+  mcp)
+    if [ "${2:-}" = --config ]; then
+      case "${3:-}" in "$HOME"/*.json) target="$3";; *) fail 'Expected an absolute user MCP JSON config path under HOME.';; esac
+      shift 3
+      set -- mcp "$@"
+    fi
+    ;;
+esac
+[ "$#" = 1 ] || [ "$#" = 2 ] || fail 'Run /bin/sh install.sh --help for the supported assistant targets.'
+if [ "$#" = 2 ]; then case "$2" in /*) ;; *) fail 'Expected an absolute ZIP path.';; esac; fi
 host=$1
 archive_host=$host
 case "$host" in
@@ -32,7 +54,7 @@ case "$host" in
     cli=/Applications/WorkBuddy.app/Contents/Resources/app.asar.unpacked/cli/dist/codebuddy-lite-wb.mjs
     [ -f "$cli" ] || fail 'WorkBuddy desktop was not found. Try installing from the Plugins panel.'
     ;;
-  *) fail 'Expected codex, workbuddy or mcp.';;
+  *) fail 'Expected codex, workbuddy, antigravity or mcp.';;
 esac
 version='0.9.4-preview.4'
 url='https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/'"PairCanvas-$archive_host-$version-mac-arm64.zip"
@@ -107,15 +129,193 @@ node="$tmp/verified/plugins/paircanvas-studio/runtime/node/bin/node"
 [ -x "$node" ] || fail 'Bundled Node runtime missing.'
 [ ! -L "$dir/install.lock" ] || fail 'Unexpected lock path.'
 cd "$tmp"
-# Only the verified archive supplies the runtime. The host still owns its configuration.
-lockf -k -t 180 "$dir/install.lock" "$node" --input-type=module - "$host" "$cli" "$dir" "$version" <<'PAIR_CANVAS_JS'
-// Bundled into install.sh. Never read credentials or edit assistant settings.
+# Only the verified archive supplies the runtime. Only an explicit MCP registration target can change client settings.
+lockf -k -t 180 "$dir/install.lock" "$node" --input-type=module - "$host" "$cli" "$dir" "$version" "$target" <<'PAIR_CANVAS_JS'
+// Included verbatim in the verified installer. Only an explicit target can write.
+// Preserve all prior bytes, including unknown settings and large numeric IDs.
+import * as fs from "node:fs";
+import { basename, dirname, resolve } from "node:path";
+import { randomUUID } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
+import { isUtf8 } from "node:buffer";
+
+function ensure(value) {
+  if (!value) throw Error("Unsafe or ambiguous MCP configuration");
+}
+const object = (value) =>
+  value !== null && typeof value === "object" && !Array.isArray(value);
+const info = (path) => fs.lstatSync(path, { throwIfNoEntry: false });
+function checkDir(path) {
+  const st = info(path);
+  ensure(
+    st?.isDirectory() && st.uid === process.getuid() && !(st.mode & 0o022),
+  );
+}
+const configLimit = 2 * 1024 * 1024;
+function readConfig(file) {
+  const st = info(file);
+  if (!st) return null;
+  ensure(
+    st.isFile() &&
+      st.nlink === 1 &&
+      st.uid === process.getuid() &&
+      !(st.mode & 0o022) &&
+      (st.mode & 0o600) === 0o600 &&
+      st.size <= configLimit,
+  );
+  const fd = fs.openSync(
+    file,
+    fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK,
+  );
+  try {
+    const opened = fs.fstatSync(fd);
+    ensure(opened.ino === st.ino && opened.dev === st.dev);
+    const bytes = fs.readFileSync(fd);
+    ensure(isUtf8(bytes));
+    return {
+      ino: st.ino,
+      dev: st.dev,
+      time: st.ctimeMs,
+      text: bytes.toString(),
+    };
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+// JSON.parse validates syntax but accepts duplicate keys. Refuse ambiguous input
+// before locating the opening brace of the top-level mcpServers object.
+function insertion(text) {
+  const stack = [];
+  let at,
+    servers = false;
+  for (const match of text.matchAll(/"(?:[^"\\]|\\.)*"|[{}\[\]]/g)) {
+    const token = match[0];
+    if (token === "{" || token === "[") {
+      if (servers || !stack.length) at = match.index + 1;
+      servers = false;
+      stack.push(new Set());
+    } else if (token === "}" || token === "]") stack.pop();
+    else if (/^\s*:/.test(text.slice(match.index + token.length))) {
+      const key = JSON.parse(token);
+      const keys = stack.at(-1);
+      ensure(!keys.has(key));
+      keys.add(key);
+      servers = stack.length === 1 && key === "mcpServers";
+    }
+  }
+  return at;
+}
+
+export function mergeServer(original, spec) {
+  const text = original.trim() ? original : "{}\n";
+  const config = JSON.parse(text);
+  ensure(object(config));
+  const at = insertion(text);
+  const nested = Object.hasOwn(config, "mcpServers");
+  const servers = nested ? config.mcpServers : {};
+  ensure(object(servers));
+  for (const [name, value] of Object.entries(servers)) {
+    if (
+      name
+        .toLowerCase()
+        .replace(/[\s_-]/g, "")
+        .startsWith("paircanvas") ||
+      (value?.command === spec.command &&
+        isDeepStrictEqual(value.args, spec.args))
+    ) {
+      ensure(name === "paircanvas" && isDeepStrictEqual(value, spec));
+    }
+  }
+  if (Object.hasOwn(servers, "paircanvas")) return original;
+  const entry = { paircanvas: spec };
+  const add = nested ? entry : { mcpServers: entry };
+  const comma = Object.keys(nested ? servers : config).length ? "," : "";
+  const result =
+    text.slice(0, at) +
+    JSON.stringify(add, null, 2).slice(1, -1) +
+    comma +
+    text.slice(at);
+  const expected = { ...config, mcpServers: { ...servers, ...entry } };
+  ensure(isDeepStrictEqual(JSON.parse(result), expected));
+  return result;
+}
+
+export function registerStdio(home, target, spec) {
+  const ag = target === "antigravity";
+  checkDir(home);
+  const file = ag ? resolve(home, ".gemini/config/mcp_config.json") : target;
+  ensure(
+    file.startsWith(home + "/") &&
+      file === resolve(file) &&
+      !/[\x00-\x1f]/.test(file),
+  );
+  ensure(
+    /^(?:[\w.-]*mcp[\w.-]*|claude_desktop_config)\.json$/i.test(basename(file)),
+  );
+  const dir = dirname(file);
+  const checkParents = (create) => {
+    let path = home;
+    for (const part of dir
+      .slice(home.length + 1)
+      .split("/")
+      .filter(Boolean)) {
+      path = resolve(path, part);
+      if (create && !info(path)) fs.mkdirSync(path, { mode: 0o700 });
+      checkDir(path);
+    }
+  };
+  if (ag) {
+    const parent = resolve(home, ".gemini");
+    const legacy = resolve(parent, "antigravity");
+    if (info(parent)) {
+      checkDir(parent);
+      if (info(legacy)) {
+        checkDir(legacy);
+        if (info(resolve(legacy, "mcp_config.json")) && !info(file))
+          throw Error("Check the active Antigravity profile");
+      }
+    }
+  }
+  checkParents(ag);
+  const before = readConfig(file);
+  if (!ag && before?.text.trim()) {
+    const current = JSON.parse(before.text);
+    ensure(
+      object(current) &&
+        (!Object.keys(current).length || Object.hasOwn(current, "mcpServers")),
+    );
+  }
+  const text = mergeServer(before?.text ?? "", spec);
+  if (before?.text === text) return "Already registered";
+  ensure(Buffer.byteLength(text, "utf8") <= configLimit);
+  const tmp = resolve(dir, ".paircanvas-" + randomUUID() + ".tmp");
+  const fd = fs.openSync(tmp, "wx", 0o600);
+  try {
+    try {
+      fs.writeFileSync(fd, text);
+      fs.fsyncSync(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
+    checkParents(false);
+    ensure(isDeepStrictEqual(readConfig(file), before));
+    if (before) fs.renameSync(tmp, file);
+    else fs.linkSync(tmp, file);
+  } finally {
+    if (info(tmp)) fs.unlinkSync(tmp);
+  }
+  ensure(readConfig(file)?.text === text);
+  return "Registered";
+}
+
+// Bundled into install.sh. Only modify the requested registration. Never log config contents.
 import { spawnSync } from "node:child_process";
 import { existsSync, lstatSync, renameSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-const [host, cli, dir, version] = process.argv.slice(2);
+const [host, cli, dir, version, targetConfig] = process.argv.slice(2);
 const codex = host === "codex";
 const market = "paircanvas-preview";
 const id = "paircanvas-studio@" + market;
@@ -250,7 +450,8 @@ function probeRuntime(target) {
       if (
         results.find((r) => r.id === 1)?.result?.serverInfo?.version ===
           version &&
-        tools?.some((tool) => tool.name === "open_paircanvas")
+        tools?.some((tool) => tool.name === "open_paircanvas") &&
+        tools.some((tool) => tool.name === "list_works")
       ) {
         console.error(
           "Startup verified. Found " +
@@ -299,10 +500,30 @@ function stage() {
 if (host === "mcp") {
   stage();
   const spec = probeRuntime(join(root, "plugins/paircanvas-studio"));
-  console.error(
-    "Local server ready. Add this stdio server to the current assistant and verify open_paircanvas there. No client settings were changed.",
-  );
-  console.log(JSON.stringify({ mcpServers: { paircanvas: spec } }, null, 2));
+  if (targetConfig) {
+    try {
+      const result = registerStdio(homedir(), targetConfig, spec);
+      console.log(
+        result +
+          " paircanvas " +
+          version +
+          " in " +
+          (targetConfig === "antigravity"
+            ? "the shared Antigravity 2 MCP config"
+            : "the selected MCP config") +
+          ". Reload MCP servers and check for open_paircanvas in the assistant. Client activation is not yet verified.",
+      );
+    } catch {
+      stop(
+        "Could not safely confirm MCP registration. Check the active config, permissions, JSON syntax or a conflicting/disabled entry. Do not overwrite settings. Use mcp without --config for manual setup.",
+      );
+    }
+  } else {
+    console.error(
+      "Local server ready. Add this stdio server to the current assistant and verify open_paircanvas there. No client settings were changed.",
+    );
+    console.log(JSON.stringify({ mcpServers: { paircanvas: spec } }, null, 2));
+  }
 } else {
   const previous = installed();
   if (previous) {

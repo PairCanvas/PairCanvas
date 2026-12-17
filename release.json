@@ -1,4 +1,29 @@
 {
+  "installer": {
+    "file": "install.sh",
+    "sha256": "4d9c11a7f246b1baf26a5be8fe48d544806483b9630e9e04ba9346d3e9cdc404",
+    "native": [
+      "codex",
+      "workbuddy"
+    ],
+    "stdio": {
+      "antigravity": {
+        "argument": "antigravity",
+        "config": "~/.gemini/config/mcp_config.json",
+        "scope": "Antigravity 2 user profile"
+      },
+      "json": [
+        "mcp",
+        "--config",
+        "<absolute user MCP JSON path>"
+      ],
+      "exportOnly": [
+        "mcp"
+      ],
+      "server": "paircanvas",
+      "verifyTool": "open_paircanvas"
+    }
+  },
   "version": "0.9.4-preview.4",
   "ui": "0.9.4-preview.4+ea65ae28e462fcdb9617",
   "platform": "darwin",

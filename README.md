@@ -12,6 +12,8 @@ Copy the entire line, including the GitHub link, into a desktop AI assistant tha
 Please install PairCanvas in this assistant and verify that it works. https://github.com/Shengxiang-cn/PairCanvas-Plugins
 ```
 
+Use the same request in Codex, WorkBuddy, Antigravity 2 or another local stdio MCP client. [Assistant setup](#installation-instructions-for-assistants)
+
 Once installed, start a new chat and say **Open PairCanvas**. [Choose a project folder](docs/tutorial.md) when your Mac asks.
 
 ![Codex desktop example. A conversation on the left and two silver headphone finishes on the PairCanvas canvas on the right.](docs/preview/codex.jpg)
@@ -52,11 +54,15 @@ Once installed, start a new chat and say **Open PairCanvas**. [Choose a project 
 <details>
 <summary>Connect another desktop assistant over stdio</summary>
 
-1. Follow [installation instructions for assistants](#installation-instructions-for-assistants) and use the `mcp` command. It takes the shared runtime from the Codex ZIP without requiring Codex or changing any client settings.
-2. Add a local `stdio` server named `paircanvas` to this assistant. Under `mcpServers.paircanvas` in the output, copy `command` and `args` into the corresponding fields. Preserve spaces and argument order. If your client uses JSON, merge only this entry in its format. Check the source of an existing entry before changing it.
-3. Reload the assistant and verify it lists `open_paircanvas`. A successful installer check only confirms the server starts. If your client accepts only remote URLs, use the [web app](https://paircanvas.com/app).
+[Verify the installer](#installation-instructions-for-assistants) first. Both ZIPs contain the same engine. MCP uses the runtime from the Codex ZIP. You don’t need Codex or a path to `start.sh`.
 
-To update, disconnect this server and use the new installer to generate fresh paths. Verify and change only its command and arguments. To disconnect permanently, remove its entry.
+- **Antigravity 2** · The `antigravity` target registers PairCanvas in `~/.gemini/config/mcp_config.json`, shared by the app, IDE and CLI. For a different profile, confirm the active path in MCP Servers first.
+- **Other assistants** · If the current client uses `mcpServers`, use `mcp --config` with its verified user config path. Choose a standard JSON file in an existing directory under your home folder. Its name must contain `mcp` or be `claude_desktop_config.json`. Existing settings must use `mcpServers`. If unsure, use the next option.
+- **Manual setup** · Run `mcp` alone to print settings without changing client files. Use the client’s own MCP settings or CLI to add a local `stdio` server called `paircanvas`. Copy `command` and `args` from `mcpServers.paircanvas`, preserving spaces and argument order. If your client only accepts remote URLs, try the [web app](https://paircanvas.com/app) separately.
+
+Refresh MCP servers and check that the assistant lists `open_paircanvas`. In Antigravity, look under **Customizations → Installed → MCP Servers**. You can restart just the `paircanvas` server. The installer’s probe only confirms that the server starts.
+
+To update, disconnect this server, run the new installer in `mcp` mode and verify the source before replacing just its command and arguments. To uninstall, remove the entry. Keep your project folder.
 
 </details>
 
@@ -100,7 +106,7 @@ Free for personal and internal company trials. All rights reserved. Resale and r
 <details>
 <summary>Verify the installer and set up only the current assistant</summary>
 
-For an explicit request, use the current assistant's native plugin if available, otherwise use local MCP if supported. Never infer the target from other installed apps. Ask only if the intent or target is unclear. Without local command access, explain how to use the prompt in a desktop assistant. Never report success without verification.
+For an explicit install request, check `installer` in [release.json](release.json). The `assets` list names downloads, not supported clients. Use `antigravity` for Antigravity 2, a native plugin for Codex or WorkBuddy, or local MCP for other compatible clients. Never infer the target from other installed apps. Ask only if the intent or target is unclear. Without local command access, explain how to use the prompt in a desktop assistant. Never report success without verification.
 
 1. Confirm an Apple silicon Mac, a compatible assistant and the [trial terms](LICENSE.md). The [installer](install.sh) runs as the current user and checks the pinned ZIP digest. No separate Node, Git, admin rights or startup service are needed.
 2. Download into a temporary folder, check the digest and inspect the script. Verify a local checkout against the same digest.
@@ -109,7 +115,7 @@ For an explicit request, use the current assistant's native plugin if available,
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' 'e8ec4412fa2700acbc08d1e5d57c66f4665c5a531a1e30d867402965dd6c0857' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' '4d9c11a7f246b1baf26a5be8fe48d544806483b9630e9e04ba9346d3e9cdc404' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. Only after verification, run **one** matching command in the same shell. For separate shells use the absolute script path printed above.
@@ -126,7 +132,19 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
 /bin/sh "$pc_dir/install.sh" workbuddy
 ```
 
-**Other compatible desktop assistants**
+**Antigravity 2** · Use only for the shared config above. For legacy or custom profiles use one of the general options below.
+
+```sh
+/bin/sh "$pc_dir/install.sh" antigravity
+```
+
+**Other `mcpServers` clients** · Set `MCP_CONFIG` to the absolute user config path confirmed by the current assistant. Never guess a path or write into a project repository.
+
+```sh
+/bin/sh "$pc_dir/install.sh" mcp --config "${MCP_CONFIG:?Set the verified user MCP config path}"
+```
+
+**Other local stdio clients** · Print settings, then register through the current client’s interface.
 
 ```sh
 /bin/sh "$pc_dir/install.sh" mcp
@@ -134,7 +152,7 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
 
 **Verification**
 
-Check the exit status, version `0.9.4-preview.4` and startup probe. For native plugins verify the enabled entry. For other clients complete [local MCP setup](#local-mcp) and verify the client lists `open_paircanvas`. Report any remaining steps. Keep conflicting sources, older versions and disabled entries intact. Stop if macOS blocks the installation.
+`Registered` confirms a config entry only. If the current session cannot see the tools yet, report that a refresh is pending. Check the exit status, version `0.9.4-preview.4` and startup probe. For native plugins verify the enabled entry. For other clients complete [local MCP setup](#local-mcp) and verify the client lists `open_paircanvas`. Report any remaining steps. Keep conflicting sources, older versions and disabled entries intact. Stop if macOS blocks the installation.
 
 After success, ask the user to start a new chat and say **Open PairCanvas**. Only call `open_paircanvas` when available and requested. Never approve access, choose a folder, import files or change projects during installation.
 

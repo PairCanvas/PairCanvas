@@ -12,6 +12,8 @@
 请在当前助手中安装 PairCanvas，并验证是否可用。 https://github.com/Shengxiang-cn/PairCanvas-Plugins
 ```
 
+Codex、WorkBuddy、Antigravity 2 和其他支持本机 stdio MCP 的助手都用这一句。[助手安装步骤](#助手安装步骤)
+
 装好后，新开聊天说 **「打开 PairCanvas」**。首次打开时，按 Mac 提示[选择项目文件夹](docs/tutorial.zh-CN.md)。
 
 ![Codex 桌面端示例。左侧与助手对话，右侧在 PairCanvas 画布上并排比较两版银色耳机。](docs/preview/codex.zh-CN.webp)
@@ -52,11 +54,15 @@
 <details>
 <summary>通过 stdio 接入其他桌面助手</summary>
 
-1. 按[助手安装步骤](#助手安装步骤)校验脚本，使用 `mcp` 命令。它从 Codex 完整包取用共用组件，无需安装 Codex，不会改写助手设置。
-2. 在当前助手的 MCP 设置里添加名为 `paircanvas` 的本机 `stdio` 服务。将输出中 `mcpServers.paircanvas` 的 `command` 和 `args` 分别填入命令和参数，保留路径空格和参数顺序。支持 JSON 的客户端可按其格式只合并这一项。同名项先核对来源，保留其他配置。
-3. 重新加载助手，确认能列出 `open_paircanvas`。安装器自检通过只表示本机服务可以启动。如果客户端仅支持远程网址，可使用[网页版](https://paircanvas.com/app)。
+先按[助手安装步骤](#助手安装步骤)核验脚本。两个 ZIP 共用同一套本机引擎。MCP 模式从 Codex 包取用引擎，不要求安装 Codex，无需把 `start.sh` 填进助手。
 
-升级前先断开这个服务，用新版脚本生成配置，核对后只更新该服务的命令和参数。需要移除时，删除助手中的这条服务配置即可。
+- **Antigravity 2** · 用 `antigravity` 自动登记到 `~/.gemini/config/mcp_config.json`。桌面端、IDE 与 CLI 共用这份用户配置。如使用其他配置文件，请先在 MCP Servers 中核对路径。
+- **其他助手** · 已确认当前助手使用 `mcpServers` 格式，可用 `mcp --config` 指定它的用户配置。仅支持用户目录下已有文件夹内的标准 JSON 文件，文件名须含 `mcp` 或为 `claude_desktop_config.json`。已存在的非空配置须有 `mcpServers` 字段。路径不明或格式不同，用下一种方式。
+- **手动接入** · 单独运行 `mcp` 仅输出配置。通过当前助手自己的 MCP 设置或命令行添加名为 `paircanvas` 的本机 `stdio` 服务。分别填入 `mcpServers.paircanvas` 中的 `command` 与 `args`，保留路径空格和参数顺序。仅支持远程网址的客户端可另用[网页版](https://paircanvas.com/app)。
+
+刷新助手的 MCP 服务，确认工具列表出现 `open_paircanvas`。Antigravity 在 **Customizations → Installed → MCP Servers** 查看服务，可单独重启 `paircanvas`。安装器自检通过只表示服务能启动。
+
+升级前先断开该服务，用新脚本的 `mcp` 模式生成配置，核对来源后仅更新这条服务的命令和参数。移除时，只删除这条服务。不要删除项目文件夹。
 
 </details>
 
@@ -100,7 +106,7 @@
 <details>
 <summary>核验安装器，只为当前助手接入</summary>
 
-用户明确要求安装时，只处理当前助手。优先使用当前助手的原生插件，其他兼容客户端可用本机 MCP。不要根据电脑上安装的其他应用猜测目标。仅在意图或目标不明时询问。无法执行本机命令时，请说明如何在桌面助手中发送上方指令。未经验证不能报告安装成功。
+用户明确要求安装时，只处理当前助手。请先读 [release.json](release.json) 中的 `installer`。`assets` 只列出运行包，不能据此判断支持哪些助手。Antigravity 2 可直接用 `antigravity`。优先使用当前助手的原生插件，其他兼容客户端可用本机 MCP。不要根据电脑上安装的其他应用猜测目标。仅在意图或目标不明时询问。无法执行本机命令时，请说明如何在桌面助手中发送上方指令。未经验证不能报告安装成功。
 
 1. 确认使用 Apple 芯片 Mac 和兼容的桌面助手，了解[试用许可](LICENSE.md)。[安装器](install.sh)以当前用户权限运行，按固定摘要核对完整包，无需另装 Node、Git，无需管理员权限或后台自启。
 2. 在临时目录下载脚本，核对摘要并审阅内容。已有仓库副本时也用相同摘要核验。
@@ -109,7 +115,7 @@
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' 'e8ec4412fa2700acbc08d1e5d57c66f4665c5a531a1e30d867402965dd6c0857' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' '4d9c11a7f246b1baf26a5be8fe48d544806483b9630e9e04ba9346d3e9cdc404' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. 核验通过后，在同一 shell 中**只运行对应的一行**。若分次执行，请改用上一步打印的脚本绝对路径。
@@ -126,7 +132,19 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
 /bin/sh "$pc_dir/install.sh" workbuddy
 ```
 
-**其他兼容的桌面助手**
+**Antigravity 2** · 仅在使用上述共享配置时运行。旧版或自定义路径按下方通用方式接入。
+
+```sh
+/bin/sh "$pc_dir/install.sh" antigravity
+```
+
+**其他使用 `mcpServers` 的桌面助手** · 先从当前助手确认用户配置的绝对路径，设置 `MCP_CONFIG`。不要猜路径或写入项目仓库。
+
+```sh
+/bin/sh "$pc_dir/install.sh" mcp --config "${MCP_CONFIG:?Set the verified user MCP config path}"
+```
+
+**其他本机 stdio 助手** · 仅输出配置，再通过当前助手的接口完成登记。
 
 ```sh
 /bin/sh "$pc_dir/install.sh" mcp
@@ -134,7 +152,7 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
 
 **核对结果**
 
-检查退出码、版本 `0.9.4-preview.4` 和启动自检。原生插件核对启用状态。其他客户端完成[本机 MCP 设置](#本机-mcp)后，确认助手能列出 `open_paircanvas`。若有未完成的步骤，请明确说明。遇到同名来源冲突、旧版或已停用条目时保留原配置。遇 macOS 拦截请停止。
+`Registered` 只表示配置已经写入，当前会话未加载工具时应说明还需刷新。检查退出码、版本 `0.9.4-preview.4` 和启动自检。原生插件核对启用状态。其他客户端完成[本机 MCP 设置](#本机-mcp)后，确认助手能列出 `open_paircanvas`。若有未完成的步骤，请明确说明。遇到同名来源冲突、旧版或已停用条目时保留原配置。遇 macOS 拦截请停止。
 
 成功后请用户新开聊天说「打开 PairCanvas」。仅在用户提出打开请求且工具已加载时调用 `open_paircanvas`。安装时不代为授权、选择文件夹、导入图片或改动作品。
 
