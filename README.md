@@ -1,45 +1,109 @@
 # PairCanvas
 
-**English** · [简体中文](README.zh-CN.md)　 | 　[First project](docs/tutorial.md) · [Downloads](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4) · [Trial license](LICENSE.md)
+**Your AI canvas, anywhere**
 
-A canvas for your AI assistant. Compare drafts side by side, circle what you want to change, and keep the originals and final picks in project folders on your Mac.
+**English** · [简体中文](README.zh-CN.md)　 [Tutorial](docs/tutorial.md) · [Website](https://paircanvas.com/) · [Downloads](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
 
-**Desktop AI assistants** · Apple silicon Mac · No PairCanvas account required
+**Install from chat** · Apple silicon Mac · No PairCanvas account required
 
-## Install from chat
-
-Paste this into the desktop assistant you want to use. It needs permission to run local commands. Codex and WorkBuddy have native plugins. Other desktop assistants can use [local MCP](#local-mcp) if they can launch a stdio server.
+Copy the entire line, including the GitHub link, into a desktop AI assistant that can run local commands.
 
 ```text
 Please install PairCanvas in this assistant and verify that it works. https://github.com/Shengxiang-cn/PairCanvas-Plugins
 ```
 
-Once the assistant confirms installation, start a new chat and say **Open PairCanvas**. Choose a dedicated folder in the Mac dialog. This preview can't switch the library folder later. Grant access only if you're comfortable giving this assistant read and write access to the **entire library**. Start with the sample images below.
+Once installed, start a new chat and say **Open PairCanvas**. [Choose a project folder](docs/tutorial.md) when your Mac asks.
 
-**[Try it with two posters →](docs/tutorial.md)**　Choose **EN** or **中文** in the toolbar. Switch at any time without leaving your work.
+![Codex desktop example. A conversation on the left and two silver headphone finishes on the PairCanvas canvas on the right.](docs/preview/codex.jpg)
 
-![Two editions of an Orbit concert poster side by side on the PairCanvas canvas](docs/images/canvas.jpg)
+*Codex desktop example · The right image looks warmer. Mark the ear cup and ask your assistant to match the silver on the left.*
 
 ## What you can do
 
-| When you need to… | In PairCanvas |
-| --- | --- |
-| Collect drafts from different chats | Drop images into one gallery, paste from the clipboard, or connect an existing folder inside your library. |
-| Compare a shortlist | Check the thumbnails and place the selected drafts on one canvas page. |
-| Show your assistant an exact change | Circle a detail, copy the marked image and paste it into chat with your request. |
-| Keep the winning version | Confirm a final pick in the gallery. Find a separate copy in Finder and keep both originals. |
+- **Compare drafts** · Put two versions on one canvas. Zoom in to compare color, type and detail.
+- **Work with your AI** · Circle a change and paste the marked image into chat. Use your existing AI plan. PairCanvas doesn’t charge per request.
+- **Keep a project gallery** · Collect images from different chats, search by filename or saved prompt, and keep a separate copy of the final pick in Finder.
+- **Work locally or online** · Keep originals on your Mac. Use the web app to share approved assets with a team.
 
-[Follow the illustrated tutorial](docs/tutorial.md) · [Download a full ZIP](#manual-installation) · [Troubleshooting](#troubleshooting)
+## Try these in chat
+
+**Start a project**
+
+> Open PairCanvas. Create a work called Poster in the Orbit project and open its gallery.
+
+**Request a revision** · Paste your marked image first.
+
+> Enlarge the date I circled. Keep the typeface and colors. Save a new version in Orbit / Poster and keep the original.
+
+**Continue in a new chat**
+
+> Open Orbit / Poster in PairCanvas. Find the poster I marked final and show it next to the other draft. Reuse the existing canvas page.
+
+**[Try it with two concert posters →](docs/tutorial.md)** · [See the canvas](docs/images/canvas.jpg)
+
+## Where to work
+
+**On your Mac** · Codex and WorkBuddy have native plugins. Other desktop assistants can use [local MCP](#local-mcp) if they can launch a stdio server. Use a dedicated folder. Each approved connection can read and edit the **entire plugin library**. This preview remembers your first folder and cannot switch roots.
+
+**In a browser** · [Sign in to PairCanvas](https://paircanvas.com/app) to work without installing a plugin or to share assets in a company space. This also works for people without an Apple silicon Mac. A browser-only chat cannot install local software. Marking a local image final does not publish it to your team.
+
+## Local MCP
+
+<details>
+<summary>Connect another desktop assistant over stdio</summary>
+
+1. Follow [installation instructions for assistants](#installation-instructions-for-assistants) and use the `mcp` command. It takes the shared runtime from the Codex ZIP without requiring Codex or changing any client settings.
+2. Add a local `stdio` server named `paircanvas` to this assistant. Under `mcpServers.paircanvas` in the output, copy `command` and `args` into the corresponding fields. Preserve spaces and argument order. If your client uses JSON, merge only this entry in its format. Check the source of an existing entry before changing it.
+3. Reload the assistant and verify it lists `open_paircanvas`. A successful installer check only confirms the server starts. If your client accepts only remote URLs, use the [web app](https://paircanvas.com/app).
+
+To update, disconnect this server and use the new installer to generate fresh paths. Verify and change only its command and arguments. To disconnect permanently, remove its entry.
+
+</details>
+
+## Manual installation
+
+<details>
+<summary>Download a full ZIP, install offline or use the plugin manager</summary>
+
+Choose one full package for `0.9.4-preview.4`, about 72 MiB. The automatic GitHub source archives omit the runtime.
+
+[Codex or local MCP](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-codex-0.9.4-preview.4-mac-arm64.zip) · [WorkBuddy](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-workbuddy-0.9.4-preview.4-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
+
+- **Local ZIP** · Verify [install.sh](install.sh) using the instructions below. Append the quoted absolute path to the matching command, for example `/bin/sh "$pc_dir/install.sh" mcp "/absolute/path/to/codex.zip"`. Save the installer, checksum and ZIP in advance for offline setup.
+- **Local marketplace** · Compare `shasum -a 256 "/path/to/file.zip"` with the matching checksum. Extract the ZIP to a permanent folder, add it as a local marketplace where supported and enable `paircanvas-studio`.
+- **GitHub marketplace** · In WorkBuddy use **Plugins → +**. In Codex use the plugin CLI. Add `https://github.com/Shengxiang-cn/PairCanvas-Plugins.git` once and select `paircanvas-studio@paircanvas-preview`. First launch downloads and checks the runtime.
+
+</details>
+
+## Troubleshooting
+
+<details>
+<summary>Files, privacy, updates and common installation messages</summary>
+
+**Where are my files?** PairCanvas does not automatically upload your local library. Your AI provider may process what the assistant reads. Use non-sensitive samples. The workspace closes when the last assistant disconnects. This preview does not track external renames or restore projects across devices.
+
+**How do I update or remove it?** Save your work, disconnect all assistants, update through your original source and confirm `0.9.4-preview.4` after restarting. For an extracted ZIP, switch to the new folder in the plugin manager. To remove the plugin, disable or uninstall it there. Keep your library and local index. While using a script installation, keep its files under `~/Library/Application Support/PairCanvas/Installers/`.
+
+- `installed and enabled` · Start a new chat and ask to open PairCanvas.
+- `Resuming from GitHub` · Wait or retry the same command. A full ZIP also works.
+- `SHA-256 mismatch` · Stop and download the matching ZIP again.
+- A conflict, disabled entry or security warning · Preserve existing settings. This preview is not notarized by Apple. Stop if macOS blocks it and keep system protections enabled.
+
+[Report an issue](https://github.com/Shengxiang-cn/PairCanvas-Plugins/issues) with your macOS version, assistant version and steps to reproduce. Omit private images and credentials.
+
+</details>
+
+Free for personal and internal company trials. All rights reserved. Resale and redistribution require written permission. [Trial license](LICENSE.md)
 
 ## Installation instructions for assistants
 
-For an explicit install request, use the current assistant only. Choose its native plugin when available, otherwise use local MCP if supported. Do not infer the target from other apps on the machine. Ask only if the intent or target is unclear. If you have no local execution access, explain how to send the prompt above to the desktop app. Never report success without verification.
-
 <details>
-<summary>Verify the installer, run it for one host and check the result</summary>
+<summary>Verify the installer and set up only the current assistant</summary>
 
-1. Confirm an Apple silicon Mac, a compatible desktop assistant and the [trial terms](LICENSE.md). The [installer](install.sh) runs as the current user, checks the release ZIP against its pinned SHA-256 and uses the native plugin manager or prints a local MCP configuration. No separate Node, Git, administrator rights or startup service are needed.
-2. Download to a temporary directory, verify the digest and inspect the script. With a local checkout, verify its root script against the same digest.
+For an explicit request, use the current assistant's native plugin if available, otherwise use local MCP if supported. Never infer the target from other installed apps. Ask only if the intent or target is unclear. Without local command access, explain how to use the prompt in a desktop assistant. Never report success without verification.
+
+1. Confirm an Apple silicon Mac, a compatible assistant and the [trial terms](LICENSE.md). The [installer](install.sh) runs as the current user and checks the pinned ZIP digest. No separate Node, Git, admin rights or startup service are needed.
+2. Download into a temporary folder, check the digest and inspect the script. Verify a local checkout against the same digest.
 
 ```sh
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
@@ -48,7 +112,7 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
   (cd "$pc_dir" && printf '%s  install.sh\n' 'e8ec4412fa2700acbc08d1e5d57c66f4665c5a531a1e30d867402965dd6c0857' | shasum -a 256 -c - && cat install.sh)
 ```
 
-3. Only after a successful check, run **one** command in the same shell. If commands run in separate shells, substitute the absolute script path printed above.
+3. Only after verification, run **one** matching command in the same shell. For separate shells use the absolute script path printed above.
 
 **Codex**
 
@@ -62,51 +126,16 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
 /bin/sh "$pc_dir/install.sh" workbuddy
 ```
 
-**Other desktop assistants with local MCP support**
+**Other compatible desktop assistants**
 
 ```sh
 /bin/sh "$pc_dir/install.sh" mcp
 ```
 
-Complete the [local MCP setup](#local-mcp) below. Use only one integration in this assistant.
+**Verification**
 
-4. Check the exit status, enabled version and startup probe. The installer lists tools and looks for `open_paircanvas` without opening the library. Preserve any conflicting source, older version or disabled entry. Leave approvals to the user. Stop if macOS blocks the preview. It has not been notarized by Apple.
-5. After success, ask the user to start a new chat and say **Open PairCanvas**. Call `open_paircanvas` only when the tool is available and the user asks to open it. Never select a folder, import files or change projects during installation.
+Check the exit status, version `0.9.4-preview.4` and startup probe. For native plugins verify the enabled entry. For other clients complete [local MCP setup](#local-mcp) and verify the client lists `open_paircanvas`. Report any remaining steps. Keep conflicting sources, older versions and disabled entries intact. Stop if macOS blocks the installation.
+
+After success, ask the user to start a new chat and say **Open PairCanvas**. Only call `open_paircanvas` when available and requested. Never approve access, choose a folder, import files or change projects during installation.
 
 </details>
-
-**Updating an older copy?** Save your work and disconnect all assistants. Update through your original source to `0.9.4-preview.4`. For an extracted ZIP, switch to the new source in the plugin manager. Restart the assistant and check its plugin panel. Keep your existing library folder and index.
-
-## Local MCP
-
-1. Verify the installer above and run its `mcp` command. It uses the shared runtime from the Codex ZIP. It does not require Codex or change any assistant settings. For offline use, append the quoted absolute path to that ZIP.
-2. In the current assistant's MCP settings, add a local `stdio` server named `paircanvas`. Use the printed `mcpServers.paircanvas` fields `command` and `args`. Preserve spaces and argument order. If the client supports JSON, merge just this entry in its own format. Keep other servers intact. Check the source of any existing entry before making changes.
-3. Reload the assistant and verify it lists `open_paircanvas`. A successful installer probe only confirms the server starts. If you cannot configure the client or verify the tool, say exactly which step remains. Clients that accept only remote URLs cannot use this integration.
-4. To upgrade, disconnect the server and generate a fresh configuration with the new installer. Verify and update only this server's command and arguments. To disconnect permanently, remove its entry in the assistant. Keep your project folder.
-
-## Manual installation
-
-Download **one full ZIP** (about 72 MiB) for your desktop app. GitHub's automatic source archives do not include the runtime.
-
-[Codex for Mac](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-codex-0.9.4-preview.4-mac-arm64.zip) · [WorkBuddy for Mac](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-workbuddy-0.9.4-preview.4-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
-
-- **Already have the ZIP?** Follow the verification steps above and append its quoted absolute path as the second argument, for example `/bin/sh "$pc_dir/install.sh" codex "/absolute/path/to/codex.zip"`. The installer still checks the ZIP.
-- **Using the plugin manager?** Compare `shasum -a 256 "/path/to/file.zip"` with the matching checksum. Extract the ZIP to a permanent folder. Where local sources are supported, add the extracted folder as a local marketplace and install `paircanvas-studio`. Keep that folder in place.
-- **Using a GitHub marketplace?** Add `https://github.com/Shengxiang-cn/PairCanvas-Plugins.git` once. In WorkBuddy, use the plus button in Plugins. In Codex, use the plugin CLI. Select `paircanvas-studio@paircanvas-preview`. This route downloads and verifies the runtime on first launch. On slow connections use the full ZIP instead. A browser-only ChatGPT chat has not been verified for local installation.
-
-## Troubleshooting
-
-| What you see | What to do |
-| --- | --- |
-| `installed and enabled` | Start a fresh chat and ask to open PairCanvas. The plugin is `0.9.4-preview.4`. Its bundled engine reports `independent-design-canvas 0.9.4-preview.4`. |
-| `Resuming from GitHub` | Let the download finish. If it stops, retry the same command or supply the full ZIP. |
-| `SHA-256 mismatch` | Stop. Download the matching ZIP again and verify it before continuing. |
-| A conflicting marketplace, disabled plugin or Mac security warning | Keep the existing settings. Check the host's plugin panel and the exact error. Do not bypass system protections. |
-
-## Your files and the trial
-
-PairCanvas does not automatically upload this library to a website or company space. Each assistant connection requires approval. The model provider may process content the assistant reads. Use non-sensitive samples while testing.
-
-The local workspace closes when the last plugin disconnects. You can disable or remove the plugin in your assistant. Originals, the local index and downloaded files remain. If you used the script, keep the active marketplace under `~/Library/Application Support/PairCanvas/Installers/`. This preview does not track external renames or restore projects across devices.
-
-Free for personal trials and internal company trials. Copyright reserved. Resale and redistribution require written permission. See the [license](LICENSE.md). For [support](https://github.com/Shengxiang-cn/PairCanvas-Plugins/issues), share your macOS version, assistant version and steps to reproduce. Omit private images, credentials and account details.
