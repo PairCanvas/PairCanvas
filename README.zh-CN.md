@@ -2,7 +2,7 @@
 
 **AI 的随身画布**
 
-[English](README.md) · **简体中文**　 [图文教程](docs/tutorial.zh-CN.md) · [官网](https://paircanvas.com/) · [下载](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
+[English](README.md) · **简体中文**　 [5 分钟实战教程](docs/tutorial.zh-CN.md) · [功能图解](docs/features.zh-CN.md) · [官网](https://paircanvas.com/) · [下载](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
 
 **一句话安装** · Apple 芯片 Mac · 插件免注册
 
@@ -41,7 +41,9 @@ Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[�
 
 > 打开 PairCanvas 的「Orbit / Poster」，找出我上次选的定稿，和另一版放在原来的画布分页上对比。
 
-**[用两张演出海报试一次 →](docs/tutorial.zh-CN.md)** · [看看画布效果](docs/images/canvas.zh-CN.jpg)
+![PairCanvas 完整工作流演示：从 6 张候选图库、同屏比稿、画布红圈批注、AI 改稿 v1 与 v2 对比到确认定稿](docs/images/workflow.zh-CN.gif)
+
+**[跟着 5 分钟完整闭环教程试一次 →](docs/tutorial.zh-CN.md)** · [全功能图解手册](docs/features.zh-CN.md) · [看看画布实拍](docs/images/canvas.zh-CN.jpg)
 
 ## 选哪个入口
 

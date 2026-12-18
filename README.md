@@ -2,7 +2,7 @@
 
 **Your AI canvas, anywhere**
 
-**English** · [简体中文](README.zh-CN.md)　 [Tutorial](docs/tutorial.md) · [Website](https://paircanvas.com/) · [Downloads](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
+**English** · [简体中文](README.zh-CN.md)　 [5-Minute Walkthrough](docs/tutorial.md) · [Feature Guide](docs/features.md) · [Website](https://paircanvas.com/) · [Downloads](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
 
 **Install from chat** · Apple silicon Mac · No PairCanvas account required
 
@@ -41,7 +41,9 @@ Once installed, start a new chat and say **Open PairCanvas**. [Choose a project 
 
 > Open Orbit / Poster in PairCanvas. Find the poster I marked final and show it next to the other draft. Reuse the existing canvas page.
 
-**[Try it with two concert posters →](docs/tutorial.md)** · [See the canvas](docs/images/canvas.jpg)
+![Animated PairCanvas workflow: filtering 6 drafts in Gallery, comparing side by side, circling an edit on Canvas, comparing the AI v2 revision, and marking it Final](docs/images/workflow.gif)
+
+**[Follow the 5-minute walkthrough →](docs/tutorial.md)** · [Visual Feature Guide](docs/features.md) · [See the canvas](docs/images/canvas.jpg)
 
 ## Where to work
 

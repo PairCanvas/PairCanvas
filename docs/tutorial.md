@@ -1,73 +1,140 @@
-# Pick a concert poster with your AI assistant
+# 5-Minute Walkthrough: Design a Concert Poster with Your AI Assistant
 
-**English** · [简体中文](tutorial.zh-CN.md)　 [Install PairCanvas](../README.md) · [Mac plugin 0.9.4-preview.4](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
+**English** · [简体中文](tutorial.zh-CN.md)　 [Visual Feature Guide](features.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.4-preview.4](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
 
-The show is on **18 OCT**. Which poster makes the date easier to read? Compare two drafts, mark a change and see if your assistant can find the final pick in a new chat.
+Walk through a complete visual loop from start to finish: **create a work → batch-import 6 drafts → filter by prompt → compare side by side on canvas → circle a change for your AI → compare the v2 revision → mark final in Finder → resume in a brand-new chat.**
 
-Use two images of your own or save the [blue poster](https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/v0.9.4-preview.4/examples/orbit-blue.jpg) and [sunset poster](https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/v0.9.4-preview.4/examples/orbit-sunset.jpg). If a poster opens in your browser, right-click it and choose **Save Image As**. With your own drafts, substitute your filenames and a detail you want to change.
+![Animated PairCanvas workflow: filtering 6 drafts in Gallery, comparing side by side, circling an edit on Canvas, comparing the AI v2 revision, and marking it Final](images/workflow.gif)
 
-## 1. Ask your assistant to set up the work
+---
 
-Start a new chat in your connected desktop assistant.
+## Sample images (optional)
+
+You can use any 2–6 images of your own. To match every screenshot below, save the two main posters (right-click → **Save Image As**), or grab the full 6-draft Orbit batch + v2 revision:
+
+- Main pair: [Blue poster orbit-blue.jpg](https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/v0.9.4-preview.4/examples/orbit-blue.jpg) · [Sunset poster orbit-sunset.jpg](https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/v0.9.4-preview.4/examples/orbit-sunset.jpg)
+- Extra alternates & v2 sample: [Mint](../examples/orbit-mint.jpg) · [Noir](../examples/orbit-noir.jpg) · [Ivory](../examples/orbit-ivory.jpg) · [Violet](../examples/orbit-violet.jpg) · [AI enlarged-date v2](../examples/orbit-blue-v2.jpg)
+
+---
+
+## 1. Open Works and let your assistant set up the project
+
+Start a new chat in your connected desktop assistant (Codex, WorkBuddy, Antigravity 2, Claude Code, Cursor, and more) and send:
 
 > Open PairCanvas. In the Orbit project, create a work called Poster and open its gallery. If it already exists, open that work instead.
 
-On first use, choose a dedicated folder on your Mac. This preview remembers that folder and cannot switch library roots. Approve only if this assistant may read and edit **all works in that library**. Use non-sensitive images. Select **EN** in the toolbar to match these screenshots.
+**First-time setup**: macOS asks you to pick a dedicated empty folder as your local library root *(this preview remembers that folder and cannot switch roots later)*, then asks you to confirm access. Once approved, the current assistant can read and edit **every work in this plugin library** — start with non-sensitive files. Click **EN / 中文** in the top bar at any time to switch languages.
 
-**Prefer to set it up yourself?** In **Works**, click **＋ New work**. Enter `Poster` as the work name and `Orbit` as the project. Click **Create and import**. Skip this if your assistant already created Poster.
+You will land in **Works**, grouped by project on the left, with **Connect existing folder** and **＋ New work** ready in the top right.
 
-![The New work dialog with Poster as the work name and Orbit as the project](images/create.jpg)
+![PairCanvas Works library showing multiple project cards, project sidebar, Connect existing folder and New work buttons](images/works.jpg)
 
-## 2. Collect your two drafts
+**Prefer creating it yourself?** Click **＋ New work**, enter `Poster` for **Work name** and `Orbit` for **Project (optional)**, then click **Create and import**. (Skip if your assistant already created it.)
 
-In **Gallery**, click **Import**. Add `Orbit · Studio 08` in the optional batch prompt, then **Choose images**. Select both files and click **Done**. You can also drag images into the gallery or paste them from a chat.
+![New work dialog with Poster as Work name and Orbit as Project](images/create.jpg)
 
-Try searching for `Studio 08` to find the images with that note. Clear the search and check both thumbnails. Look for **2 selected**.
+---
 
-![The two selected drafts, gallery filters and Compare button](images/gallery.jpg)
+## 2. Batch-import drafts and shortlist by prompt
 
-## 3. Compare the dates
+In **Gallery**, click **＋ Import**. Enter a shared batch note in **Batch prompt** (for example `Orbit · Studio 08 · cobalt & sunset hero`), then drop images onto the box or click **Choose images**. You can also paste images straight from any chat with `Cmd+V`.
 
-Click **Compare**. Look at the date in the lower left of each poster. Which one stands out when you step back?
+![Import dialog with batch prompt filled in and drag-and-drop area for original images](images/intake.jpg)
 
-![Blue and orange posters in the comparison window](images/compare.jpg)
+With 6 drafts collected, mark your favorites as **Shortlisted** and leave the rest **Pending**. Check `orbit-blue.jpg` and `orbit-sunset.jpg` to reveal the bottom bar: **2 selected | Compare | Move to pending | Shortlist | Mark final | Add to canvas**.
 
-Click **Place side by side** and wait for **Saved**. Use **Fit** to see both posters. Moving or resizing an image on the canvas leaves its original in the gallery intact.
+![Six Orbit poster drafts in Gallery with Shortlisted and Pending tags and two posters selected for Compare](images/gallery.jpg)
 
-![Both posters on one saved canvas page, each on its own layer](images/canvas.jpg)
+**Finding one draft out of dozens?** Type any filename or saved prompt keyword (such as `cobalt`) into the search box, or filter by **Pending / Shortlisted / Final / Starred / On canvas / Off canvas**.
 
-## 4. Circle one change
+![Searching for cobalt in Gallery instantly filters the six drafts down to the two matching hero posters](images/search.jpg)
 
-Use **Annotation pen** to circle **18 OCT** on the blue poster. Choose **Select area**, draw a box around that poster and click **Copy for AI**. Paste the marked image into a chat that accepts images.
+---
 
-> Make the circled date easier to read from a distance. Keep the typeface, colors and layout. Save a new version in Orbit / Poster and keep the original.
+## 3. Compare side by side and arrange on the canvas
 
-![The date circled in red, with the blue poster selected for Copy for AI](images/mark.jpg)
+With the blue and sunset posters checked, click **Compare**. Both drafts appear at the exact same scale so you can judge how clearly **18 OCT** reads against each background.
 
-**Copy for AI** puts the marked preview on your clipboard. You decide when to send it. For a full-resolution edit, provide the original too. If the assistant can generate images but cannot save one directly to PairCanvas, drop its result into the same gallery. You can finish this tutorial with the original two posters.
+![Compare versions modal showing blue and sunset posters side by side at matching scale](images/compare.jpg)
 
-## 5. Keep a final copy
+Click **Place side by side** and wait for **Saved**. On the **Canvas**:
+- The **left sidebar** organizes multiple pages (`01 Page 1`, `02 Tickets & Social`) and layers;
+- The **infinite canvas** lets you zoom, pan, move, and resize freely without touching the originals in Gallery;
+- Selecting any image opens full **Properties** on the right (position, rotation, layer order, **Crop image**, duplicate, copy).
 
-For this example, choose the original blue poster. Return to **Gallery**, clear any selection, check only `orbit-blue.jpg` and click **Mark final**. In Finder, open the project folder you chose in step 1.
+![Multi-page PairCanvas canvas with two pages, layers list, selected blue poster and active Properties panel on the right](images/canvas.jpg)
+
+---
+
+## 4. Circle one edit and review the AI v2 revision
+
+Suppose you love the cobalt blue poster, but **18 OCT** feels too small from across a room:
+
+1. Select **Annotation pen** in the bottom toolbar and circle **18 OCT** on the blue poster;
+2. Choose **Select area** and drag a box around the blue poster;
+3. Click **Copy for AI**.
+
+![Circling 18 OCT in red and dragging a selection box around the blue poster with Copy for AI highlighted](images/mark.jpg)
+
+PairCanvas copies a clean annotated preview to your clipboard **with a `PairCanvas · PC-…` reference footer stamped at the bottom** (allowing your assistant to resolve the exact work, page, layer, and region):
+
+![Actual clipboard image exported by Copy for AI, showing the red circle around 18 OCT and the PairCanvas reference code footer](images/annotated-export.jpg)
+
+Paste that image into your AI chat and ask for the edit:
+
+> Make the circled date much easier to read from a distance. Keep the typeface, cobalt blue background, spiral graphic and layout. Save the new version into Orbit / Poster and keep the original.
+
+> **Tip**: Assistants with direct image output and PairCanvas tools can save the revision straight into the work with parent-version lineage. Otherwise, just drag or paste the returned image back into the same Gallery.
+
+Once `orbit-blue-v2.jpg` arrives in Gallery, select both `orbit-blue.jpg` and `orbit-blue-v2.jpg` and click **Compare** — you can immediately verify the enlarged **18 OCT** side by side:
+
+![Compare versions showing original orbit-blue.jpg on the left and AI-revised orbit-blue-v2.jpg with enlarged 18 OCT date on the right](images/revision.jpg)
+
+---
+
+## 5. Mark the winner Final and inspect Finder
+
+Clear the selection, check only `orbit-blue-v2.jpg`, and click **Mark final**. Gallery highlights it with a green **Final** badge while keeping all 6 earlier drafts intact:
+
+![Gallery showing orbit-blue-v2.jpg marked with a green Final badge alongside all six preserved drafts](images/final.jpg)
+
+Click any thumbnail to open **View original** — inspect full resolution, file size, and saved prompt, or click **Download original**, **Show in folder**, or **Edit note**:
+
+![Full-resolution original preview of orbit-blue-v2.jpg showing Final status, saved prompt, and Show in folder button](images/preview.jpg)
+
+Open **Finder** at the library folder you chose in Step 1. Everything is stored as plain files — even if you close your assistant or uninstall the plugin, your files stay yours:
 
 ```text
 Orbit/
 └── Poster/
-    ├── 在制/     original drafts
+    ├── 在制/     original drafts (all 7 files)
     │   ├── orbit-blue.jpg
-    │   └── orbit-sunset.jpg
+    │   ├── orbit-blue-v2.jpg
+    │   ├── orbit-ivory.jpg
+    │   ├── orbit-mint.jpg
+    │   ├── orbit-noir.jpg
+    │   ├── orbit-sunset.jpg
+    │   └── orbit-violet.jpg
     └── 定稿/     final copy
-        └── orbit-blue.jpg
+        └── orbit-blue-v2.jpg
 ```
 
-These two folder names stay the same in either language. Your originals remain in place. Nothing is published to a company space.
+> These two folder names (`在制` = drafts, `定稿` = finals) stay stable across English and Chinese so switching UI languages never breaks file paths. Marking an image final locally does not publish it to any cloud or company space.
 
-## 6. Continue in a new chat
+---
 
-After the page is saved, start a new chat. You can also switch to another connected assistant on the same Mac. Approve the new connection when prompted.
+## 6. Inspect revision history or resume in a new chat
 
-> Open Orbit / Poster in PairCanvas. Which file did I mark final? Show it next to the sunset poster on the existing page. If both are there, just open the page.
+Switch the right panel on Canvas to **History** to inspect every saved revision. Clicking **Restore** creates a brand-new revision from an older state so later edits are never overwritten:
 
-The assistant should find `orbit-blue.jpg` by its **Final** status. Check that the page still has one copy of each poster. The project holds that decision, so you can keep working without searching the old chat.
+![Canvas History tab listing saved revisions with timestamps and one-click Restore buttons](images/history.jpg)
 
-[Back to PairCanvas](../README.md) · [Connect another assistant](../README.md#local-mcp)
+Now close the conversation and **start a new chat** (or switch to another connected assistant on the same Mac and approve the connection):
+
+> Open Orbit / Poster in PairCanvas. Which file did I mark final? Show it next to the sunset poster on the existing page. If both are already there, just open the page.
+
+Your assistant finds `orbit-blue-v2.jpg` directly by its **Final** status — no more scrolling back through old chat threads.
+
+---
+
+Next: [Explore the Visual Feature Guide →](features.md) · [Back to PairCanvas](../README.md) · [Connect another assistant](../README.md#local-mcp)
