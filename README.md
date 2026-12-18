@@ -2,14 +2,14 @@
 
 **Your AI canvas, anywhere**
 
-**English** · [简体中文](README.zh-CN.md)　 [5-Minute Walkthrough](docs/tutorial.md) · [Feature Guide](docs/features.md) · [Website](https://paircanvas.com/) · [Downloads](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
+**English** · [简体中文](README.zh-CN.md)　 [5-Minute Walkthrough](docs/tutorial.md) · [Feature Guide](docs/features.md) · [Website](https://paircanvas.com/) · [Downloads](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.4)
 
 **Install from chat** · Apple silicon Mac · No PairCanvas account required
 
 Copy the entire line, including the GitHub link, into a desktop AI assistant that can run local commands.
 
 ```text
-Please install PairCanvas in this assistant and verify that it works. https://github.com/Shengxiang-cn/PairCanvas-Plugins
+Please install PairCanvas in this assistant and verify that it works. https://github.com/PairCanvas/PairCanvas
 ```
 
 One request for Codex, Claude Code, Cursor, WorkBuddy, Antigravity 2 and more. [Assistant directory](#assistant-directory) · [Setup instructions](#installation-instructions-for-assistants)
@@ -125,11 +125,11 @@ To update, disconnect this server, run the new installer in `mcp` mode and verif
 
 Choose one full package for `0.9.4-preview.4`, about 72 MiB. The automatic GitHub source archives omit the runtime.
 
-[Codex or local MCP](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-codex-0.9.4-preview.4-mac-arm64.zip) · [WorkBuddy](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-workbuddy-0.9.4-preview.4-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
+[Codex or local MCP](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.4/PairCanvas-codex-0.9.4-preview.4-mac-arm64.zip) · [WorkBuddy](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.4/PairCanvas-workbuddy-0.9.4-preview.4-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
 
 - **Local ZIP** · Verify [install.sh](install.sh) using the instructions below. Append the quoted absolute path to the matching command, for example `/bin/sh "$pc_dir/install.sh" mcp "/absolute/path/to/codex.zip"`. Save the installer, checksum and ZIP in advance for offline setup.
 - **Local marketplace** · Compare `shasum -a 256 "/path/to/file.zip"` with the matching checksum. Extract the ZIP to a permanent folder, add it as a local marketplace where supported and enable `paircanvas-studio`.
-- **GitHub marketplace** · In WorkBuddy use **Plugins → +**. In Codex use the plugin CLI. Add `https://github.com/Shengxiang-cn/PairCanvas-Plugins.git` once and select `paircanvas-studio@paircanvas-preview`. First launch downloads and checks the runtime.
+- **GitHub marketplace** · In WorkBuddy use **Plugins → +**. In Codex use the plugin CLI. Add `https://github.com/PairCanvas/PairCanvas.git` once and select `paircanvas-studio@paircanvas-preview`. First launch downloads and checks the runtime.
 
 </details>
 
@@ -147,7 +147,7 @@ Choose one full package for `0.9.4-preview.4`, about 72 MiB. The automatic GitHu
 - `SHA-256 mismatch` · Stop and download the matching ZIP again.
 - A conflict, disabled entry or security warning · Preserve existing settings. This preview is not notarized by Apple. Stop if macOS blocks it and keep system protections enabled.
 
-[Report an issue](https://github.com/Shengxiang-cn/PairCanvas-Plugins/issues) with your macOS version, assistant version and steps to reproduce. Omit private images and credentials.
+[Report an issue](https://github.com/PairCanvas/PairCanvas/issues) with your macOS version, assistant version and steps to reproduce. Omit private images and credentials.
 
 </details>
 
@@ -166,8 +166,8 @@ For an explicit install request, match the current client and edition in `instal
 ```sh
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
-    https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' 'e9082c84f29dcbeb8b8703f0647e9e39ebcd9ff32303c6f66f335190966eb9a0' | shasum -a 256 -c - && cat install.sh)
+    https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh -o "$pc_dir/install.sh" &&
+  (cd "$pc_dir" && printf '%s  install.sh\n' 'e485fc2e565cc9fbd2fe0523d60a49cb135c59bdc1ea35ff07267343b4b0cbee' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. Only after verification, run **one** matching command in the same shell. For separate shells use the absolute script path printed above.

@@ -2,14 +2,14 @@
 
 **AI 的随身画布**
 
-[English](README.md) · **简体中文**　 [5 分钟实战教程](docs/tutorial.zh-CN.md) · [功能图解](docs/features.zh-CN.md) · [官网](https://paircanvas.com/) · [下载](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
+[English](README.md) · **简体中文**　 [5 分钟实战教程](docs/tutorial.zh-CN.md) · [功能图解](docs/features.zh-CN.md) · [官网](https://paircanvas.com/) · [下载](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.4)
 
 **一句话安装** · Apple 芯片 Mac · 插件免注册
 
 连同 GitHub 链接一起复制整行，发给能在本机执行命令的桌面 AI 助手。
 
 ```text
-请在当前助手中安装 PairCanvas，并验证是否可用。 https://github.com/Shengxiang-cn/PairCanvas-Plugins
+请在当前助手中安装 PairCanvas，并验证是否可用。 https://github.com/PairCanvas/PairCanvas
 ```
 
 Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[查看助手清单](#助手清单) · [助手安装步骤](#助手安装步骤)
@@ -125,11 +125,11 @@ Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[�
 
 选择一份 `0.9.4-preview.4` 完整包，约 72 MiB。GitHub 自动生成的 Source code 压缩包不含运行环境。
 
-[Codex 或本机 MCP](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-codex-0.9.4-preview.4-mac-arm64.zip) · [WorkBuddy](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-workbuddy-0.9.4-preview.4-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
+[Codex 或本机 MCP](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.4/PairCanvas-codex-0.9.4-preview.4-mac-arm64.zip) · [WorkBuddy](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.4/PairCanvas-workbuddy-0.9.4-preview.4-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
 
 - **已有 ZIP** · 按下方步骤核验 [install.sh](install.sh)，在对应命令后加上用引号括起来的完整路径，例如 `/bin/sh "$pc_dir/install.sh" mcp "/完整路径/codex.zip"`。离线安装请提前保存脚本、校验值和 ZIP。
 - **本地市场** · 运行 `shasum -a 256 "/完整路径/文件.zip"` 并对照校验值。确认一致后解压到长期保留的文件夹，在支持本地市场的插件管理器中添加该目录，启用 `paircanvas-studio`。
-- **GitHub 市场** · WorkBuddy 点「插件 → ＋」，Codex 使用插件命令行。添加一次 `https://github.com/Shengxiang-cn/PairCanvas-Plugins.git`，选择 `paircanvas-studio@paircanvas-preview`。首次启动会下载并校验运行组件。
+- **GitHub 市场** · WorkBuddy 点「插件 → ＋」，Codex 使用插件命令行。添加一次 `https://github.com/PairCanvas/PairCanvas.git`，选择 `paircanvas-studio@paircanvas-preview`。首次启动会下载并校验运行组件。
 
 </details>
 
@@ -147,7 +147,7 @@ Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[�
 - `SHA-256 mismatch` · 校验不符，请停止并重新下载匹配的 ZIP。
 - 遇到来源冲突、已停用的条目或系统警告时，请保留原设置。试用版尚未完成 Apple 公证，遇 macOS 拦截请停止安装，保留系统安全保护。
 
-[反馈问题](https://github.com/Shengxiang-cn/PairCanvas-Plugins/issues)时请附 macOS 版本、助手版本和复现步骤，勿提交私人图片或凭据。
+[反馈问题](https://github.com/PairCanvas/PairCanvas/issues)时请附 macOS 版本、助手版本和复现步骤，勿提交私人图片或凭据。
 
 </details>
 
@@ -166,8 +166,8 @@ Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[�
 ```sh
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
-    https://raw.githubusercontent.com/Shengxiang-cn/PairCanvas-Plugins/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' 'e9082c84f29dcbeb8b8703f0647e9e39ebcd9ff32303c6f66f335190966eb9a0' | shasum -a 256 -c - && cat install.sh)
+    https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh -o "$pc_dir/install.sh" &&
+  (cd "$pc_dir" && printf '%s  install.sh\n' 'e485fc2e565cc9fbd2fe0523d60a49cb135c59bdc1ea35ff07267343b4b0cbee' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. 核验通过后，在同一 shell 中**只运行对应的一行**。若分次执行，请改用上一步打印的脚本绝对路径。

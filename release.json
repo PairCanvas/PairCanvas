@@ -1,7 +1,7 @@
 {
   "installer": {
     "file": "install.sh",
-    "sha256": "e9082c84f29dcbeb8b8703f0647e9e39ebcd9ff32303c6f66f335190966eb9a0",
+    "sha256": "e485fc2e565cc9fbd2fe0523d60a49cb135c59bdc1ea35ff07267343b4b0cbee",
     "native": [
       "codex",
       "workbuddy"
@@ -246,12 +246,12 @@
   "assets": [
     {
       "host": "codex",
-      "url": "https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-codex-0.9.4-preview.4-mac-arm64.zip",
+      "url": "https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.4/PairCanvas-codex-0.9.4-preview.4-mac-arm64.zip",
       "sha256": "1bdd5be014853d90905d9f497c14b0fcb144fea598782894952a9538117494fb"
     },
     {
       "host": "workbuddy",
-      "url": "https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/PairCanvas-workbuddy-0.9.4-preview.4-mac-arm64.zip",
+      "url": "https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.4/PairCanvas-workbuddy-0.9.4-preview.4-mac-arm64.zip",
       "sha256": "75b6ce15458fcaa03d414dca10e4887c8af43cce8b9e8f92e12d2ed296e40908"
     }
   ]

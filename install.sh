@@ -121,7 +121,7 @@ case "$host" in
   *) fail 'Unknown assistant. Use --list or mcp for manual stdio setup.';;
 esac
 version='0.9.4-preview.4'
-url='https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/download/v0.9.4-preview.4/'"PairCanvas-$archive_host-$version-mac-arm64.zip"
+url='https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.4/'"PairCanvas-$archive_host-$version-mac-arm64.zip"
 base="$HOME/Library/Application Support/PairCanvas"
 dir="$base/Installers/$host-$version"
 for part in "$base" "$base/Installers" "$dir"; do

@@ -1,6 +1,6 @@
 # PairCanvas Visual Feature Guide
 
-**English** · [简体中文](features.zh-CN.md)　 [5-Minute Walkthrough](tutorial.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.4-preview.4](https://github.com/Shengxiang-cn/PairCanvas-Plugins/releases/tag/v0.9.4-preview.4)
+**English** · [简体中文](features.zh-CN.md)　 [5-Minute Walkthrough](tutorial.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.4-preview.4](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.4)
 
 A complete visual tour of the PairCanvas Mac plugin (`0.9.4-preview.4`). Every screenshot below is captured directly from the live plugin workspace.
 
