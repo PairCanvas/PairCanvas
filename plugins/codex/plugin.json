@@ -1,12 +1,18 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "paircanvas-studio",
-  "version": "0.9.4-preview.5",
+  "version": "0.9.4-preview.6",
   "description": "Compare drafts, annotate images and save final picks in project folders. English and Simplified Chinese for Macs with Apple silicon.",
   "license": "SEE LICENSE IN LICENSE.md",
   "extensions": {
     "com.openai": {
-      "requires_local_executor": true
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "PairCanvas",
+        "brandColor": "#0969E7",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
     }
   }
 }

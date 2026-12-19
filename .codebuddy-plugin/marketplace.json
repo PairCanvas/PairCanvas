@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "paircanvas-studio",
-      "version": "0.9.4-preview.5",
+      "version": "0.9.4-preview.6",
       "description": "Compare drafts, annotate images and save final picks in project folders. English and Simplified Chinese for Macs with Apple silicon.",
       "source": "./plugins/workbuddy"
     }
