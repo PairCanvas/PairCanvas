@@ -1,6 +1,6 @@
 # 5 分钟实战：用 PairCanvas 和 AI 一起完成一张演出海报
 
-[English](tutorial.md) · **简体中文**　 [功能全景图解](features.zh-CN.md) · [安装 PairCanvas](../README.zh-CN.md) · [Mac 插件 0.9.4-preview.4](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.4)
+[English](tutorial.md) · **简体中文**　 [功能全景图解](features.zh-CN.md) · [安装 PairCanvas](../README.zh-CN.md) · [Mac 插件 0.9.4-preview.5](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.5)
 
 这篇教程带你用真实工作流走完 **「建作品 → 批量收 6 张图 → 提示词筛选 → 同屏比稿与画布排版 → 圈图让 AI 改出 v2 新版 → 对比定稿 → 跨聊天接续」** 完整闭环。
 
@@ -12,7 +12,7 @@
 
 你可以直接用自己电脑里的 2–6 张备选图练习；如果想和下面每一步截图完全一致，可保存这两张主练习海报（右键 →「图片另存为」），其他备选配色图也在同目录：
 
-- 主候选：[蓝色海报 orbit-blue.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.4-preview.4/examples/orbit-blue.jpg) · [橙色海报 orbit-sunset.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.4-preview.4/examples/orbit-sunset.jpg)
+- 主候选：[蓝色海报 orbit-blue.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.4-preview.5/examples/orbit-blue.jpg) · [橙色海报 orbit-sunset.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.4-preview.5/examples/orbit-sunset.jpg)
 - 更多备选与 v2 示例：[薄荷绿](../examples/orbit-mint.jpg) · [暗夜黑](../examples/orbit-noir.jpg) · [复古白](../examples/orbit-ivory.jpg) · [霓虹紫](../examples/orbit-violet.jpg) · [AI 日期放大版 v2](../examples/orbit-blue-v2.jpg)
 
 ---

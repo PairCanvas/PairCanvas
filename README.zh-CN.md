@@ -2,7 +2,7 @@
 
 **AI 的随身画布**
 
-[English](README.md) · **简体中文**　 [5 分钟实战教程](docs/tutorial.zh-CN.md) · [功能图解](docs/features.zh-CN.md) · [官网](https://paircanvas.com/) · [下载](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.4)
+[English](README.md) · **简体中文**　 [5 分钟实战教程](docs/tutorial.zh-CN.md) · [功能图解](docs/features.zh-CN.md) · [官网](https://paircanvas.com/) · [下载](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.5)
 
 **一句话安装** · Apple 芯片 Mac · 插件免注册
 
@@ -123,9 +123,9 @@ Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[�
 <details>
 <summary>下载完整包、离线安装或使用插件管理器</summary>
 
-选择一份 `0.9.4-preview.4` 完整包，约 72 MiB。GitHub 自动生成的 Source code 压缩包不含运行环境。
+选择一份 `0.9.4-preview.5` 完整包，约 72 MiB。GitHub 自动生成的 Source code 压缩包不含运行环境。
 
-[Codex 或本机 MCP](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.4/PairCanvas-codex-0.9.4-preview.4-mac-arm64.zip) · [WorkBuddy](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.4/PairCanvas-workbuddy-0.9.4-preview.4-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
+[Codex 或本机 MCP](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.5/PairCanvas-codex-0.9.4-preview.5-mac-arm64.zip) · [WorkBuddy](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.5/PairCanvas-workbuddy-0.9.4-preview.5-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
 
 - **已有 ZIP** · 按下方步骤核验 [install.sh](install.sh)，在对应命令后加上用引号括起来的完整路径，例如 `/bin/sh "$pc_dir/install.sh" mcp "/完整路径/codex.zip"`。离线安装请提前保存脚本、校验值和 ZIP。
 - **本地市场** · 运行 `shasum -a 256 "/完整路径/文件.zip"` 并对照校验值。确认一致后解压到长期保留的文件夹，在支持本地市场的插件管理器中添加该目录，启用 `paircanvas-studio`。
@@ -140,7 +140,7 @@ Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[�
 
 **图片会上传吗？** 插件不会自动上传本机项目。助手读取的内容可能交给模型服务商处理，请先用不含敏感信息的样图。最后一个助手断开后，工作台自动退出。试用版暂不跟踪访达中的外部改名，不支持跨设备恢复。
 
-**如何升级或卸载？** 保存作品，断开所有助手连接，从原渠道更新，重启后确认版本为 `0.9.4-preview.4`。使用解压包时，记得将插件来源切到新版目录。停用或卸载可在助手的插件面板完成，原图和本机索引会保留。通过脚本安装后，请保留 `~/Library/Application Support/PairCanvas/Installers/` 中正在使用的目录。
+**如何升级或卸载？** 保存作品，断开所有助手连接，从原渠道更新，重启后确认版本为 `0.9.4-preview.5`。使用解压包时，记得将插件来源切到新版目录。停用或卸载可在助手的插件面板完成，原图和本机索引会保留。通过脚本安装后，请保留 `~/Library/Application Support/PairCanvas/Installers/` 中正在使用的目录。
 
 - `installed and enabled` · 已安装并启用，新开聊天说「打开 PairCanvas」。
 - `Resuming from GitHub` · 正在续传，可等待、重试同一命令或使用完整 ZIP。
@@ -167,7 +167,7 @@ Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[�
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' 'e485fc2e565cc9fbd2fe0523d60a49cb135c59bdc1ea35ff07267343b4b0cbee' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' '6288498146c0acd59f583dda61a47d6b7c14631246131701e1327acf5f24b294' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. 核验通过后，在同一 shell 中**只运行对应的一行**。若分次执行，请改用上一步打印的脚本绝对路径。
@@ -206,7 +206,7 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
 
 **核对结果**
 
-`Registered` 只表示配置已经写入，当前会话未加载工具时应说明还需刷新。检查退出码、版本 `0.9.4-preview.4` 和启动自检。原生插件核对启用状态。其他客户端完成[本机 MCP 设置](#本机-mcp)后，确认助手能列出 `open_paircanvas`。若有未完成的步骤，请明确说明。遇到同名来源冲突、旧版或已停用条目时保留原配置。遇 macOS 拦截请停止。
+`Registered` 只表示配置已经写入，当前会话未加载工具时应说明还需刷新。检查退出码、版本 `0.9.4-preview.5` 和启动自检。原生插件核对启用状态。其他客户端完成[本机 MCP 设置](#本机-mcp)后，确认助手能列出 `open_paircanvas`。若有未完成的步骤，请明确说明。遇到同名来源冲突、旧版或已停用条目时保留原配置。遇 macOS 拦截请停止。
 
 成功后请用户新开聊天说「打开 PairCanvas」。仅在用户提出打开请求且工具已加载时调用 `open_paircanvas`。安装时不代为授权、选择文件夹、导入图片或改动作品。
 

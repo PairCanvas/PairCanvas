@@ -7,8 +7,8 @@ if [ "$(uname -s)" != Darwin ] || [ "$(uname -m)" != arm64 ]; then
   echo 'This preview requires a Mac with Apple silicon.' >&2
   exit 1
 fi
-url='https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.4/PairCanvas-codex-0.9.4-preview.4-mac-arm64.zip'
-expected='1bdd5be014853d90905d9f497c14b0fcb144fea598782894952a9538117494fb'
+url='https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.5/PairCanvas-codex-0.9.4-preview.5-mac-arm64.zip'
+expected='f178428b619b3e1b34df8def2389999ecd1f4e72c01f08f50444d9a15b3b8466'
 host='codex'
 base="$HOME/Library/Application Support/PairCanvas/Packages"
 mkdir -p "$base"

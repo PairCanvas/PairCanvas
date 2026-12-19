@@ -1,6 +1,6 @@
 {
   "name": "paircanvas-studio",
-  "version": "0.9.4-preview.4",
+  "version": "0.9.4-preview.5",
   "description": "Compare drafts, annotate images and save final picks in project folders. English and Simplified Chinese for Macs with Apple silicon.",
   "license": "SEE LICENSE IN LICENSE.md",
   "skills": "./skills/",

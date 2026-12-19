@@ -1,6 +1,6 @@
 # 5-Minute Walkthrough: Design a Concert Poster with Your AI Assistant
 
-**English** · [简体中文](tutorial.zh-CN.md)　 [Visual Feature Guide](features.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.4-preview.4](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.4)
+**English** · [简体中文](tutorial.zh-CN.md)　 [Visual Feature Guide](features.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.4-preview.5](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.5)
 
 Walk through a complete visual loop from start to finish: **create a work → batch-import 6 drafts → filter by prompt → compare side by side on canvas → circle a change for your AI → compare the v2 revision → mark final in Finder → resume in a brand-new chat.**
 
@@ -12,7 +12,7 @@ Walk through a complete visual loop from start to finish: **create a work → ba
 
 You can use any 2–6 images of your own. To match every screenshot below, save the two main posters (right-click → **Save Image As**), or grab the full 6-draft Orbit batch + v2 revision:
 
-- Main pair: [Blue poster orbit-blue.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.4-preview.4/examples/orbit-blue.jpg) · [Sunset poster orbit-sunset.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.4-preview.4/examples/orbit-sunset.jpg)
+- Main pair: [Blue poster orbit-blue.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.4-preview.5/examples/orbit-blue.jpg) · [Sunset poster orbit-sunset.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.4-preview.5/examples/orbit-sunset.jpg)
 - Extra alternates & v2 sample: [Mint](../examples/orbit-mint.jpg) · [Noir](../examples/orbit-noir.jpg) · [Ivory](../examples/orbit-ivory.jpg) · [Violet](../examples/orbit-violet.jpg) · [AI enlarged-date v2](../examples/orbit-blue-v2.jpg)
 
 ---

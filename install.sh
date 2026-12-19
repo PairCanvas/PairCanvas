@@ -98,7 +98,7 @@ case "$host" in
   mcp)
     # The two release ZIPs share a runtime. No plugin manager is used here.
     archive_host=codex
-    expected='1bdd5be014853d90905d9f497c14b0fcb144fea598782894952a9538117494fb'
+    expected='f178428b619b3e1b34df8def2389999ecd1f4e72c01f08f50444d9a15b3b8466'
     cli=''
     if [ "$target" = claude-code ]; then
       for candidate in "$HOME/.local/bin/claude" "$HOME/.claude/local/claude" /opt/homebrew/bin/claude /usr/local/bin/claude; do
@@ -107,21 +107,21 @@ case "$host" in
     fi
     ;;
   codex)
-    expected='1bdd5be014853d90905d9f497c14b0fcb144fea598782894952a9538117494fb'
+    expected='f178428b619b3e1b34df8def2389999ecd1f4e72c01f08f50444d9a15b3b8466'
     cli=/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex
     if [ ! -x "$cli" ]; then cli=/Applications/Codex.app/Contents/Resources/codex; fi
     if [ ! -x "$cli" ]; then cli="$codex_path"; fi
     case "$cli" in /*) [ -x "$cli" ] || fail 'Install Codex desktop first.';; *) fail 'Install Codex desktop or its official CLI first.';; esac
     ;;
   workbuddy)
-    expected='75b6ce15458fcaa03d414dca10e4887c8af43cce8b9e8f92e12d2ed296e40908'
+    expected='f332e173c778a5dec1223c0b35910a8c4683658310278205ae8978050df8f093'
     cli=/Applications/WorkBuddy.app/Contents/Resources/app.asar.unpacked/cli/dist/codebuddy-lite-wb.mjs
     [ -f "$cli" ] || fail 'WorkBuddy desktop was not found. Try installing from the Plugins panel.'
     ;;
   *) fail 'Unknown assistant. Use --list or mcp for manual stdio setup.';;
 esac
-version='0.9.4-preview.4'
-url='https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.4/'"PairCanvas-$archive_host-$version-mac-arm64.zip"
+version='0.9.4-preview.5'
+url='https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.5/'"PairCanvas-$archive_host-$version-mac-arm64.zip"
 base="$HOME/Library/Application Support/PairCanvas"
 dir="$base/Installers/$host-$version"
 for part in "$base" "$base/Installers" "$dir"; do
