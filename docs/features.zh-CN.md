@@ -1,8 +1,8 @@
 # PairCanvas 功能全景图解
 
-[English](features.md) · **简体中文**　 [5 分钟实战教程](tutorial.zh-CN.md) · [安装 PairCanvas](../README.zh-CN.md) · [Mac 插件 __VERSION__](https://github.com/PairCanvas/PairCanvas/releases/tag/v__VERSION__)
+[English](features.md) · **简体中文**　 [5 分钟实战教程](tutorial.zh-CN.md) · [安装 PairCanvas](../README.zh-CN.md) · [Mac 插件 0.9.6](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.6)
 
-一页看懂 PairCanvas Mac 插件（`__VERSION__`）的全部核心界面与功能。所有截图均来自真实运行中的插件工作台。
+一页看懂 PairCanvas Mac 插件（`0.9.6`）的全部核心界面与功能。所有截图均来自真实运行中的插件工作台。
 
 ---
 
