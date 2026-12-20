@@ -1,8 +1,8 @@
 # PairCanvas Visual Feature Guide
 
-**English** · [简体中文](features.zh-CN.md)　 [5-Minute Walkthrough](tutorial.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.6](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.6)
+**English** · [简体中文](features.zh-CN.md)　 [5-Minute Walkthrough](tutorial.md) · [Install PairCanvas](../README.md) · [Mac plugin __VERSION__](https://github.com/PairCanvas/PairCanvas/releases/tag/v__VERSION__)
 
-A complete visual tour of the PairCanvas Mac plugin (`0.9.6`). Every screenshot below is captured directly from the live plugin workspace.
+A complete visual tour of the PairCanvas Mac plugin (`__VERSION__`). Every screenshot below is captured directly from the live plugin workspace.
 
 ---
 
@@ -70,7 +70,7 @@ Every canvas save records a numbered revision. Open the **History** tab to inspe
 
 ---
 
-## 8. Instant Bilingual Switching & Multi-Assistant Library Sharing
+## 8. Switch languages and keep assistant libraries separate
 
 - **Switch EN / 中文 anytime**: Toggle language from the toolbar or any modal without losing edits or renaming local folders.
 - **One workspace design, separate libraries.** Codex, WorkBuddy and local MCP assistants use the same Works, Media, gallery and canvas tools. Each assistant has its own project folder and index. Use **Import copy** to bring a work package into another library deliberately. The local workspace closes after its last connection ends.
