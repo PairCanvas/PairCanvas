@@ -98,7 +98,7 @@ case "$host" in
   mcp)
     # The two release ZIPs share a runtime. No plugin manager is used here.
     archive_host=codex
-    expected='3dc1d184468f8e6839487d0b591c32aa2f06c59af3b2ff86c2265bafb58558d5'
+    expected='c8c737cdce7d255949f3a4eac770f8678392c77f6dd76c7a2f618b7dd5322a18'
     cli=''
     if [ "$target" = claude-code ]; then
       for candidate in "$HOME/.local/bin/claude" "$HOME/.claude/local/claude" /opt/homebrew/bin/claude /usr/local/bin/claude; do
@@ -107,21 +107,21 @@ case "$host" in
     fi
     ;;
   codex)
-    expected='3dc1d184468f8e6839487d0b591c32aa2f06c59af3b2ff86c2265bafb58558d5'
+    expected='c8c737cdce7d255949f3a4eac770f8678392c77f6dd76c7a2f618b7dd5322a18'
     cli=/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex
     if [ ! -x "$cli" ]; then cli=/Applications/Codex.app/Contents/Resources/codex; fi
     if [ ! -x "$cli" ]; then cli="$codex_path"; fi
     case "$cli" in /*) [ -x "$cli" ] || fail 'Install Codex desktop first.';; *) fail 'Install Codex desktop or its official CLI first.';; esac
     ;;
   workbuddy)
-    expected='b30d6ba9591bc007db3ff32f2e7330baf56738cba78138dfada76c716990b47f'
+    expected='4ae12fc18f30680142d3958bcaa069de82be81c9f7e48229d12886636e53b492'
     cli=/Applications/WorkBuddy.app/Contents/Resources/app.asar.unpacked/cli/dist/codebuddy-lite-wb.mjs
     [ -f "$cli" ] || fail 'WorkBuddy desktop was not found. Try installing from the Plugins panel.'
     ;;
   *) fail 'Unknown assistant. Use --list or mcp for manual stdio setup.';;
 esac
-version='0.9.5'
-url='https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.5/'"PairCanvas-$archive_host-$version-mac-arm64.zip"
+version='0.9.6'
+url='https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.6/'"PairCanvas-$archive_host-$version-mac-arm64.zip"
 base="$HOME/Library/Application Support/PairCanvas"
 dir="$base/Installers/$host-$version"
 for part in "$base" "$base/Installers" "$dir"; do
@@ -616,6 +616,7 @@ export function registerStdio(
 }
 
 // Bundled into install.sh. Only modify the requested registration. Never log config contents.
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { existsSync, lstatSync, renameSync } from "node:fs";
 import { homedir } from "node:os";
@@ -719,9 +720,20 @@ function checkTools(row) {
   probeRuntime(target);
 }
 function probeRuntime(target) {
+  const key =
+    host === "mcp" && targetConfig
+      ? Object.hasOwn(clients, targetConfig)
+        ? targetConfig
+        : "config-" +
+          createHash("sha256").update(targetConfig).digest("hex").slice(0, 16)
+      : null;
   const spec = {
     command: join(target, "runtime/node/bin/node"),
-    args: [join(target, "runtime/server/main.mjs"), host],
+    args: [
+      join(target, "runtime/server/main.mjs"),
+      host,
+      ...(key ? ["--profile=" + key] : []),
+    ],
   };
   const messages = [
     {

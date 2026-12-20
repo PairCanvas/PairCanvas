@@ -1,7 +1,7 @@
 {
   "installer": {
     "file": "install.sh",
-    "sha256": "8c707cc8bb161fede229d80dcf4325725741f830393634ae6d4815130119715c",
+    "sha256": "885ae37f02e4f8630e05ca6f0ee5b9558341a71dd9c831b705a0c044ba056693",
     "native": [
       "codex",
       "workbuddy"
@@ -234,8 +234,8 @@
       "verifyTool": "open_paircanvas"
     }
   },
-  "version": "0.9.5",
-  "ui": "0.9.5+0fae1f5684aed3e3fe1e",
+  "version": "0.9.6",
+  "ui": "0.9.6+89f634d0b9e3541cd037",
   "platform": "darwin",
   "arch": "arm64",
   "localMcp": {
@@ -246,13 +246,13 @@
   "assets": [
     {
       "host": "codex",
-      "url": "https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.5/PairCanvas-codex-0.9.5-mac-arm64.zip",
-      "sha256": "3dc1d184468f8e6839487d0b591c32aa2f06c59af3b2ff86c2265bafb58558d5"
+      "url": "https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.6/PairCanvas-codex-0.9.6-mac-arm64.zip",
+      "sha256": "c8c737cdce7d255949f3a4eac770f8678392c77f6dd76c7a2f618b7dd5322a18"
     },
     {
       "host": "workbuddy",
-      "url": "https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.5/PairCanvas-workbuddy-0.9.5-mac-arm64.zip",
-      "sha256": "b30d6ba9591bc007db3ff32f2e7330baf56738cba78138dfada76c716990b47f"
+      "url": "https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.6/PairCanvas-workbuddy-0.9.6-mac-arm64.zip",
+      "sha256": "4ae12fc18f30680142d3958bcaa069de82be81c9f7e48229d12886636e53b492"
     }
   ]
 }

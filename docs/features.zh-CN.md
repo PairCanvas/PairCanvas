@@ -1,8 +1,8 @@
 # PairCanvas 功能全景图解
 
-[English](features.md) · **简体中文**　 [5 分钟实战教程](tutorial.zh-CN.md) · [安装 PairCanvas](../README.zh-CN.md) · [Mac 插件 0.9.5](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.5)
+[English](features.md) · **简体中文**　 [5 分钟实战教程](tutorial.zh-CN.md) · [安装 PairCanvas](../README.zh-CN.md) · [Mac 插件 0.9.6](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.6)
 
-一页看懂 PairCanvas Mac 插件（`0.9.5`）的全部核心界面与功能。所有截图均来自真实运行中的插件工作台。
+一页看懂 PairCanvas Mac 插件（`0.9.6`）的全部核心界面与功能。所有截图均来自真实运行中的插件工作台。
 
 ---
 
@@ -73,7 +73,7 @@
 ## 8. 中英文随时切换与多助手共享本机库
 
 - **中英文实时切换**：在作品库、图库、比稿弹窗、原图预览或画布工具栏点 **中文 / EN** 即可即时切换，保留所有未保存状态，不改本地文件夹名。
-- **跨助手共用同一项目库**：在同一台 Mac 上，Codex、WorkBuddy、Antigravity 2、Claude Code、Cursor 等接入后，授权即可读写同一套本机作品与定稿；最后一个助手断开连接后，本机工作台自动退出，不常驻后台。
+- **界面相同，资产库独立。** Codex、WorkBuddy 和本机 MCP 助手使用相同的作品库、素材库、图库和画布。各助手的项目目录和索引独立。需要转交作品时，可以导出作品包，在另一边选择「导入副本」。当前库的最后一个连接断开后，工作台自动退出。
 - **需要团队资产库或 Windows / 浏览器使用？** 可直接登录免安装的 [PairCanvas 网页版](https://paircanvas.com/app)。
 
 ---

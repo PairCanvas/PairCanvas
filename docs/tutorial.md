@@ -1,6 +1,6 @@
 # 5-Minute Walkthrough: Design a Concert Poster with Your AI Assistant
 
-**English** · [简体中文](tutorial.zh-CN.md)　 [Visual Feature Guide](features.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.5](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.5)
+**English** · [简体中文](tutorial.zh-CN.md)　 [Visual Feature Guide](features.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.6](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.6)
 
 Walk through a complete visual loop from start to finish: **create a work → batch-import 6 drafts → filter by prompt → compare side by side on canvas → circle a change for your AI → compare the v2 revision → mark final in Finder → resume in a brand-new chat.**
 
@@ -12,7 +12,7 @@ Walk through a complete visual loop from start to finish: **create a work → ba
 
 You can use any 2–6 images of your own. To match every screenshot below, save the two main posters (right-click → **Save Image As**), or grab the full 6-draft Orbit batch + v2 revision:
 
-- Main pair: [Blue poster orbit-blue.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.5/examples/orbit-blue.jpg) · [Sunset poster orbit-sunset.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.5/examples/orbit-sunset.jpg)
+- Main pair: [Blue poster orbit-blue.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.6/examples/orbit-blue.jpg) · [Sunset poster orbit-sunset.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.6/examples/orbit-sunset.jpg)
 - Extra alternates & v2 sample: [Mint](../examples/orbit-mint.jpg) · [Noir](../examples/orbit-noir.jpg) · [Ivory](../examples/orbit-ivory.jpg) · [Violet](../examples/orbit-violet.jpg) · [AI enlarged-date v2](../examples/orbit-blue-v2.jpg)
 
 ---
@@ -130,7 +130,7 @@ Switch the right panel on Canvas to **History** to inspect every saved revision.
 
 ![Canvas History tab listing saved revisions with timestamps and one-click Restore buttons](images/history.jpg)
 
-Now close the conversation and **start a new chat** (or switch to another connected assistant on the same Mac and approve the connection):
+Now **start a new chat** in the same assistant. If you switch assistants, you will see that assistant’s own library. To transfer a work, export its package and use **Import copy** in the destination workspace.
 
 > Open Orbit / Poster in PairCanvas. Which file did I mark final? Show it next to the sunset poster on the existing page. If both are already there, just open the page.
 
