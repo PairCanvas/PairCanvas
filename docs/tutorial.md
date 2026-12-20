@@ -1,6 +1,6 @@
 # 5-Minute Walkthrough: Design a Concert Poster with Your AI Assistant
 
-**English** · [简体中文](tutorial.zh-CN.md)　 [Visual Feature Guide](features.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.4-preview.6](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.6)
+**English** · [简体中文](tutorial.zh-CN.md)　 [Visual Feature Guide](features.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.5](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.5)
 
 Walk through a complete visual loop from start to finish: **create a work → batch-import 6 drafts → filter by prompt → compare side by side on canvas → circle a change for your AI → compare the v2 revision → mark final in Finder → resume in a brand-new chat.**
 
@@ -12,7 +12,7 @@ Walk through a complete visual loop from start to finish: **create a work → ba
 
 You can use any 2–6 images of your own. To match every screenshot below, save the two main posters (right-click → **Save Image As**), or grab the full 6-draft Orbit batch + v2 revision:
 
-- Main pair: [Blue poster orbit-blue.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.4-preview.6/examples/orbit-blue.jpg) · [Sunset poster orbit-sunset.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.4-preview.6/examples/orbit-sunset.jpg)
+- Main pair: [Blue poster orbit-blue.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.5/examples/orbit-blue.jpg) · [Sunset poster orbit-sunset.jpg](https://raw.githubusercontent.com/PairCanvas/PairCanvas/v0.9.5/examples/orbit-sunset.jpg)
 - Extra alternates & v2 sample: [Mint](../examples/orbit-mint.jpg) · [Noir](../examples/orbit-noir.jpg) · [Ivory](../examples/orbit-ivory.jpg) · [Violet](../examples/orbit-violet.jpg) · [AI enlarged-date v2](../examples/orbit-blue-v2.jpg)
 
 ---
@@ -90,6 +90,8 @@ Once `orbit-blue-v2.jpg` arrives in Gallery, select both `orbit-blue.jpg` and `o
 
 ![Compare versions showing original orbit-blue.jpg on the left and AI-revised orbit-blue-v2.jpg with enlarged 18 OCT date on the right](images/revision.jpg)
 
+**Several changes on one page?** Circle each detail separately and describe the change on its card. Press **Enter** to save or **Shift+Enter** for a new line. Choose **Send to AI** in the comments panel. If the assistant does not receive the list automatically, paste the numbered image into your chat or attach the downloaded file. Complete each card to clear its circle.
+
 ---
 
 ## 5. Mark the winner Final and inspect Finder
@@ -107,19 +109,18 @@ Open **Finder** at the library folder you chose in Step 1. Everything is stored 
 ```text
 Orbit/
 └── Poster/
-    ├── 在制/     original drafts (all 7 files)
-    │   ├── orbit-blue.jpg
-    │   ├── orbit-blue-v2.jpg
-    │   ├── orbit-ivory.jpg
-    │   ├── orbit-mint.jpg
-    │   ├── orbit-noir.jpg
-    │   ├── orbit-sunset.jpg
-    │   └── orbit-violet.jpg
-    └── 定稿/     final copy
+    ├── orbit-blue.jpg
+    ├── orbit-blue-v2.jpg
+    ├── orbit-ivory.jpg
+    ├── orbit-mint.jpg
+    ├── orbit-noir.jpg
+    ├── orbit-sunset.jpg
+    ├── orbit-violet.jpg
+    └── Finals/
         └── orbit-blue-v2.jpg
 ```
 
-> These two folder names (`在制` = drafts, `定稿` = finals) stay stable across English and Chinese so switching UI languages never breaks file paths. Marking an image final locally does not publish it to any cloud or company space.
+> New works save pure image files directly in `Project/Work/` (prompts and revision history live in the local index). `Finals/` is created only when you mark a final, and replacing an earlier final archives the superseded file into `Finals/_archive/`. Importing an existing folder keeps its originals untouched and isolates new drafts inside `Drafts/`. Marking an image final locally does not publish it to any cloud or company space.
 
 ---
 

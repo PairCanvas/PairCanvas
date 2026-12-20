@@ -1,8 +1,8 @@
 # PairCanvas Visual Feature Guide
 
-**English** · [简体中文](features.zh-CN.md)　 [5-Minute Walkthrough](tutorial.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.4-preview.6](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.6)
+**English** · [简体中文](features.zh-CN.md)　 [5-Minute Walkthrough](tutorial.md) · [Install PairCanvas](../README.md) · [Mac plugin 0.9.5](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.5)
 
-A complete visual tour of the PairCanvas Mac plugin (`0.9.4-preview.6`). Every screenshot below is captured directly from the live plugin workspace.
+A complete visual tour of the PairCanvas Mac plugin (`0.9.5`). Every screenshot below is captured directly from the live plugin workspace.
 
 ---
 
@@ -56,7 +56,7 @@ PairCanvas copies a clean annotated preview stamped with a `PairCanvas · PC-…
 
 ## 6. Full-Res Original Preview, Final Picks & Finder Ownership
 
-Marking a winner **Final** highlights it with a green badge and saves a dedicated copy under `Project/Work/定稿/` (*Finals*) while keeping every draft under `在制/` (*Drafts*). Click any card to inspect full-resolution artwork, prompt metadata, **Download original**, or **Show in folder**:
+Marking a winner **Final** highlights it with a green badge and saves a dedicated copy under `Project/Work/Finals/` while keeping every draft untouched in `Project/Work/` (or `Drafts/` for imported folders). Replacing an existing final archives the older version under `Finals/_archive/`. Click any card to inspect full-resolution artwork, prompt metadata, **Download original**, or **Show in folder**:
 
 ![Full-resolution original preview of orbit-blue-v2.jpg showing Final status, prompt text, and Show in folder](images/preview.jpg)
 

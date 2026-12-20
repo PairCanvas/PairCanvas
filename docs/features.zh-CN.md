@@ -1,8 +1,8 @@
 # PairCanvas 功能全景图解
 
-[English](features.md) · **简体中文**　 [5 分钟实战教程](tutorial.zh-CN.md) · [安装 PairCanvas](../README.zh-CN.md) · [Mac 插件 0.9.4-preview.6](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.6)
+[English](features.md) · **简体中文**　 [5 分钟实战教程](tutorial.zh-CN.md) · [安装 PairCanvas](../README.zh-CN.md) · [Mac 插件 0.9.5](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.5)
 
-一页看懂 PairCanvas Mac 插件（`0.9.4-preview.6`）的全部核心界面与功能。所有截图均来自真实运行中的插件工作台。
+一页看懂 PairCanvas Mac 插件（`0.9.5`）的全部核心界面与功能。所有截图均来自真实运行中的插件工作台。
 
 ---
 
@@ -56,7 +56,7 @@
 
 ## 6. 原图详情预览、定稿归档与访达直达
 
-确认定稿后，图库自动标上绿色 **定稿** 徽章，并把定稿另存一份独立副本到访达的 `项目/作品/定稿/`，全部过程稿仍保存在 `在制/`。点击任意图片可查看原图详情、提示词，并一键 **下载原图** 或 **在文件夹中显示**：
+确认定稿后，图库自动标上绿色 **定稿** 徽章，并把定稿另存一份独立副本到访达的 `项目/作品/Finals/`，全部过程稿仍保留在作品根目录（已有文件夹接入的作品则在 `Drafts/`）；后续替换定稿时，旧定稿会自动归档至 `Finals/_archive/`。点击任意图片可查看原图详情、提示词，并一键 **下载原图** 或 **在文件夹中显示**：
 
 ![原图详情预览，展示定稿状态、保存的提示词与在文件夹中显示按钮](images/preview.zh-CN.jpg)
 

@@ -2,7 +2,7 @@
 
 **Your AI canvas, anywhere**
 
-**English** · [简体中文](README.zh-CN.md)　 [5-Minute Walkthrough](docs/tutorial.md) · [Feature Guide](docs/features.md) · [Website](https://paircanvas.com/) · [Downloads](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.4-preview.6)
+**English** · [简体中文](README.zh-CN.md)　 [5-Minute Walkthrough](docs/tutorial.md) · [Feature Guide](docs/features.md) · [Website](https://paircanvas.com/) · [Downloads](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.5)
 
 **Install from chat** · Apple silicon Mac · No PairCanvas account required
 
@@ -123,9 +123,9 @@ To update, disconnect this server, run the new installer in `mcp` mode and verif
 <details>
 <summary>Download a full ZIP, install offline or use the plugin manager</summary>
 
-Choose one full package for `0.9.4-preview.6`, about 72 MiB. The automatic GitHub source archives omit the runtime.
+Choose one full package for `0.9.5`, about 72 MiB. The automatic GitHub source archives omit the runtime.
 
-[Codex or local MCP](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.6/PairCanvas-codex-0.9.4-preview.6-mac-arm64.zip) · [WorkBuddy](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.4-preview.6/PairCanvas-workbuddy-0.9.4-preview.6-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
+[Codex or local MCP](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.5/PairCanvas-codex-0.9.5-mac-arm64.zip) · [WorkBuddy](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.5/PairCanvas-workbuddy-0.9.5-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
 
 - **Local ZIP** · Verify [install.sh](install.sh) using the instructions below. Append the quoted absolute path to the matching command, for example `/bin/sh "$pc_dir/install.sh" mcp "/absolute/path/to/codex.zip"`. Save the installer, checksum and ZIP in advance for offline setup.
 - **Local marketplace** · Compare `shasum -a 256 "/path/to/file.zip"` with the matching checksum. Extract the ZIP to a permanent folder, add it as a local marketplace where supported and enable `paircanvas-studio`.
@@ -140,7 +140,7 @@ Choose one full package for `0.9.4-preview.6`, about 72 MiB. The automatic GitHu
 
 **Where are my files?** PairCanvas does not automatically upload your local library. Your AI provider may process what the assistant reads. Use non-sensitive samples. The workspace closes when the last assistant disconnects. This preview does not track external renames or restore projects across devices.
 
-**How do I update or remove it?** Save your work, disconnect all assistants, update through your original source and confirm `0.9.4-preview.6` after restarting. For an extracted ZIP, switch to the new folder in the plugin manager. To remove the plugin, disable or uninstall it there. Keep your library and local index. While using a script installation, keep its files under `~/Library/Application Support/PairCanvas/Installers/`.
+**How do I update or remove it?** Save your work, disconnect all assistants, update through your original source and confirm `0.9.5` after restarting. For an extracted ZIP, switch to the new folder in the plugin manager. To remove the plugin, disable or uninstall it there. Keep your library and local index. While using a script installation, keep its files under `~/Library/Application Support/PairCanvas/Installers/`.
 
 - `installed and enabled` · Start a new chat and ask to open PairCanvas.
 - `Resuming from GitHub` · Wait or retry the same command. A full ZIP also works.
@@ -167,7 +167,7 @@ For an explicit install request, match the current client and edition in `instal
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' '985bef5b3898cbf5c5f8ebfd3340708451a1a62e4b141d62cc673beefee8918f' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' '8c707cc8bb161fede229d80dcf4325725741f830393634ae6d4815130119715c' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. Only after verification, run **one** matching command in the same shell. For separate shells use the absolute script path printed above.
@@ -206,7 +206,7 @@ Use `/bin/sh "$pc_dir/install.sh" --list` to view targets offline. Run `/bin/sh 
 
 **Verification**
 
-`Registered` confirms a config entry only. If the current session cannot see the tools yet, report that a refresh is pending. Check the exit status, version `0.9.4-preview.6` and startup probe. For native plugins verify the enabled entry. For other clients complete [local MCP setup](#local-mcp) and verify the client lists `open_paircanvas`. Report any remaining steps. Keep conflicting sources, older versions and disabled entries intact. Stop if macOS blocks the installation.
+`Registered` confirms a config entry only. If the current session cannot see the tools yet, report that a refresh is pending. Check the exit status, version `0.9.5` and startup probe. For native plugins verify the enabled entry. For other clients complete [local MCP setup](#local-mcp) and verify the client lists `open_paircanvas`. Report any remaining steps. Keep conflicting sources, older versions and disabled entries intact. Stop if macOS blocks the installation.
 
 After success, ask the user to start a new chat and say **Open PairCanvas**. Only call `open_paircanvas` when available and requested. Never approve access, choose a folder, import files or change projects during installation.
 
