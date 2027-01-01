@@ -2,30 +2,58 @@
 
 **Your AI canvas, anywhere**
 
-**English** · [简体中文](README.zh-CN.md)　 [5-Minute Walkthrough](docs/tutorial.md) · [Feature Guide](docs/features.md) · [Website](https://paircanvas.com/) · [Downloads](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.6)
+**English** · [简体中文](README.zh-CN.md)　 [5-Minute Walkthrough](docs/tutorial.md) · [Feature Guide](docs/features.md) · [Website](https://paircanvas.com/) · [Downloads (`v0.10.0-alpha.1`)](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.10.0-alpha.1)
 
-**Install from chat** · Apple silicon Mac · No PairCanvas account required
+**One-line install** · Apple silicon Mac · Developer ID signed native Rust engine (~7.2 MiB, zero Node dependency)
 
-Copy the entire line, including the GitHub link, into a desktop AI assistant that can run local commands.
+### Quick install (Terminal)
+
+Replace `codex` with your assistant target (`antigravity`, `claude-code`, `cursor`, `workbuddy`, etc.):
+
+```sh
+# Codex
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- codex
+
+# Antigravity 2
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- antigravity
+
+# Claude Code
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- claude-code
+
+# Cursor
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- cursor
+```
+
+### Or install from chat
+
+Copy the entire line, including the GitHub link, into a desktop AI assistant that can run local commands:
 
 ```text
 Please install PairCanvas in this assistant and verify that it works. https://github.com/PairCanvas/PairCanvas
 ```
 
-One request for Codex, Claude Code, Cursor, WorkBuddy, Antigravity 2 and more. [Assistant directory](#assistant-directory) · [Setup instructions](#installation-instructions-for-assistants)
+One request for Codex, Antigravity 2, Claude Code, Cursor, WorkBuddy and 25+ more assistants. [Assistant directory](#assistant-directory) · [Setup instructions](#installation-instructions-for-assistants)
 
-Once installed, start a new chat and say **Open PairCanvas**. [Choose a project folder](docs/tutorial.md) when your Mac asks.
+Once installed, start a new chat and say **Open PairCanvas**.
 
 ![Codex desktop example. A conversation on the left and two silver headphone finishes on the PairCanvas canvas on the right.](docs/preview/codex.jpg)
 
 *Codex desktop example · The right image looks warmer. Mark the ear cup and ask your assistant to match the silver on the left.*
 
+## What’s new in `v0.10.0-alpha.1`
+
+- **Pure Rust native engine (~7.2 MiB)** · Replaces the old 72 MiB Node bundle with Apple Developer ID signed native arm64 binaries (`paircanvasd`, `paircanvas-launcher`, `pc-cloudlink`). Zero Node dependency, instant startup, shared `vnext` local library across assistants on the same Mac.
+- **Enterprise Space** · Collaborate with teammates and share approved visual assets directly inside PairCanvas (`https://space.paircanvas.com`), while keeping personal local originals private on your Mac.
+- **Multi-format previews** · Inspect images, PSD layers (with real source-file truth), PDFs, videos, SVGs and interactive HTML files right on the canvas.
+- **Immersive canvas & smooth navigation** · Distraction-free immersive mode, Space-key hand panning, crisp trackpad pinch-to-zoom, and clean context menus without floating toolbars blocking your artwork.
+- **16 Agent v2 MCP tools** · Direct canvas reading, structured annotations, version stacks, visual snapshots and project organization over local stdio MCP.
+
 ## What you can do
 
-- **Compare drafts** · Put two versions on one canvas. Zoom in to compare color, type and detail.
-- **Work with your AI** · Circle a change and paste the marked image into chat. Use your existing AI plan. PairCanvas doesn’t charge per request.
-- **Keep a project gallery** · Collect images from different chats, search by filename or saved prompt, and keep a separate copy of the final pick in Finder.
-- **Work locally or online** · Keep originals on your Mac. Use the web app to share approved assets with a team.
+- **Compare drafts** · Put multiple versions on one infinite canvas. Zoom in to compare color, typography and fine detail.
+- **Work with your AI** · Circle a change, sketch a composition annotation, or right-click to send directly to your AI assistant. Use your existing AI plan — PairCanvas doesn’t charge per request.
+- **Keep a project gallery** · Collect originals from different chats, search by filename or prompt, and keep every source file (including PSDs) intact in Finder.
+- **Work locally or online** · Keep personal projects on your Mac and switch to Enterprise Space whenever you need team collaboration.
 
 ## Try these in chat
 
@@ -33,7 +61,7 @@ Once installed, start a new chat and say **Open PairCanvas**. [Choose a project 
 
 > Open PairCanvas. Create a work called Poster in the Orbit project and open its gallery.
 
-**Request a revision** · Paste your marked image first.
+**Request a revision** · Paste your marked image or annotation code first.
 
 > Enlarge the date I circled. Keep the typeface and colors. Save a new version in Orbit / Poster and keep the original.
 
@@ -45,27 +73,19 @@ Once installed, start a new chat and say **Open PairCanvas**. [Choose a project 
 
 **[Follow the 5-minute walkthrough →](docs/tutorial.md)** · [Visual Feature Guide](docs/features.md) · [See the canvas](docs/images/canvas.jpg)
 
-## Where to work
-
-**On your Mac** · Codex and WorkBuddy have native plugins. Other desktop assistants can use [local MCP](#local-mcp) if they can launch a stdio server. Use a dedicated folder. Each approved connection can read and edit the **entire plugin library**. This preview remembers your first folder and cannot switch roots.
-
-**Separate libraries** · Choose a different folder for each assistant. Keep the installer’s profile argument when entering settings manually. For a custom stdio client, use a unique argument such as `--profile=my-editor` after `mcp`. To keep a pre-0.9.6 library, disconnect the old version, select its original root in the intended assistant and confirm the assignment once. The index stays in place. Other assistants need their own folders. Use **Import copy** to transfer a work explicitly.
-
-**In a browser** · [Sign in to PairCanvas](https://paircanvas.com/app) to work without installing a plugin or to share assets in a company space. This also works for people without an Apple silicon Mac. A browser-only chat cannot install local software. Marking a local image final does not publish it to your team.
-
 ## Assistant directory
 
 <details>
-<summary>See how each assistant connects</summary>
+<summary>See all 31 supported assistants</summary>
 
-Send the single request above to your current assistant. The target names are for setup. Connect one client at a time. Local setup requires an Apple silicon Mac and permission to run local commands.
+Install one target at a time with `install.sh TARGET`. Local setup requires an Apple silicon Mac. All assistants on the same Mac share the same native `vnext` engine (`~/Library/Application Support/PairCanvas/vnext`).
 
 | Assistant | Target | Setup |
 |---|---|---|
-| Codex | `codex` | Native plugin |
-| WorkBuddy | `workbuddy` | Native plugin |
-| Claude Code | `claude-code` | Official CLI |
-| Antigravity 2 | `antigravity` | User config |
+| Codex | `codex` | Native (`~/.codex/config.toml`) |
+| WorkBuddy | `workbuddy` | User config (`~/.workbuddy/mcp.json`) |
+| Claude Code | `claude-code` | Official CLI (`claude mcp add`) |
+| Antigravity 2 | `antigravity` | User config (`~/.gemini/config/mcp_config.json`) |
 | Claude Desktop | `claude-desktop` | User config |
 | Cursor | `cursor` | User config |
 | Gemini CLI | `gemini-cli` | User config |
@@ -94,12 +114,7 @@ Send the single request above to your current assistant. The target names are fo
 | OpenClaw | `openclaw` | Import JSON |
 | ChatGPT Web | `chatgpt` | Remote only |
 
-- **User config** · Use only the default user profile and plain JSON. Preserve custom paths, comments and existing services. Antigravity 2 shares one profile across its apps. VS Code Copilot Global shares a user file with Copilot CLI. Check existing entries first. For the older VS Code Local harness use `vscode-local`.
-- **Official CLI** · Claude Code uses `claude mcp add` when available. Otherwise the installer prints settings for manual setup. Claude Desktop uses a separate profile.
-- **Import or enter fields** · Finish in the current client’s MCP settings. Merge only the `paircanvas` entry or enter `command` and `args` separately, preserving spaces and order. The installer leaves client settings untouched.
-- **Remote only** · ChatGPT on the web cannot launch a local stdio command. You can use the [PairCanvas web app](https://paircanvas.com/app) separately. A registered entry still needs to load in the client. Check its tool list before use.
-
-For an unlisted desktop assistant, see [local MCP](#local-mcp).
+For an unlisted desktop assistant, see [Local MCP](#local-mcp).
 
 </details>
 
@@ -108,108 +123,95 @@ For an unlisted desktop assistant, see [local MCP](#local-mcp).
 <details>
 <summary>Connect another desktop assistant over stdio</summary>
 
-[Verify the installer](#installation-instructions-for-assistants) first. Both ZIPs contain the same engine. MCP uses the runtime from the Codex ZIP. You don’t need Codex or a path to `start.sh`.
+- **Antigravity 2** · `antigravity` registers PairCanvas in `~/.gemini/config/mcp_config.json`, shared across the app, IDE and CLI.
+- **Custom `mcpServers` JSON** · Run `install.sh mcp --config "/absolute/path/to/mcp.json"` with a verified user config file under `$HOME`.
+- **Manual setup** · Run `install.sh mcp` to install the shared native engine and print the `mcpServers.paircanvas` JSON without changing client files.
 
-- **Antigravity 2** · The `antigravity` target registers PairCanvas in `~/.gemini/config/mcp_config.json`, shared by the app, IDE and CLI. For a different profile, confirm the active path in MCP Servers first.
-- **Other assistants** · If the current client uses `mcpServers`, use `mcp --config` with its verified user config path. Choose a standard JSON file in an existing directory under your home folder. Its name must contain `mcp` or be `claude_desktop_config.json`. Existing settings must use `mcpServers`. If unsure, use the next option.
-- **Manual setup** · Run `mcp` alone to print settings without changing client files. Use the client’s own MCP settings or CLI to add a local `stdio` server called `paircanvas`. Copy `command` and `args` from `mcpServers.paircanvas`, preserving spaces and argument order. If your client only accepts remote URLs, try the [web app](https://paircanvas.com/app) separately.
-
-Refresh MCP servers and check that the assistant lists `open_paircanvas`. In Antigravity, look under **Customizations → Installed → MCP Servers**. You can restart just the `paircanvas` server. The installer’s probe only confirms that the server starts.
-
-To update, disconnect this server, run the new installer in `mcp` mode and verify the source before replacing just its command and arguments. To uninstall, remove the entry. Keep your project folder.
+Refresh MCP servers and check that the assistant lists `open_paircanvas` and `list_canvases`.
 
 </details>
 
-## Manual installation
+## Manual installation, diagnostics & uninstall
 
 <details>
-<summary>Download a full ZIP, install offline or use the plugin manager</summary>
+<summary>Offline ZIP, health check (`doctor`) and clean uninstall</summary>
 
-Choose one full package for `0.9.6`, about 72 MiB. The automatic GitHub source archives omit the runtime.
+Universal Apple silicon release package for `v0.10.0-alpha.1` (~7.2 MiB):
 
-[Codex or local MCP](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.6/PairCanvas-codex-0.9.6-mac-arm64.zip) · [WorkBuddy](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.6/PairCanvas-workbuddy-0.9.6-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
+- [PairCanvas-v0.10.0-alpha.1-mac-arm64.zip](https://github.com/PairCanvas/PairCanvas/releases/download/v0.10.0-alpha.1/PairCanvas-v0.10.0-alpha.1-mac-arm64.zip)
+- [SHA256SUMS](SHA256SUMS)
 
-- **Local ZIP** · Verify [install.sh](install.sh) using the instructions below. Append the quoted absolute path to the matching command, for example `/bin/sh "$pc_dir/install.sh" mcp "/absolute/path/to/codex.zip"`. Save the installer, checksum and ZIP in advance for offline setup.
-- **Local marketplace** · Compare `shasum -a 256 "/path/to/file.zip"` with the matching checksum. Extract the ZIP to a permanent folder, add it as a local marketplace where supported and enable `paircanvas-studio`.
-- **GitHub marketplace** · In WorkBuddy use **Plugins → +**. In Codex use the plugin CLI. Add `https://github.com/PairCanvas/PairCanvas.git` once and select `paircanvas-studio@paircanvas-preview`. First launch downloads and checks the runtime.
+**Offline install from local ZIP**
+
+```sh
+/bin/sh install.sh codex "/absolute/path/to/PairCanvas-v0.10.0-alpha.1-mac-arm64.zip"
+```
+
+**Verify installation (`doctor`)**
+
+Checks Developer ID signatures, engine health, and runs a live 16-tool MCP probe (`list_canvases`):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- doctor
+```
+
+**Uninstall (retains your local project library)**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- uninstall
+```
 
 </details>
 
-## Troubleshooting
+## License & third-party notices
 
-<details>
-<summary>Files, privacy, updates and common installation messages</summary>
+Free for personal evaluation and internal company trials. All rights reserved. Resale and redistribution require written permission.
 
-**Where are my files?** PairCanvas does not automatically upload your local library. Your AI provider may process what the assistant reads. Use non-sensitive samples. The workspace closes when the last assistant disconnects. This preview does not track external renames or restore projects across devices.
-
-**How do I update or remove it?** Save your work, disconnect all assistants, update through your original source and confirm `0.9.6` after restarting. For an extracted ZIP, switch to the new folder in the plugin manager. To remove the plugin, disable or uninstall it there. Keep your library and local index. While using a script installation, keep its files under `~/Library/Application Support/PairCanvas/Installers/`.
-
-- `installed and enabled` · Start a new chat and ask to open PairCanvas.
-- `Resuming from GitHub` · Wait or retry the same command. A full ZIP also works.
-- `SHA-256 mismatch` · Stop and download the matching ZIP again.
-- A conflict, disabled entry or security warning · Preserve existing settings. This preview is not notarized by Apple. Stop if macOS blocks it and keep system protections enabled.
-
-[Report an issue](https://github.com/PairCanvas/PairCanvas/issues) with your macOS version, assistant version and steps to reproduce. Omit private images and credentials.
-
-</details>
-
-Free for personal and internal company trials. All rights reserved. Resale and redistribution require written permission. [Trial license](LICENSE.md)
+- [Trial license (`LICENSE.md`)](LICENSE.md)
+- [Third-party software notices (`THIRD_PARTY_NOTICES.md`)](THIRD_PARTY_NOTICES.md)
 
 ## Installation instructions for assistants
 
 <details>
-<summary>Verify the installer and set up only the current assistant</summary>
+<summary>Verify the installer digest and set up only the current assistant</summary>
 
-For an explicit install request, match the current client and edition in `installer.clients` in [release.json](release.json). The `assets` list names downloads, not supported clients. Use `antigravity` for Antigravity 2, a native plugin for Codex or WorkBuddy, or local MCP for other compatible clients. Never infer the target from other installed apps. Ask only if the intent or target is unclear. Without local command access, explain how to use the prompt in a desktop assistant. Never report success without verification.
+For an explicit install request, match the current client in `installer.clients` in [release.json](release.json). Never infer the target from other installed apps. Ask only if the intent or target is unclear. Never report success without verification.
 
-1. Confirm an Apple silicon Mac, a compatible assistant and the [trial terms](LICENSE.md). The [installer](install.sh) runs as the current user and checks the pinned ZIP digest. No separate Node, Git, admin rights or startup service are needed.
-2. Download into a temporary folder, check the digest and inspect the script. Verify a local checkout against the same digest.
+1. Confirm an Apple silicon Mac, a compatible assistant and the [trial terms](LICENSE.md). [install.sh](install.sh) uses only built-in macOS tools (zero Node dependency), verifies the pinned ZIP SHA-256, and verifies Apple Developer ID signatures (`H7BC6J5SQ4`) on all three binaries.
+2. Download into a temporary folder, check the SHA-256 digest and inspect the script:
 
 ```sh
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' '885ae37f02e4f8630e05ca6f0ee5b9558341a71dd9c831b705a0c044ba056693' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' 'b94fd63d8e26f0cfad4599d985b3ca5c3700c25054465216001062a0c011680f' | shasum -a 256 -c - && cat install.sh)
 ```
 
-3. Only after verification, run **one** matching command in the same shell. For separate shells use the absolute script path printed above.
-
-Use `/bin/sh "$pc_dir/install.sh" --list` to view targets offline. Run `/bin/sh "$pc_dir/install.sh" TARGET` with the current assistant’s exact target, such as `cursor`, `claude-code`, `gemini-cli` or `trae`. For `import`, finish by adding the returned settings. A `remote` target stops before downloading. For custom profiles use the general setup below.
-
-**Codex**
+3. Run **one** matching command for the current assistant:
 
 ```sh
+# Codex
 /bin/sh "$pc_dir/install.sh" codex
-```
 
-**WorkBuddy**
-
-```sh
-/bin/sh "$pc_dir/install.sh" workbuddy
-```
-
-**Antigravity 2** · Use only for the shared config above. For legacy or custom profiles use one of the general options below.
-
-```sh
+# Antigravity 2
 /bin/sh "$pc_dir/install.sh" antigravity
-```
 
-**Other `mcpServers` clients** · Set `MCP_CONFIG` to the absolute user config path confirmed by the current assistant. Never guess a path or write into a project repository.
+# Claude Code
+/bin/sh "$pc_dir/install.sh" claude-code
 
-```sh
+# Cursor
+/bin/sh "$pc_dir/install.sh" cursor
+
+# WorkBuddy
+/bin/sh "$pc_dir/install.sh" workbuddy
+
+# Other mcpServers clients
 /bin/sh "$pc_dir/install.sh" mcp --config "${MCP_CONFIG:?Set the verified user MCP config path}"
-```
 
-**Other local stdio clients** · Print settings, then register through the current client’s interface.
-
-```sh
+# Print manual stdio JSON
 /bin/sh "$pc_dir/install.sh" mcp
 ```
 
-**Verification**
-
-`Registered` confirms a config entry only. If the current session cannot see the tools yet, report that a refresh is pending. Check the exit status, version `0.9.6` and startup probe. For native plugins verify the enabled entry. For other clients complete [local MCP setup](#local-mcp) and verify the client lists `open_paircanvas`. Report any remaining steps. Keep conflicting sources, older versions and disabled entries intact. Stop if macOS blocks the installation.
-
-After success, ask the user to start a new chat and say **Open PairCanvas**. Only call `open_paircanvas` when available and requested. Never approve access, choose a folder, import files or change projects during installation.
+4. Optionally verify the installation with `/bin/sh "$pc_dir/install.sh" doctor` (confirms version `0.10.0-alpha.1`, Developer ID signatures, 16 MCP tools and `list_canvases`). After success, ask the user to reload MCP servers or start a new chat and say **Open PairCanvas**.
 
 </details>

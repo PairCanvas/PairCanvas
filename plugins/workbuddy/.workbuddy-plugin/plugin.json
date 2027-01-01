@@ -1,7 +1,7 @@
 {
   "name": "paircanvas-studio",
-  "version": "0.9.6",
-  "description": "Compare drafts, annotate images and save final picks in project folders. English and Simplified Chinese for Macs with Apple silicon.",
+  "version": "0.10.0-alpha.1",
+  "description": "Native Rust visual canvas for AI assistants. Compare drafts, annotate images, preview multi-format files, and collaborate in Enterprise Space on Apple silicon Macs.",
   "license": "SEE LICENSE IN LICENSE.md",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"

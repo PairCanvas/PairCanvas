@@ -2,30 +2,58 @@
 
 **AI 的随身画布**
 
-[English](README.md) · **简体中文**　 [5 分钟实战教程](docs/tutorial.zh-CN.md) · [功能图解](docs/features.zh-CN.md) · [官网](https://paircanvas.com/) · [下载](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.9.6)
+[English](README.md) · **简体中文**　 [5 分钟实战教程](docs/tutorial.zh-CN.md) · [功能图解](docs/features.zh-CN.md) · [官网](https://paircanvas.com/) · [下载（`v0.10.0-alpha.1`）](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.10.0-alpha.1)
 
-**一句话安装** · Apple 芯片 Mac · 插件免注册
+**一行命令安装** · Apple 芯片 Mac · Apple Developer ID 签名原生 Rust 引擎（约 7.2 MiB，零 Node 依赖）
 
-连同 GitHub 链接一起复制整行，发给能在本机执行命令的桌面 AI 助手。
+### 终端一键安装
+
+将下方命令最后的 `codex` 替换为你的当前助手（如 `antigravity`、`claude-code`、`cursor`、`workbuddy`）：
+
+```sh
+# Codex
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- codex
+
+# Antigravity 2
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- antigravity
+
+# Claude Code
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- claude-code
+
+# Cursor
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- cursor
+```
+
+### 或者在聊天里一句话让 AI 帮你装
+
+连同 GitHub 链接一起复制整行，发给能在本机执行命令的桌面 AI 助手：
 
 ```text
 请在当前助手中安装 PairCanvas，并验证是否可用。 https://github.com/PairCanvas/PairCanvas
 ```
 
-Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[查看助手清单](#助手清单) · [助手安装步骤](#助手安装步骤)
+Codex、Antigravity 2、Claude Code、Cursor、WorkBuddy 等 31 款助手均已支持。[查看助手清单](#助手清单) · [助手安装步骤](#助手安装步骤)
 
-装好后，新开聊天说 **「打开 PairCanvas」**。首次打开时，按 Mac 提示[选择项目文件夹](docs/tutorial.zh-CN.md)。
+装好后，重启/刷新 MCP 或新开聊天说 **「打开 PairCanvas」**。
 
 ![Codex 桌面端示例。左侧与助手对话，右侧在 PairCanvas 画布上并排比较两版银色耳机。](docs/preview/codex.zh-CN.webp)
 
 *Codex 桌面端示例 · 右图的耳罩偏黄。标出这一处，让助手照左图的冷银色再改一版。*
 
+## `v0.10.0-alpha.1` 核心升级
+
+- **原生 Rust 引擎（约 7.2 MiB）** · 彻底移除旧版 72 MiB Node 运行时，全部核心程序（`paircanvasd`、`paircanvas-launcher`、`pc-cloudlink`）由 Apple Developer ID 正式签名，零 Node 依赖、秒开响应；同一台 Mac 接入多个助手共用同一套 `vnext` 引擎与作品库。
+- **企业空间（Enterprise Space）** · 支持团队成员在企业空间协作、共享定稿素材（`https://space.paircanvas.com`），同时个人本机项目原图继续留在自己的 Mac 上。
+- **多格式原生预览** · 画布直接支持常见图片、PSD（以真实源文件为准）、PDF、视频、SVG 以及按需交互的网页/HTML 文件预览。
+- **沉浸模式与顺滑交互** · 沉浸式无干扰看稿、按住空格抓手拖拽画布、触控板流畅双指捏合缩放，右键菜单统一收口无遮挡悬浮条。
+- **完整 16 项 Agent v2 MCP 工具** · 支持 AI 助手直接读画布、读批注、管理版本叠卡、生成画布快照与自动归类排版。
+
 ## 你可以做什么
 
-- **同屏比稿** · 几版图放在同一张画布上，放大看配色、字体和细节。
-- **直连 AI** · 圈出想改的地方，把批注图贴回聊天。沿用助手的账号和额度，PairCanvas 不按调用次数另扣积分。
-- **项目图库** · 把不同对话里的图收到一个作品里。按文件名或已保存的提示词找图，定稿另存一份，原图留在访达。
-- **本机与网页** · 个人创作时把原图留在 Mac 上。需要团队共享时，到网页版发布审核过的素材。
+- **同屏比稿** · 多版图放在同一张无限画布上，缩放查看配色、字体与细节。
+- **直连 AI** · 画红圈或构图批注，或直接右键发给 AI；沿用你自己的助手账号和额度，PairCanvas 不按调用次数另扣费。
+- **项目图库** · 把不同对话里的原图收到同一个项目里，支持按文件名和提示词搜索，PSD 等真实源文件原样保留在访达。
+- **本机与团队兼得** · 个人创作在 Mac 本地完成，团队协作随时切入企业空间。
 
 ## 直接跟助手说
 
@@ -33,7 +61,7 @@ Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[�
 
 > 打开 PairCanvas，在「Orbit」项目下新建「Poster」作品，打开它的图库。
 
-**改一版** · 先贴上批注图。
+**改一版** · 先贴上批注图或批注短码。
 
 > 把我圈出的日期放大一点，保留原字体和配色。把新版收到「Orbit / Poster」，保留原图。
 
@@ -45,27 +73,19 @@ Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[�
 
 **[跟着 5 分钟完整闭环教程试一次 →](docs/tutorial.zh-CN.md)** · [全功能图解手册](docs/features.zh-CN.md) · [看看画布实拍](docs/images/canvas.zh-CN.jpg)
 
-## 选哪个入口
-
-**在 Mac 上创作** · Codex 和 WorkBuddy 有原生插件。能启动本机 stdio 服务的其他桌面助手可通过[本机 MCP](#本机-mcp)接入。请选专用文件夹，试用版暂时不能更换根目录。每次连接都需你确认，授权后当前助手可读写**整个插件项目库**。
-
-**各助手的项目库相互独立。** 请分别选择不同的项目目录。手动配置时保留安装器输出的助手标识。自定义 stdio 客户端可在 `mcp` 后追加独立参数，例如 `--profile=my-editor`。沿用 0.9.6 之前的项目库时，请先断开旧版连接，在指定助手中选中原根目录并确认归属。原索引保持原位，其他助手另选目录。如需转交作品，请导出作品包后在另一边「导入副本」。
-
-**在浏览器里用** · [登录 PairCanvas 网页版](https://paircanvas.com/app)，免安装，也可以进入公司空间共享素材。没有 Apple 芯片 Mac 也可以使用。仅能访问网页的聊天无法在电脑上安装插件。本机确认定稿不会自动发布到公司空间。
-
 ## 助手清单
 
 <details>
-<summary>查看每款助手的安装方式</summary>
+<summary>查看全部 31 款助手的安装参数</summary>
 
-只需把上面那一句发给当前助手。安装参数供助手查阅。每次只处理一个目标，换助手时需单独接入。本机安装需要 Apple 芯片 Mac 和执行本机命令的权限。
+使用 `install.sh TARGET` 按需接入当前助手。本机安装需要 Apple 芯片 Mac，同一台 Mac 上的多款助手共用 `~/Library/Application Support/PairCanvas/vnext` 引擎与作品库。
 
 | 助手 | 安装参数 | 接入方式 |
 |---|---|---|
-| Codex | `codex` | 原生插件 |
-| WorkBuddy | `workbuddy` | 原生插件 |
-| Claude Code | `claude-code` | 官方命令行 |
-| Antigravity 2 | `antigravity` | 登记用户配置 |
+| Codex | `codex` | 原生登记（`~/.codex/config.toml`） |
+| WorkBuddy | `workbuddy` | 登记用户配置（`~/.workbuddy/mcp.json`） |
+| Claude Code | `claude-code` | 官方命令行（`claude mcp add`） |
+| Antigravity 2 | `antigravity` | 登记用户配置（`~/.gemini/config/mcp_config.json`） |
 | Claude Desktop | `claude-desktop` | 登记用户配置 |
 | Cursor | `cursor` | 登记用户配置 |
 | Gemini CLI | `gemini-cli` | 登记用户配置 |
@@ -94,12 +114,7 @@ Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[�
 | OpenClaw | `openclaw` | 导入 JSON |
 | ChatGPT Web | `chatgpt` | 仅远程连接 |
 
-- **登记用户配置** · 使用默认用户配置和标准 JSON。不要覆盖自定义路径、带注释的文件或同名服务。Antigravity 2 各端共享配置。VS Code 的 Copilot Global 与 Copilot CLI 共用用户文件，已登记时先核对。VS Code 旧版 Local 模式用 `vscode-local`。
-- **官方命令行** · Claude Code 通过本机 `claude mcp add` 登记。找不到命令时只输出接入参数。Claude Desktop 使用独立配置。
-- **导入或填写** · 需要在当前助手的 MCP 设置中完成最后一步。仅合并 `paircanvas` 一项。使用表单时，分别填入 `command` 和 `args`，保留路径空格及参数顺序。此时安装器不会修改助手配置。
-- **仅远程连接** · ChatGPT 网页端无法直接启动本机 stdio。可先用 [PairCanvas 网页版](https://paircanvas.com/app)。在不同客户端识别配置与实际加载工具是两步，核对工具列表后再使用。
-
-名单外的本机助手也可按[通用 MCP 步骤](#本机-mcp)接入。
+名单外的本机助手也可按[本机 MCP](#本机-mcp)接入。
 
 </details>
 
@@ -108,108 +123,95 @@ Codex、Claude Code、Cursor、WorkBuddy、Antigravity 2 等都用同一句。[�
 <details>
 <summary>通过 stdio 接入其他桌面助手</summary>
 
-先按[助手安装步骤](#助手安装步骤)核验脚本。两个 ZIP 共用同一套本机引擎。MCP 模式从 Codex 包取用引擎，不要求安装 Codex，无需把 `start.sh` 填进助手。
+- **Antigravity 2** · 使用 `antigravity` 自动登记到 `~/.gemini/config/mcp_config.json`（App、IDE、CLI 共用）。
+- **自定义 `mcpServers` 配置** · 运行 `install.sh mcp --config "/绝对路径/mcp.json"` 写入用户目录下指定的 MCP JSON。
+- **手动接入** · 单独运行 `install.sh mcp` 安装共享原生引擎并打印 `mcpServers.paircanvas` JSON，不改动客户端配置。
 
-- **Antigravity 2** · 用 `antigravity` 自动登记到 `~/.gemini/config/mcp_config.json`。桌面端、IDE 与 CLI 共用这份用户配置。如使用其他配置文件，请先在 MCP Servers 中核对路径。
-- **其他助手** · 已确认当前助手使用 `mcpServers` 格式，可用 `mcp --config` 指定它的用户配置。仅支持用户目录下已有文件夹内的标准 JSON 文件，文件名须含 `mcp` 或为 `claude_desktop_config.json`。已存在的非空配置须有 `mcpServers` 字段。路径不明或格式不同，用下一种方式。
-- **手动接入** · 单独运行 `mcp` 仅输出配置。通过当前助手自己的 MCP 设置或命令行添加名为 `paircanvas` 的本机 `stdio` 服务。分别填入 `mcpServers.paircanvas` 中的 `command` 与 `args`，保留路径空格和参数顺序。仅支持远程网址的客户端可另用[网页版](https://paircanvas.com/app)。
-
-刷新助手的 MCP 服务，确认工具列表出现 `open_paircanvas`。Antigravity 在 **Customizations → Installed → MCP Servers** 查看服务，可单独重启 `paircanvas`。安装器自检通过只表示服务能启动。
-
-升级前先断开该服务，用新脚本的 `mcp` 模式生成配置，核对来源后仅更新这条服务的命令和参数。移除时，只删除这条服务。不要删除项目文件夹。
+刷新助手的 MCP 服务后，确认工具列表中出现 `open_paircanvas` 与 `list_canvases`。
 
 </details>
 
-## 手动安装
+## 离线安装、健康自检与卸载
 
 <details>
-<summary>下载完整包、离线安装或使用插件管理器</summary>
+<summary>下载完整包、运行 `doctor` 自检与保留数据卸载</summary>
 
-选择一份 `0.9.6` 完整包，约 72 MiB。GitHub 自动生成的 Source code 压缩包不含运行环境。
+`v0.10.0-alpha.1` Apple 芯片 Mac 通用发布包（约 7.2 MiB）：
 
-[Codex 或本机 MCP](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.6/PairCanvas-codex-0.9.6-mac-arm64.zip) · [WorkBuddy](https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.6/PairCanvas-workbuddy-0.9.6-mac-arm64.zip) · [SHA256SUMS](SHA256SUMS)
+- [PairCanvas-v0.10.0-alpha.1-mac-arm64.zip](https://github.com/PairCanvas/PairCanvas/releases/download/v0.10.0-alpha.1/PairCanvas-v0.10.0-alpha.1-mac-arm64.zip)
+- [SHA256SUMS](SHA256SUMS)
 
-- **已有 ZIP** · 按下方步骤核验 [install.sh](install.sh)，在对应命令后加上用引号括起来的完整路径，例如 `/bin/sh "$pc_dir/install.sh" mcp "/完整路径/codex.zip"`。离线安装请提前保存脚本、校验值和 ZIP。
-- **本地市场** · 运行 `shasum -a 256 "/完整路径/文件.zip"` 并对照校验值。确认一致后解压到长期保留的文件夹，在支持本地市场的插件管理器中添加该目录，启用 `paircanvas-studio`。
-- **GitHub 市场** · WorkBuddy 点「插件 → ＋」，Codex 使用插件命令行。添加一次 `https://github.com/PairCanvas/PairCanvas.git`，选择 `paircanvas-studio@paircanvas-preview`。首次启动会下载并校验运行组件。
+**本地离线 ZIP 安装**
+
+```sh
+/bin/sh install.sh codex "/绝对路径/PairCanvas-v0.10.0-alpha.1-mac-arm64.zip"
+```
+
+**运行自检（`doctor`）**
+
+自动核验 Apple Developer ID 签名、引擎健康状态，并实际拉起 MCP 桥校验全部 16 项工具与 `list_canvases`：
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- doctor
+```
+
+**卸载（保留本机作品库和原图数据）**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- uninstall
+```
 
 </details>
 
-## 常见问题
+## 许可与第三方声明
 
-<details>
-<summary>本机文件、隐私、升级和安装提示</summary>
+个人和公司内部免费试用。保留版权，未经书面许可禁止转售和再分发。
 
-**图片会上传吗？** 插件不会自动上传本机项目。助手读取的内容可能交给模型服务商处理，请先用不含敏感信息的样图。最后一个助手断开后，工作台自动退出。试用版暂不跟踪访达中的外部改名，不支持跨设备恢复。
-
-**如何升级或卸载？** 保存作品，断开所有助手连接，从原渠道更新，重启后确认版本为 `0.9.6`。使用解压包时，记得将插件来源切到新版目录。停用或卸载可在助手的插件面板完成，原图和本机索引会保留。通过脚本安装后，请保留 `~/Library/Application Support/PairCanvas/Installers/` 中正在使用的目录。
-
-- `installed and enabled` · 已安装并启用，新开聊天说「打开 PairCanvas」。
-- `Resuming from GitHub` · 正在续传，可等待、重试同一命令或使用完整 ZIP。
-- `SHA-256 mismatch` · 校验不符，请停止并重新下载匹配的 ZIP。
-- 遇到来源冲突、已停用的条目或系统警告时，请保留原设置。试用版尚未完成 Apple 公证，遇 macOS 拦截请停止安装，保留系统安全保护。
-
-[反馈问题](https://github.com/PairCanvas/PairCanvas/issues)时请附 macOS 版本、助手版本和复现步骤，勿提交私人图片或凭据。
-
-</details>
-
-个人和公司内部免费试用。保留版权，未经书面许可禁止转售和再分发。[试用许可](LICENSE.md)
+- [试用许可（`LICENSE.md`）](LICENSE.md)
+- [第三方软件许可与声明（`THIRD_PARTY_NOTICES.md`）](THIRD_PARTY_NOTICES.md)
 
 ## 助手安装步骤
 
 <details>
-<summary>核验安装器，只为当前助手接入</summary>
+<summary>核验安装脚本摘要，只为当前助手接入</summary>
 
-用户明确要求安装时，只处理当前助手。先按 [release.json](release.json) 的 `installer.clients` 匹配当前助手和版本。`assets` 只列出运行包，不能据此判断支持哪些助手。Antigravity 2 可直接用 `antigravity`。优先使用当前助手的原生插件，其他兼容客户端可用本机 MCP。不要根据电脑上安装的其他应用猜测目标。仅在意图或目标不明时询问。无法执行本机命令时，请说明如何在桌面助手中发送上方指令。未经验证不能报告安装成功。
+用户明确要求安装时，只处理当前助手。按 [release.json](release.json) 的 `installer.clients` 匹配目标，不要猜测电脑上其他应用。未经验证不能报告安装成功。
 
-1. 确认使用 Apple 芯片 Mac 和兼容的桌面助手，了解[试用许可](LICENSE.md)。[安装器](install.sh)以当前用户权限运行，按固定摘要核对完整包，无需另装 Node、Git，无需管理员权限或后台自启。
-2. 在临时目录下载脚本，核对摘要并审阅内容。已有仓库副本时也用相同摘要核验。
+1. 确认使用 Apple 芯片 Mac 和兼容桌面助手，了解[试用许可](LICENSE.md)。[install.sh](install.sh) 仅使用 macOS 自带系统工具（零 Node 依赖），自动校验固定 ZIP SHA-256 及三件二进制的 Apple Developer ID 签名（`H7BC6J5SQ4`）。
+2. 在临时目录下载脚本、核对 SHA-256 并审阅内容：
 
 ```sh
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' '885ae37f02e4f8630e05ca6f0ee5b9558341a71dd9c831b705a0c044ba056693' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' 'b94fd63d8e26f0cfad4599d985b3ca5c3700c25054465216001062a0c011680f' | shasum -a 256 -c - && cat install.sh)
 ```
 
-3. 核验通过后，在同一 shell 中**只运行对应的一行**。若分次执行，请改用上一步打印的脚本绝对路径。
-
-用 `/bin/sh "$pc_dir/install.sh" --list` 可离线查表。对清单中可本机安装的助手，使用 `/bin/sh "$pc_dir/install.sh" TARGET`，把 `TARGET` 换成当前助手的安装参数，例如 `cursor`、`claude-code`、`gemini-cli`、`trae`。`import` 需要导入返回的配置，`remote` 不会下载。自定义配置请使用下方通用接入方式。
-
-**Codex**
+3. 核验通过后，只运行与当前助手匹配的一行：
 
 ```sh
+# Codex
 /bin/sh "$pc_dir/install.sh" codex
-```
 
-**WorkBuddy**
-
-```sh
-/bin/sh "$pc_dir/install.sh" workbuddy
-```
-
-**Antigravity 2** · 仅在使用上述共享配置时运行。旧版或自定义路径按下方通用方式接入。
-
-```sh
+# Antigravity 2
 /bin/sh "$pc_dir/install.sh" antigravity
-```
 
-**其他使用 `mcpServers` 的桌面助手** · 先从当前助手确认用户配置的绝对路径，设置 `MCP_CONFIG`。不要猜路径或写入项目仓库。
+# Claude Code
+/bin/sh "$pc_dir/install.sh" claude-code
 
-```sh
+# Cursor
+/bin/sh "$pc_dir/install.sh" cursor
+
+# WorkBuddy
+/bin/sh "$pc_dir/install.sh" workbuddy
+
+# 其他 mcpServers 客户端
 /bin/sh "$pc_dir/install.sh" mcp --config "${MCP_CONFIG:?Set the verified user MCP config path}"
-```
 
-**其他本机 stdio 助手** · 仅输出配置，再通过当前助手的接口完成登记。
-
-```sh
+# 仅打印手动 stdio JSON
 /bin/sh "$pc_dir/install.sh" mcp
 ```
 
-**核对结果**
-
-`Registered` 只表示配置已经写入，当前会话未加载工具时应说明还需刷新。检查退出码、版本 `0.9.6` 和启动自检。原生插件核对启用状态。其他客户端完成[本机 MCP 设置](#本机-mcp)后，确认助手能列出 `open_paircanvas`。若有未完成的步骤，请明确说明。遇到同名来源冲突、旧版或已停用条目时保留原配置。遇 macOS 拦截请停止。
-
-成功后请用户新开聊天说「打开 PairCanvas」。仅在用户提出打开请求且工具已加载时调用 `open_paircanvas`。安装时不代为授权、选择文件夹、导入图片或改动作品。
+4. 可运行 `/bin/sh "$pc_dir/install.sh" doctor` 复核版本 `0.10.0-alpha.1`、签名、16 项 MCP 工具和 `list_canvases`。完成后提示用户刷新 MCP 或新开聊天说「打开 PairCanvas」。
 
 </details>

@@ -1,10 +1,9 @@
 {
   "installer": {
     "file": "install.sh",
-    "sha256": "885ae37f02e4f8630e05ca6f0ee5b9558341a71dd9c831b705a0c044ba056693",
+    "sha256": "b94fd63d8e26f0cfad4599d985b3ca5c3700c25054465216001062a0c011680f",
     "native": [
-      "codex",
-      "workbuddy"
+      "codex"
     ],
     "clients": {
       "codex": {
@@ -13,7 +12,8 @@
       },
       "workbuddy": {
         "name": "WorkBuddy",
-        "mode": "native"
+        "mode": "register",
+        "path": ".workbuddy/mcp.json"
       },
       "claude-code": {
         "name": "Claude Code",
@@ -234,25 +234,25 @@
       "verifyTool": "open_paircanvas"
     }
   },
-  "version": "0.9.6",
-  "ui": "0.9.6+89f634d0b9e3541cd037",
+  "version": "0.10.0-alpha.1",
+  "tag": "v0.10.0-alpha.1",
+  "commit": "9d8e3d5bd83558f5747054761520b5d7517fd995",
+  "runtime": "pure-rust",
+  "protocol": "vnext/v1",
   "platform": "darwin",
   "arch": "arm64",
+  "signingTeamId": "H7BC6J5SQ4",
   "localMcp": {
     "transport": "stdio",
     "installerArgument": "mcp",
-    "runtimeAsset": "codex"
+    "runtimeAsset": "universal"
   },
   "assets": [
     {
-      "host": "codex",
-      "url": "https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.6/PairCanvas-codex-0.9.6-mac-arm64.zip",
-      "sha256": "c8c737cdce7d255949f3a4eac770f8678392c77f6dd76c7a2f618b7dd5322a18"
-    },
-    {
-      "host": "workbuddy",
-      "url": "https://github.com/PairCanvas/PairCanvas/releases/download/v0.9.6/PairCanvas-workbuddy-0.9.6-mac-arm64.zip",
-      "sha256": "4ae12fc18f30680142d3958bcaa069de82be81c9f7e48229d12886636e53b492"
+      "host": "universal",
+      "name": "PairCanvas-v0.10.0-alpha.1-mac-arm64.zip",
+      "url": "https://github.com/PairCanvas/PairCanvas/releases/download/v0.10.0-alpha.1/PairCanvas-v0.10.0-alpha.1-mac-arm64.zip",
+      "sha256": "793236c1844f68221e995957842201623ca42344bd284638a8b06ceb26d5dd3e"
     }
   ]
 }
