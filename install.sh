@@ -23,6 +23,7 @@ Usage:
   /bin/sh install.sh uninstall
 
 Select the current assistant only. Import targets print settings and require a client step.
+orca                register    Orca (Codex + Antigravity + Claude Code)
 codex               native      Codex
 workbuddy           register    WorkBuddy
 claude-code         cli         Claude Code
@@ -55,6 +56,7 @@ vscode-local        import      VS Code · Local
 openclaw            import      OpenClaw
 chatgpt             remote      ChatGPT Web
 
+Orca registers shared PairCanvas MCP for Codex (with Orca env_vars), Antigravity 2, and Claude Code (when installed).
 Antigravity 2 uses its shared user MCP config (~/.gemini/config/mcp_config.json).
 The mcp target installs the shared native engine and prints stdio JSON without writing client settings.
 For another compatible mcpServers client: /bin/sh install.sh mcp --config "/absolute/path/to/mcp.json" [absolute ZIP path]
@@ -66,6 +68,7 @@ if [ "$#" = 0 ] || { [ "$#" = 1 ] && { [ "$1" = --help ] || [ "$1" = -h ] || [ "
   exit 0
 fi
 
+ORIG_PATH="${PATH:-/usr/bin:/bin:/usr/sbin:/sbin}"
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 [ "$(uname -s)/$(uname -m)" = Darwin/arm64 ] || fail 'An Apple silicon Mac and a native arm64 session are required.'
 [ "$(id -u)" != 0 ] || fail 'Run as your regular Mac user. Administrator privileges are unnecessary.'
@@ -252,10 +255,11 @@ if [ "$1" = uninstall ]; then
     fail 'No PairCanvas v0.10.0 engine installation found.'
   fi
   APP_DATA="$(compute_app_data)"
-  /usr/bin/python3 - "$VNEXT_ROOT" "$APP_DATA" <<'PAIR_CANVAS_UNINSTALL'
-import fcntl, json, os, shutil, stat, sys, uuid
+  /usr/bin/python3 - "$VNEXT_ROOT" "$APP_DATA" "$ORIG_PATH" <<'PAIR_CANVAS_UNINSTALL'
+import fcntl, json, os, shutil, stat, subprocess, sys, uuid
 
-vnext, app_data = sys.argv[1], sys.argv[2]
+vnext, app_data, orig_path = sys.argv[1], sys.argv[2], sys.argv[3]
+home = os.path.realpath(os.environ["HOME"])
 runtime_dir = os.path.join(app_data, "Runtime")
 locks = []
 if os.path.isdir(runtime_dir):
@@ -279,12 +283,26 @@ if os.path.isfile(marker_path):
     except Exception:
         marker = {}
 
+def is_managed_entry(entry):
+    if not isinstance(entry, dict):
+        return False
+    cmd = entry.get("command")
+    prefixes = tuple(
+        os.path.join(base, "Library", "Application Support", "PairCanvas") + os.sep
+        for base in {home, os.path.normpath(os.environ["HOME"])}
+    )
+    if isinstance(cmd, str) and cmd.startswith(prefixes):
+        return True
+    if isinstance(cmd, list) and cmd and isinstance(cmd[0], str) and cmd[0].startswith(prefixes):
+        return True
+    return False
+
 codex_removed = False
 codex_cfg = marker.get("codexConfigPath")
 codex_block = marker.get("codexBlock")
 if codex_cfg and codex_block and os.path.isfile(codex_cfg):
     st = os.lstat(codex_cfg)
-    if stat.S_ISREG(st.st_mode) and st.st_uid == os.getuid():
+    if stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and st.st_uid == os.getuid() and not (st.st_mode & 0o022):
         text = open(codex_cfg, "r", encoding="utf-8").read()
         if codex_block in text:
             updated = text.replace(codex_block, "", 1)
@@ -301,6 +319,86 @@ if codex_cfg and codex_block and os.path.isfile(codex_cfg):
                     os.close(fd)
                 os.replace(tmp, codex_cfg)
                 codex_removed = True
+
+stdio_cleaned = []
+stdio_regs = marker.get("stdioRegistrations")
+if isinstance(stdio_regs, list):
+    for reg in stdio_regs:
+        if not isinstance(reg, dict):
+            continue
+        cfg_path = reg.get("path")
+        section = reg.get("section")
+        server = reg.get("server")
+        if not (cfg_path and section and server):
+            continue
+        cfg_path = os.path.normpath(cfg_path)
+        if not cfg_path.startswith(home + os.sep) or not os.path.isfile(cfg_path):
+            continue
+        st = os.lstat(cfg_path)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or st.st_uid != os.getuid() or (st.st_mode & 0o022):
+            continue
+        try:
+            data = json.load(open(cfg_path, "r", encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(data, dict) or not isinstance(data.get(section), dict):
+            continue
+        existing = data[section].get(server)
+        if not is_managed_entry(existing):
+            continue
+        del data[section][server]
+        if not data[section]:
+            del data[section]
+        if not data and reg.get("created"):
+            os.unlink(cfg_path)
+            stdio_cleaned.append(cfg_path)
+        else:
+            rendered = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+            tmp = os.path.join(os.path.dirname(cfg_path), f".paircanvas-uninstall-{uuid.uuid4().hex}.tmp")
+            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            try:
+                os.write(fd, rendered.encode("utf-8"))
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+            os.replace(tmp, cfg_path)
+            stdio_cleaned.append(cfg_path)
+
+claude_cleaned = False
+if marker.get("claudeCodeRegistered"):
+    claude_candidates = []
+    if marker.get("claudeCli"):
+        claude_candidates.append(marker["claudeCli"])
+    for p in orig_path.split(":"):
+        if p:
+            claude_candidates.append(os.path.join(p, "claude"))
+    claude_candidates.extend([
+        os.path.join(home, ".local", "bin", "claude"),
+        os.path.join(home, ".claude", "local", "claude"),
+        "/opt/homebrew/bin/claude",
+        "/usr/local/bin/claude",
+    ])
+    claude_bin = None
+    for cand in claude_candidates:
+        if cand and os.path.isfile(cand) and os.access(cand, os.X_OK):
+            claude_bin = cand
+            break
+    if claude_bin:
+        env = dict(os.environ)
+        env["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
+        env["DISABLE_AUTOUPDATER"] = "1"
+        try:
+            proc = subprocess.run(
+                [claude_bin, "mcp", "remove", "--scope", "user", "paircanvas"],
+                cwd=home,
+                capture_output=True,
+                text=True,
+                timeout=15,
+                env=env,
+            )
+            claude_cleaned = proc.returncode == 0
+        except Exception:
+            claude_cleaned = False
 
 launcher_dir = os.path.join(vnext, "Launcher")
 engine_dir = None
@@ -325,6 +423,8 @@ print(json.dumps({
     "status": "uninstalled",
     "dataRetained": True,
     "codexConfigCleaned": codex_removed,
+    "stdioConfigsCleaned": stdio_cleaned,
+    "claudeCodeCleaned": claude_cleaned,
 }))
 PAIR_CANVAS_UNINSTALL
   exit 0
@@ -333,6 +433,7 @@ fi
 target=''
 custom_config=''
 case "$1" in
+  orca) target=orca; shift;;
   codex) target=codex; shift;;
   workbuddy) target=workbuddy; shift;;
   claude-code) target=claude-code; shift;;
@@ -467,21 +568,24 @@ echo 'Developer ID signatures verified.' >&2
 APP_DATA="$(compute_app_data)"
 
 claude_cli=''
-if [ "$target" = claude-code ]; then
-  for candidate in "$HOME/.local/bin/claude" "$HOME/.claude/local/claude" /opt/homebrew/bin/claude /usr/local/bin/claude; do
-    if [ -x "$candidate" ] && [ -f "$candidate" ]; then claude_cli="$candidate"; break; fi
+if [ "$target" = claude-code ] || [ "$target" = orca ]; then
+  found_claude="$(PATH="$ORIG_PATH" command -v claude 2>/dev/null || true)"
+  for candidate in "$found_claude" "$HOME/.local/bin/claude" "$HOME/.claude/local/claude" /opt/homebrew/bin/claude /usr/local/bin/claude; do
+    if [ -n "$candidate" ] && [ -x "$candidate" ] && [ -f "$candidate" ]; then claude_cli="$candidate"; break; fi
   done
 fi
 
 codex_cli=''
-if [ "$target" = codex ]; then
+if [ "$target" = codex ] || [ "$target" = orca ]; then
+  found_codex="$(PATH="$ORIG_PATH" command -v codex 2>/dev/null || true)"
   for candidate in \
+    "$found_codex" \
     /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex \
     /Applications/Codex.app/Contents/Resources/codex \
     "$HOME/.local/bin/codex" \
     /opt/homebrew/bin/codex \
     /usr/local/bin/codex; do
-    if [ -x "$candidate" ] && [ -f "$candidate" ]; then codex_cli="$candidate"; break; fi
+    if [ -n "$candidate" ] && [ -x "$candidate" ] && [ -f "$candidate" ]; then codex_cli="$candidate"; break; fi
   done
 fi
 
@@ -505,6 +609,7 @@ engine_src, vnext_root, app_data, version, target, custom_config, claude_cli, co
 home = os.path.realpath(os.environ["HOME"])
 
 CLIENTS = {
+    "orca": {"name": "Orca (Codex + Antigravity + Claude Code)", "mode": "orca"},
     "codex": {"name": "Codex", "mode": "codex"},
     "workbuddy": {"name": "WorkBuddy", "mode": "register", "path": ".workbuddy/mcp.json"},
     "claude-code": {"name": "Claude Code", "mode": "cli", "schema": "stdio"},
@@ -561,14 +666,20 @@ def ensure_private_dir(path):
         os.makedirs(path, mode=0o700, exist_ok=True)
         os.chmod(path, 0o700)
 
-def write_marker(installers_dir, updates):
+def read_marker(installers_dir):
     marker_path = os.path.join(installers_dir, "managed-engine.json")
-    cur = {}
     if os.path.isfile(marker_path):
         try:
-            cur = json.load(open(marker_path, "r", encoding="utf-8"))
+            data = json.load(open(marker_path, "r", encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
         except Exception:
-            cur = {}
+            pass
+    return {}
+
+def write_marker(installers_dir, updates):
+    marker_path = os.path.join(installers_dir, "managed-engine.json")
+    cur = read_marker(installers_dir)
     cur.update(updates)
     tmp_marker = os.path.join(installers_dir, f".managed-{uuid.uuid4().hex}.tmp")
     fd = os.open(tmp_marker, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -578,6 +689,33 @@ def write_marker(installers_dir, updates):
     finally:
         os.close(fd)
     os.replace(tmp_marker, marker_path)
+
+def record_stdio_registration(installers_dir, target_key, file_path, section, server_name, created):
+    cur = read_marker(installers_dir)
+    regs = cur.get("stdioRegistrations")
+    if not isinstance(regs, list):
+        regs = []
+    updated = False
+    for item in regs:
+        if (
+            isinstance(item, dict)
+            and item.get("path") == file_path
+            and item.get("section") == section
+            and item.get("server") == server_name
+        ):
+            item["target"] = target_key
+            item["created"] = bool(item.get("created")) or bool(created)
+            updated = True
+            break
+    if not updated:
+        regs.append({
+            "target": target_key,
+            "path": file_path,
+            "section": section,
+            "server": server_name,
+            "created": bool(created),
+        })
+    write_marker(installers_dir, {"stdioRegistrations": regs})
 
 def install_engine():
     manifest_path = os.path.join(engine_src, "manifest.json")
@@ -841,6 +979,14 @@ def validate_codex_toml(text):
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
+CODEX_ENV_VARS = [
+    "ORCA_AGENT_SESSION_ID",
+    "ORCA_SESSION_ID",
+    "ORCA_TERMINAL_HANDLE",
+    "ORCA_ENVIRONMENT",
+    "ORCA_REMOTE_PAIRING",
+]
+
 def register_codex(launcher_bin, installers_dir, spec):
     codex_home = os.environ.get("CODEX_HOME") or os.path.join(home, ".codex")
     codex_home = os.path.normpath(codex_home)
@@ -854,11 +1000,13 @@ def register_codex(launcher_bin, installers_dir, spec):
             stop("Unsafe ~/.codex/config.toml permissions or link; refusing modification.")
         before = open(cfg_path, "r", encoding="utf-8").read()
 
+    env_vars_line = f"env_vars = {json.dumps(CODEX_ENV_VARS)}"
     sep = "" if (not before or before.endswith("\n")) else "\n"
     block = (
         f"{sep}[mcp_servers.paircanvas_studio]\n"
         f"command = {json.dumps(spec['command'])}\n"
         f"args = {json.dumps(spec['args'])}\n"
+        f"{env_vars_line}\n"
     )
 
     section_re = re.compile(r"(?ms)^\[mcp_servers\.(?:\"paircanvas_studio\"|'paircanvas_studio'|paircanvas_studio)\]\s*\n(?:(?!^\[).*\n?)*")
@@ -866,16 +1014,24 @@ def register_codex(launcher_bin, installers_dir, spec):
     status = "Registered"
     if existing_match:
         existing_body = existing_match.group(0)
-        if json.dumps(spec["command"]) in existing_body and json.dumps(spec["args"]) in existing_body:
+        if (
+            json.dumps(spec["command"]) in existing_body
+            and json.dumps(spec["args"]) in existing_body
+            and env_vars_line in existing_body
+        ):
             status = "Already registered"
             candidate = before
             block = existing_body
-        elif os.path.join(home, "Library", "Application Support", "PairCanvas") in existing_body and "enabled = false" not in existing_body:
+        elif any(
+            os.path.join(base, "Library", "Application Support", "PairCanvas") in existing_body
+            for base in {home, os.path.normpath(os.environ["HOME"])}
+        ) and "enabled = false" not in existing_body:
             status = "Updated"
             replacement = (
                 "[mcp_servers.paircanvas_studio]\n"
                 f"command = {json.dumps(spec['command'])}\n"
                 f"args = {json.dumps(spec['args'])}\n"
+                f"{env_vars_line}\n"
             )
             candidate = before[:existing_match.start()] + replacement + before[existing_match.end():]
             block = replacement
@@ -889,7 +1045,13 @@ def register_codex(launcher_bin, installers_dir, spec):
     parsed = validate_codex_toml(candidate)
     if parsed is not None:
         row = parsed.get("paircanvas_studio")
-        if not row or row.get("transport", {}).get("command") != spec["command"] or row.get("transport", {}).get("args") != spec["args"]:
+        transport = row.get("transport", {}) if row else {}
+        if (
+            not row
+            or transport.get("command") != spec["command"]
+            or transport.get("args") != spec["args"]
+            or ("env_vars" in transport and transport.get("env_vars") != CODEX_ENV_VARS)
+        ):
             stop("Codex could not confirm paircanvas_studio registration.")
 
     if candidate != before or created:
@@ -903,9 +1065,11 @@ def register_codex(launcher_bin, installers_dir, spec):
         os.replace(tmp_path, cfg_path)
     os.chmod(cfg_path, 0o600)
 
+    prev_marker = read_marker(installers_dir)
+    codex_created = created or (prev_marker.get("codexConfigPath") == cfg_path and bool(prev_marker.get("codexCreated")))
     write_marker(installers_dir, {
         "codexConfigPath": cfg_path,
-        "codexCreated": created,
+        "codexCreated": codex_created,
         "codexBlock": block,
     })
     return status, cfg_path
@@ -979,10 +1143,13 @@ def is_managed_paircanvas_entry(entry):
     if entry.get("disabled") is True or entry.get("enabled") is False:
         return False
     cmd = entry.get("command")
-    managed_prefix = os.path.join(home, "Library", "Application Support", "PairCanvas") + os.sep
-    if isinstance(cmd, str) and cmd.startswith(managed_prefix):
+    prefixes = tuple(
+        os.path.join(base, "Library", "Application Support", "PairCanvas") + os.sep
+        for base in {home, os.path.normpath(os.environ["HOME"])}
+    )
+    if isinstance(cmd, str) and cmd.startswith(prefixes):
         return True
-    if isinstance(cmd, list) and cmd and isinstance(cmd[0], str) and cmd[0].startswith(managed_prefix):
+    if isinstance(cmd, list) and cmd and isinstance(cmd[0], str) and cmd[0].startswith(prefixes):
         return True
     return False
 
@@ -1062,13 +1229,14 @@ def register_stdio(target_key, config_path, entry_value, profile, section="mcpSe
     if not isinstance(servers, dict):
         raise ValueError("Invalid servers section")
 
+    created = before is None
     status = "Registered"
     for name, existing in list(servers.items()):
         norm = re.sub(r"[\s_-]+", "", name.lower())
         same_cmd = isinstance(existing, dict) and existing.get("command") == entry_value.get("command") and existing.get("args") == entry_value.get("args")
         if norm.startswith("paircanvas") or same_cmd:
             if name == "paircanvas" and existing == entry_value:
-                return "Already registered"
+                return "Already registered", file_path, False
             if name == "paircanvas" and is_managed_paircanvas_entry(existing):
                 status = "Updated"
             else:
@@ -1101,7 +1269,42 @@ def register_stdio(target_key, config_path, entry_value, profile, section="mcpSe
     after = read_config_safe(file_path)
     if not after or after["text"] != rendered:
         raise ValueError("Verification after write failed")
-    return status
+    return status, file_path, created
+
+def register_claude_code(claude_cli_path, cc_spec, installers_dir, allow_existing=False):
+    env = dict(os.environ)
+    env["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
+    env["DISABLE_AUTOUPDATER"] = "1"
+    proc = subprocess.run(
+        [claude_cli_path, "mcp", "add", "--transport", "stdio", "--scope", "user", "paircanvas", "--", cc_spec["command"], *cc_spec["args"]],
+        cwd=vnext_root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        env=env,
+    )
+    if proc.returncode == 0:
+        write_marker(installers_dir, {
+            "claudeCodeRegistered": True,
+            "claudeCli": claude_cli_path,
+        })
+        return "Registered"
+    if allow_existing:
+        chk = subprocess.run(
+            [claude_cli_path, "mcp", "get", "paircanvas"],
+            cwd=vnext_root,
+            capture_output=True,
+            text=True,
+            timeout=15,
+            env=env,
+        )
+        if chk.returncode == 0 and cc_spec["command"] in chk.stdout:
+            write_marker(installers_dir, {
+                "claudeCodeRegistered": True,
+                "claudeCli": claude_cli_path,
+            })
+            return "Already registered"
+    stop("Claude Code could not confirm registration. Check for an existing paircanvas entry with /mcp. Do not replace or enable it automatically.")
 
 launcher_bin, engine_dest, installers_dir = install_engine()
 profile_key = target if target != "mcp" else (
@@ -1115,7 +1318,65 @@ spec = {
 profile = CLIENTS.get(target)
 next_step = " Reload MCP servers and start a new chat saying \"Open PairCanvas\"."
 
-if target == "codex":
+if target == "orca":
+    codex_spec = {
+        "command": launcher_bin,
+        "args": ["mcp", "--app-data", app_data, "--profile", "codex"],
+    }
+    ag_spec = {
+        "command": launcher_bin,
+        "args": ["mcp", "--app-data", app_data, "--profile", "antigravity"],
+    }
+    cc_spec = {
+        "command": launcher_bin,
+        "args": ["mcp", "--app-data", app_data, "--profile", "claude-code"],
+    }
+
+    registered = []
+    codex_res, codex_cfg = register_codex(launcher_bin, installers_dir, codex_spec)
+    registered.append({"agent": "codex", "status": codex_res, "config": codex_cfg})
+
+    ag_profile = CLIENTS["antigravity"]
+    ag_config = client_settings(ag_profile.get("schema"), ag_spec)
+    ag_section = next(iter(ag_config.keys()))
+    try:
+        ag_res, ag_cfg, ag_created = register_stdio("antigravity", None, ag_config[ag_section]["paircanvas"], ag_profile, ag_section)
+    except Exception:
+        stop("Could not safely confirm Antigravity MCP registration. Check ~/.gemini/config/mcp_config.json permissions, JSON syntax or a conflicting/disabled entry.")
+    record_stdio_registration(installers_dir, "antigravity", ag_cfg, ag_section, "paircanvas", ag_created)
+    registered.append({"agent": "antigravity", "status": ag_res, "config": ag_cfg})
+
+    if claude_cli:
+        cc_res = register_claude_code(claude_cli, cc_spec, installers_dir, allow_existing=True)
+        registered.append({"agent": "claude-code", "status": cc_res, "config": "claude mcp (user scope)"})
+    else:
+        registered.append({"agent": "claude-code", "status": "Skipped (claude CLI not found)", "config": None})
+
+    tool_count = probe_live_mcp(launcher_bin, engine_dest, "orca")
+    write_marker(installers_dir, {"orcaInstalled": True})
+
+    print(json.dumps({
+        "status": "ok",
+        "target": "orca",
+        "version": version,
+        "launcher": launcher_bin,
+        "appDataDir": app_data,
+        "tools": tool_count,
+        "listCanvases": True,
+        "agents": registered,
+    }, indent=2, ensure_ascii=False))
+
+    lines = [
+        f"PairCanvas {version} for Orca is ready ({tool_count} MCP tools verified).",
+        "Registered agents:",
+    ]
+    for item in registered:
+        cfg_note = f" -> {item['config']}" if item["config"] else ""
+        lines.append(f"  - {item['agent']}: {item['status']}{cfg_note}")
+    lines.append("Restart Orca to use PairCanvas (canvases open automatically in Orca's right split browser).")
+    lines.append("重启 Orca 即可使用（打开画布自动在 Orca 右侧分屏）。")
+    sys.stderr.write("\n".join(lines) + "\n")
+elif target == "codex":
     tool_count = probe_live_mcp(launcher_bin, engine_dest, "codex")
     res, cfg_path = register_codex(launcher_bin, installers_dir, spec)
     print(json.dumps({
@@ -1136,34 +1397,24 @@ elif profile and (profile["mode"] == "import" or (profile["mode"] == "cli" and n
     sys.stderr.write(f"Engine {version} ready. Manual step required for {profile['name']}. No client settings were changed. Add paircanvas in {how}.{next_step}\n")
     print(json.dumps(config, indent=2, ensure_ascii=False))
 elif profile and profile["mode"] == "cli" and target == "claude-code":
-    env = dict(os.environ)
-    env["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
-    env["DISABLE_AUTOUPDATER"] = "1"
-    proc = subprocess.run(
-        [claude_cli, "mcp", "add", "--transport", "stdio", "--scope", "user", "paircanvas", "--", spec["command"], *spec["args"]],
-        cwd=vnext_root,
-        capture_output=True,
-        text=True,
-        timeout=30,
-        env=env,
-    )
-    if proc.returncode != 0:
-        stop("Claude Code could not confirm registration. Check for an existing paircanvas entry with /mcp. Do not replace or enable it automatically.")
-    print(f"Registered paircanvas {version} through Claude Code CLI.{next_step}")
+    res = register_claude_code(claude_cli, spec, installers_dir, allow_existing=False)
+    print(f"{res} paircanvas {version} through Claude Code CLI.{next_step}")
 elif profile and profile["mode"] == "register":
     config = client_settings(profile.get("schema"), spec)
     section = next(iter(config.keys()))
     try:
-        res = register_stdio(target, None, config[section]["paircanvas"], profile, section)
+        res, cfg_path, created = register_stdio(target, None, config[section]["paircanvas"], profile, section)
     except Exception:
         stop("Could not safely confirm MCP registration. Check the active profile, permissions, JSON syntax or a conflicting/disabled entry. Use mcp without --config for manual setup.")
+    record_stdio_registration(installers_dir, target, cfg_path, section, "paircanvas", created)
     print(f"{res} paircanvas {version} in {profile['name']}.{next_step}")
 elif target == "mcp" and custom_config:
     config = client_settings(None, spec)
     try:
-        res = register_stdio("mcp", custom_config, config["mcpServers"]["paircanvas"], None, "mcpServers")
+        res, cfg_path, created = register_stdio("mcp", custom_config, config["mcpServers"]["paircanvas"], None, "mcpServers")
     except Exception:
         stop("Could not safely confirm MCP registration. Check the path, permissions, JSON syntax or a conflicting/disabled entry. Use mcp without --config for manual setup.")
+    record_stdio_registration(installers_dir, "mcp", cfg_path, "mcpServers", "paircanvas", created)
     print(f"{res} paircanvas {version} in {custom_config}.{next_step}")
 else:
     sys.stderr.write(f"Local engine {version} ready. Add this stdio server to the current assistant and verify open_paircanvas there. No client settings were changed.\n")

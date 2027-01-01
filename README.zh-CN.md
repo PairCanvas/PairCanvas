@@ -8,9 +8,12 @@
 
 ### 终端一键安装
 
-将下方命令最后的 `codex` 替换为你的当前助手（如 `antigravity`、`claude-code`、`cursor`、`workbuddy`）：
+使用 **Orca** 推荐直接运行 `orca` 一键安装（自动配齐 Codex 含 Orca 分屏环境变量、Antigravity 2 及已安装的 Claude Code），也可按需替换为单个助手参数（如 `codex`、`antigravity`、`claude-code`、`cursor`、`workbuddy`）：
 
 ```sh
+# Orca（一键配置 Codex + Antigravity 2 + Claude Code，打开画布自动右侧分屏）
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- orca
+
 # Codex
 curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- codex
 
@@ -32,7 +35,7 @@ curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.
 请在当前助手中安装 PairCanvas，并验证是否可用。 https://github.com/PairCanvas/PairCanvas
 ```
 
-Codex、Antigravity 2、Claude Code、Cursor、WorkBuddy 等 31 款助手均已支持。[查看助手清单](#助手清单) · [助手安装步骤](#助手安装步骤)
+Orca、Codex、Antigravity 2、Claude Code、Cursor、WorkBuddy 等 32 款助手均已支持。[查看助手清单](#助手清单) · [助手安装步骤](#助手安装步骤)
 
 装好后，重启/刷新 MCP 或新开聊天说 **「打开 PairCanvas」**。
 
@@ -76,12 +79,13 @@ Codex、Antigravity 2、Claude Code、Cursor、WorkBuddy 等 31 款助手均已�
 ## 助手清单
 
 <details>
-<summary>查看全部 31 款助手的安装参数</summary>
+<summary>查看全部 32 款助手的安装参数</summary>
 
 使用 `install.sh TARGET` 按需接入当前助手。本机安装需要 Apple 芯片 Mac，同一台 Mac 上的多款助手共用 `~/Library/Application Support/PairCanvas/vnext` 引擎与作品库。
 
 | 助手 | 安装参数 | 接入方式 |
 |---|---|---|
+| Orca（Codex + Antigravity + Claude Code） | `orca` | 一键配齐 Orca 常用代理（含右侧分屏环境变量） |
 | Codex | `codex` | 原生登记（`~/.codex/config.toml`） |
 | WorkBuddy | `workbuddy` | 登记用户配置（`~/.workbuddy/mcp.json`） |
 | Claude Code | `claude-code` | 官方命令行（`claude mcp add`） |
@@ -184,12 +188,15 @@ curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' 'b94fd63d8e26f0cfad4599d985b3ca5c3700c25054465216001062a0c011680f' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' 'ccce12a770b35300ca19d7a7ae88b845b8da731d60aa2255f1f22465ac3ed157' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. 核验通过后，只运行与当前助手匹配的一行：
 
 ```sh
+# Orca（Codex + Antigravity 2 + Claude Code）
+/bin/sh "$pc_dir/install.sh" orca
+
 # Codex
 /bin/sh "$pc_dir/install.sh" codex
 

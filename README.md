@@ -8,9 +8,12 @@
 
 ### Quick install (Terminal)
 
-Replace `codex` with your assistant target (`antigravity`, `claude-code`, `cursor`, `workbuddy`, etc.):
+Use `orca` for one-click setup across Orca's agents (Codex with Orca split-browser `env_vars`, Antigravity 2, and Claude Code if installed), or pick an individual assistant target (`codex`, `antigravity`, `claude-code`, `cursor`, `workbuddy`, etc.):
 
 ```sh
+# Orca (Codex + Antigravity 2 + Claude Code, auto right-split browser)
+curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- orca
+
 # Codex
 curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh | sh -s -- codex
 
@@ -32,7 +35,7 @@ Copy the entire line, including the GitHub link, into a desktop AI assistant tha
 Please install PairCanvas in this assistant and verify that it works. https://github.com/PairCanvas/PairCanvas
 ```
 
-One request for Codex, Antigravity 2, Claude Code, Cursor, WorkBuddy and 25+ more assistants. [Assistant directory](#assistant-directory) · [Setup instructions](#installation-instructions-for-assistants)
+One request for Orca, Codex, Antigravity 2, Claude Code, Cursor, WorkBuddy and 25+ more assistants. [Assistant directory](#assistant-directory) · [Setup instructions](#installation-instructions-for-assistants)
 
 Once installed, start a new chat and say **Open PairCanvas**.
 
@@ -76,12 +79,13 @@ Once installed, start a new chat and say **Open PairCanvas**.
 ## Assistant directory
 
 <details>
-<summary>See all 31 supported assistants</summary>
+<summary>See all 32 supported assistants</summary>
 
 Install one target at a time with `install.sh TARGET`. Local setup requires an Apple silicon Mac. All assistants on the same Mac share the same native `vnext` engine (`~/Library/Application Support/PairCanvas/vnext`).
 
 | Assistant | Target | Setup |
 |---|---|---|
+| Orca (Codex + Antigravity + Claude Code) | `orca` | Shared Orca setup (`codex` + `antigravity` + optional `claude-code`) |
 | Codex | `codex` | Native (`~/.codex/config.toml`) |
 | WorkBuddy | `workbuddy` | User config (`~/.workbuddy/mcp.json`) |
 | Claude Code | `claude-code` | Official CLI (`claude mcp add`) |
@@ -184,12 +188,15 @@ For an explicit install request, match the current client in `installer.clients`
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' 'b94fd63d8e26f0cfad4599d985b3ca5c3700c25054465216001062a0c011680f' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' 'ccce12a770b35300ca19d7a7ae88b845b8da731d60aa2255f1f22465ac3ed157' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. Run **one** matching command for the current assistant:
 
 ```sh
+# Orca (Codex + Antigravity 2 + Claude Code)
+/bin/sh "$pc_dir/install.sh" orca
+
 # Codex
 /bin/sh "$pc_dir/install.sh" codex
 

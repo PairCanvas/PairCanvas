@@ -1,11 +1,20 @@
 {
   "installer": {
     "file": "install.sh",
-    "sha256": "b94fd63d8e26f0cfad4599d985b3ca5c3700c25054465216001062a0c011680f",
+    "sha256": "ccce12a770b35300ca19d7a7ae88b845b8da731d60aa2255f1f22465ac3ed157",
     "native": [
       "codex"
     ],
     "clients": {
+      "orca": {
+        "name": "Orca (Codex + Antigravity + Claude Code)",
+        "mode": "register",
+        "targets": [
+          "codex",
+          "antigravity",
+          "claude-code"
+        ]
+      },
       "codex": {
         "name": "Codex",
         "mode": "native"
