@@ -1,5 +1,5 @@
 #!/bin/sh
-# PairCanvas v0.10.0-alpha.1 marketplace bootstrap. Pure macOS tools, zero Node dependency.
+# PairCanvas v0.10.0-alpha.2 marketplace bootstrap. Pure macOS tools, zero Node dependency.
 set -eu
 umask 077
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
@@ -7,10 +7,10 @@ if [ "$(uname -s)" != Darwin ] || [ "$(uname -m)" != arm64 ]; then
   echo 'This preview requires a Mac with Apple silicon.' >&2
   exit 1
 fi
-url='https://github.com/PairCanvas/PairCanvas/releases/download/v0.10.0-alpha.1/PairCanvas-v0.10.0-alpha.1-mac-arm64.zip'
-expected='793236c1844f68221e995957842201623ca42344bd284638a8b06ceb26d5dd3e'
+url='https://github.com/PairCanvas/PairCanvas/releases/download/v0.10.0-alpha.2/PairCanvas-v0.10.0-alpha.2-mac-arm64.zip'
+expected='536dd6cc9605c54cdd7371f030f0e3ceb0cdcfdef609d045f5a50b0f524f42eb'
 host='codex'
-tag='v0.10.0-alpha.1'
+tag='v0.10.0-alpha.2'
 team_ou='H7BC6J5SQ4'
 
 verify_bin() {

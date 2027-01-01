@@ -1,7 +1,7 @@
 {
   "installer": {
     "file": "install.sh",
-    "sha256": "ccce12a770b35300ca19d7a7ae88b845b8da731d60aa2255f1f22465ac3ed157",
+    "sha256": "a0d0e0b608b265a6cbfe3c1b11a0a4aa7120e6084780e442f1f6781e93b05d48",
     "native": [
       "codex"
     ],
@@ -243,9 +243,9 @@
       "verifyTool": "open_paircanvas"
     }
   },
-  "version": "0.10.0-alpha.1",
-  "tag": "v0.10.0-alpha.1",
-  "commit": "9d8e3d5bd83558f5747054761520b5d7517fd995",
+  "version": "0.10.0-alpha.2",
+  "tag": "v0.10.0-alpha.2",
+  "commit": "93ac0fd2f130e200b31c7e0cbde5215a1b638b59",
   "runtime": "pure-rust",
   "protocol": "vnext/v1",
   "platform": "darwin",
@@ -259,9 +259,9 @@
   "assets": [
     {
       "host": "universal",
-      "name": "PairCanvas-v0.10.0-alpha.1-mac-arm64.zip",
-      "url": "https://github.com/PairCanvas/PairCanvas/releases/download/v0.10.0-alpha.1/PairCanvas-v0.10.0-alpha.1-mac-arm64.zip",
-      "sha256": "793236c1844f68221e995957842201623ca42344bd284638a8b06ceb26d5dd3e"
+      "name": "PairCanvas-v0.10.0-alpha.2-mac-arm64.zip",
+      "url": "https://github.com/PairCanvas/PairCanvas/releases/download/v0.10.0-alpha.2/PairCanvas-v0.10.0-alpha.2-mac-arm64.zip",
+      "sha256": "536dd6cc9605c54cdd7371f030f0e3ceb0cdcfdef609d045f5a50b0f524f42eb"
     }
   ]
 }

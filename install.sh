@@ -1,14 +1,14 @@
 #!/bin/sh
-# PairCanvas v0.10.0-alpha.1 installer • Pure macOS system tools, zero Node dependency.
+# PairCanvas v0.10.0-alpha.2 installer • Pure macOS system tools, zero Node dependency.
 # Run only for the assistant the user asked to install into.
 set -eu
 umask 077
 
-VERSION='0.10.0-alpha.1'
-TAG='v0.10.0-alpha.1'
-ZIP_NAME='PairCanvas-v0.10.0-alpha.1-mac-arm64.zip'
+VERSION='0.10.0-alpha.2'
+TAG='v0.10.0-alpha.2'
+ZIP_NAME='PairCanvas-v0.10.0-alpha.2-mac-arm64.zip'
 ZIP_URL="https://github.com/PairCanvas/PairCanvas/releases/download/$TAG/$ZIP_NAME"
-ZIP_SHA256='793236c1844f68221e995957842201623ca42344bd284638a8b06ceb26d5dd3e'
+ZIP_SHA256='536dd6cc9605c54cdd7371f030f0e3ceb0cdcfdef609d045f5a50b0f524f42eb'
 TEAM_OU='H7BC6J5SQ4'
 
 fail() { printf '%s\n' "$1" >&2; exit 1; }

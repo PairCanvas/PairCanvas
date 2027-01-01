@@ -1,6 +1,6 @@
 {
   "name": "paircanvas-studio",
-  "version": "0.10.0-alpha.1",
+  "version": "0.10.0-alpha.2",
   "description": "Native Rust visual canvas for AI assistants. Compare drafts, annotate images, preview multi-format files, and collaborate in Enterprise Space on Apple silicon Macs.",
   "license": "SEE LICENSE IN LICENSE.md",
   "skills": "./skills/",

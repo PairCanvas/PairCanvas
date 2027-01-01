@@ -2,7 +2,7 @@
 
 **AI 的随身画布**
 
-[English](README.md) · **简体中文**　 [5 分钟实战教程](docs/tutorial.zh-CN.md) · [功能图解](docs/features.zh-CN.md) · [官网](https://paircanvas.com/) · [下载（`v0.10.0-alpha.1`）](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.10.0-alpha.1)
+[English](README.md) · **简体中文**　 [5 分钟实战教程](docs/tutorial.zh-CN.md) · [功能图解](docs/features.zh-CN.md) · [官网](https://paircanvas.com/) · [下载（`v0.10.0-alpha.2`）](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.10.0-alpha.2)
 
 **一行命令安装** · Apple 芯片 Mac · Apple Developer ID 签名原生 Rust 引擎（约 7.2 MiB，零 Node 依赖）
 
@@ -43,7 +43,11 @@ Orca、Codex、Antigravity 2、Claude Code、Cursor、WorkBuddy 等 32 款助手
 
 *Codex 桌面端示例 · 右图的耳罩偏黄。标出这一处，让助手照左图的冷银色再改一版。*
 
-## `v0.10.0-alpha.1` 核心升级
+## `v0.10.0-alpha.2` 核心升级
+
+Mac 企业空间注册、登录、验码和后续 HTTPS 请求现在会使用系统代理和例外设置。更改代理后可直接重试，无需为此重启 Orca。程序不会自动重发验证码。
+
+## 主要功能
 
 - **原生 Rust 引擎（约 7.2 MiB）** · 彻底移除旧版 72 MiB Node 运行时，全部核心程序（`paircanvasd`、`paircanvas-launcher`、`pc-cloudlink`）由 Apple Developer ID 正式签名，零 Node 依赖、秒开响应；同一台 Mac 接入多个助手共用同一套 `vnext` 引擎与作品库。
 - **企业空间（Enterprise Space）** · 支持团队成员在企业空间协作、共享定稿素材（`https://space.paircanvas.com`），同时个人本机项目原图继续留在自己的 Mac 上。
@@ -140,15 +144,15 @@ Orca、Codex、Antigravity 2、Claude Code、Cursor、WorkBuddy 等 32 款助手
 <details>
 <summary>下载完整包、运行 `doctor` 自检与保留数据卸载</summary>
 
-`v0.10.0-alpha.1` Apple 芯片 Mac 通用发布包（约 7.2 MiB）：
+`v0.10.0-alpha.2` Apple 芯片 Mac 通用发布包（约 7.2 MiB）：
 
-- [PairCanvas-v0.10.0-alpha.1-mac-arm64.zip](https://github.com/PairCanvas/PairCanvas/releases/download/v0.10.0-alpha.1/PairCanvas-v0.10.0-alpha.1-mac-arm64.zip)
+- [PairCanvas-v0.10.0-alpha.2-mac-arm64.zip](https://github.com/PairCanvas/PairCanvas/releases/download/v0.10.0-alpha.2/PairCanvas-v0.10.0-alpha.2-mac-arm64.zip)
 - [SHA256SUMS](SHA256SUMS)
 
 **本地离线 ZIP 安装**
 
 ```sh
-/bin/sh install.sh codex "/绝对路径/PairCanvas-v0.10.0-alpha.1-mac-arm64.zip"
+/bin/sh install.sh codex "/绝对路径/PairCanvas-v0.10.0-alpha.2-mac-arm64.zip"
 ```
 
 **运行自检（`doctor`）**
@@ -188,7 +192,7 @@ curl -fsSL https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' 'ccce12a770b35300ca19d7a7ae88b845b8da731d60aa2255f1f22465ac3ed157' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' 'a0d0e0b608b265a6cbfe3c1b11a0a4aa7120e6084780e442f1f6781e93b05d48' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. 核验通过后，只运行与当前助手匹配的一行：
@@ -219,6 +223,6 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
 /bin/sh "$pc_dir/install.sh" mcp
 ```
 
-4. 可运行 `/bin/sh "$pc_dir/install.sh" doctor` 复核版本 `0.10.0-alpha.1`、签名、16 项 MCP 工具和 `list_canvases`。完成后提示用户刷新 MCP 或新开聊天说「打开 PairCanvas」。
+4. 可运行 `/bin/sh "$pc_dir/install.sh" doctor` 复核版本 `0.10.0-alpha.2`、签名、16 项 MCP 工具和 `list_canvases`。完成后提示用户刷新 MCP 或新开聊天说「打开 PairCanvas」。
 
 </details>

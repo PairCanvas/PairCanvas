@@ -2,7 +2,7 @@
 
 **Your AI canvas, anywhere**
 
-**English** · [简体中文](README.zh-CN.md)　 [5-Minute Walkthrough](docs/tutorial.md) · [Feature Guide](docs/features.md) · [Website](https://paircanvas.com/) · [Downloads (`v0.10.0-alpha.1`)](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.10.0-alpha.1)
+**English** · [简体中文](README.zh-CN.md)　 [5-Minute Walkthrough](docs/tutorial.md) · [Feature Guide](docs/features.md) · [Website](https://paircanvas.com/) · [Downloads (`v0.10.0-alpha.2`)](https://github.com/PairCanvas/PairCanvas/releases/tag/v0.10.0-alpha.2)
 
 **One-line install** · Apple silicon Mac · Developer ID signed native Rust engine (~7.2 MiB, zero Node dependency)
 
@@ -43,7 +43,11 @@ Once installed, start a new chat and say **Open PairCanvas**.
 
 *Codex desktop example · The right image looks warmer. Mark the ear cup and ask your assistant to match the silver on the left.*
 
-## What’s new in `v0.10.0-alpha.1`
+## What’s new in `v0.10.0-alpha.2`
+
+Enterprise Space now uses macOS proxy settings and exceptions for registration, sign-in, verification and subsequent HTTPS requests. After changing the proxy, retry without restarting Orca. Verification codes are never resent automatically.
+
+## Features
 
 - **Pure Rust native engine (~7.2 MiB)** · Replaces the old 72 MiB Node bundle with Apple Developer ID signed native arm64 binaries (`paircanvasd`, `paircanvas-launcher`, `pc-cloudlink`). Zero Node dependency, instant startup, shared `vnext` local library across assistants on the same Mac.
 - **Enterprise Space** · Collaborate with teammates and share approved visual assets directly inside PairCanvas (`https://space.paircanvas.com`), while keeping personal local originals private on your Mac.
@@ -140,15 +144,15 @@ Refresh MCP servers and check that the assistant lists `open_paircanvas` and `li
 <details>
 <summary>Offline ZIP, health check (`doctor`) and clean uninstall</summary>
 
-Universal Apple silicon release package for `v0.10.0-alpha.1` (~7.2 MiB):
+Universal Apple silicon release package for `v0.10.0-alpha.2` (~7.2 MiB):
 
-- [PairCanvas-v0.10.0-alpha.1-mac-arm64.zip](https://github.com/PairCanvas/PairCanvas/releases/download/v0.10.0-alpha.1/PairCanvas-v0.10.0-alpha.1-mac-arm64.zip)
+- [PairCanvas-v0.10.0-alpha.2-mac-arm64.zip](https://github.com/PairCanvas/PairCanvas/releases/download/v0.10.0-alpha.2/PairCanvas-v0.10.0-alpha.2-mac-arm64.zip)
 - [SHA256SUMS](SHA256SUMS)
 
 **Offline install from local ZIP**
 
 ```sh
-/bin/sh install.sh codex "/absolute/path/to/PairCanvas-v0.10.0-alpha.1-mac-arm64.zip"
+/bin/sh install.sh codex "/absolute/path/to/PairCanvas-v0.10.0-alpha.2-mac-arm64.zip"
 ```
 
 **Verify installation (`doctor`)**
@@ -188,7 +192,7 @@ For an explicit install request, match the current client in `installer.clients`
 pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/install.sh" &&
   curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 \
     https://raw.githubusercontent.com/PairCanvas/PairCanvas/main/install.sh -o "$pc_dir/install.sh" &&
-  (cd "$pc_dir" && printf '%s  install.sh\n' 'ccce12a770b35300ca19d7a7ae88b845b8da731d60aa2255f1f22465ac3ed157' | shasum -a 256 -c - && cat install.sh)
+  (cd "$pc_dir" && printf '%s  install.sh\n' 'a0d0e0b608b265a6cbfe3c1b11a0a4aa7120e6084780e442f1f6781e93b05d48' | shasum -a 256 -c - && cat install.sh)
 ```
 
 3. Run **one** matching command for the current assistant:
@@ -219,6 +223,6 @@ pc_dir="$(mktemp -d "${TMPDIR:-/tmp}/paircanvas.XXXXXXXX")" && echo "$pc_dir/ins
 /bin/sh "$pc_dir/install.sh" mcp
 ```
 
-4. Optionally verify the installation with `/bin/sh "$pc_dir/install.sh" doctor` (confirms version `0.10.0-alpha.1`, Developer ID signatures, 16 MCP tools and `list_canvases`). After success, ask the user to reload MCP servers or start a new chat and say **Open PairCanvas**.
+4. Optionally verify the installation with `/bin/sh "$pc_dir/install.sh" doctor` (confirms version `0.10.0-alpha.2`, Developer ID signatures, 16 MCP tools and `list_canvases`). After success, ask the user to reload MCP servers or start a new chat and say **Open PairCanvas**.
 
 </details>
